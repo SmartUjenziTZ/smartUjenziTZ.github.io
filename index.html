@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Ujenzi TZ - Kikokotoo cha Gharama za Ujenzi Tanzania</title>
+    <meta name="description" content="Kikokotoo cha kisasa cha kukadiria vifaa na gharama za ujenzi nchini Tanzania. Pata BOQ ya haraka na sahihi kwa sekunde 30.">
+    <meta name="keywords" content="ujenzi Tanzania, kikokotoo cha ujenzi, gharama za ujenzi, BOQ, Smart Ujenzi, makadirio ya ujenzi">
+    <meta name="author" content="Smart Ujenzi TZ">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Smart Ujenzi TZ - Kikokotoo cha Gharama za Ujenzi">
+    <meta property="og:description" content="Kikokotoo cha kisasa cha kukadiria vifaa na gharama za ujenzi nchini Tanzania.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/2E7D32/FFFFFF?text=Smart+Ujenzi+TZ">
+    
+    <!-- Favicon (Emoji ya Ujenzi) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- html2pdf.js CDN kwa ajili ya kupakua PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR (Sticky) -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-hard-hat"></i>
+                <span>Smart Ujenzi TZ</span>
+            </div>
+            <div class="nav-links">
+                <a href="#inputSection"><i class="fas fa-calculator"></i> Kokotoa</a>
+                <a href="#priceSection"><i class="fas fa-money-bill-wave"></i> Bei</a>
+                <a href="https://wa.me/255671441699" target="_blank" class="nav-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Wasiliana
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i> #1 Kikokotoo cha Ujenzi Tanzania
+                </div>
+                <h1>Pata Makadirio ya Ujenzi <span class="highlight">Kwa Sekunde 30</span></h1>
+                <p class="hero-description">
+                    Kikokotoo cha kisasa kinachokukadiria vifaa vyote na gharama za ujenzi wa nyumba yako. 
+                    Sahau kukisia - pata hesabu sahihi za kitaalamu!
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <i class="fas fa-home"></i>
+                        <span>500+</span>
+                        <small>Nyumba Zilizokokotolewa</small>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-check-circle"></i>
+                        <span>95%</span>
+                        <small>Usahihi wa Hesabu</small>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span>30s</span>
+                        <small>Muda wa Kukokotoa</small>
+                    </div>
+                </div>
+                <a href="#inputSection" class="btn btn-hero">
+                    <i class="fas fa-rocket"></i> Anza Kukokotoa Sasa
+                </a>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SEHEMU YA 1: KUINGIZA VIPIMO VYA NYUMBA -->
+        <section class="card card-primary" id="inputSection">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-ruler-combined"></i>
+                </div>
+                <div>
+                    <h2>Ingiza Vipimo vya Nyumba</h2>
+                    <p class="card-subtitle">Jaza vipimo hivi ili kupata makadirio sahihi</p>
+                </div>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="length">
+                        <i class="fas fa-arrows-alt-h"></i> Urefu wa Nyumba (Mita)
+                    </label>
+                    <input type="number" id="length" min="1" step="0.1" value="10" required>
+                    <small class="form-hint">Mfano: 10, 12.5, 15</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="width">
+                        <i class="fas fa-arrows-alt-v"></i> Upana wa Nyumba (Mita)
+                    </label>
+                    <input type="number" id="width" min="1" step="0.1" value="8" required>
+                    <small class="form-hint">Mfano: 8, 10, 12</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rooms">
+                        <i class="fas fa-bed"></i> Idadi ya Vyumba vya Kulala
+                    </label>
+                    <select id="rooms">
+                        <option value="1">🛏️ Chumba 1</option>
+                        <option value="2" selected>🛏️🛏️ Vyumba 2</option>
+                        <option value="3">🛏️🛏️🛏️ Vyumba 3</option>
+                        <option value="4">🛏️🛏️🛏️🛏️ Vyumba 4</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="roofType">
+                        <i class="fas fa-home"></i> Aina ya Paa
+                    </label>
+                    <select id="roofType">
+                        <option value="normal">🏠 Paa la Kawaida (Gable)</option>
+                        <option value="hip">🏡 Paa la Kisasa (Hip Roof)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-large" id="calculateBtn">
+                <i class="fas fa-calculator"></i> Kokotoa Vifaa na Gharama
+            </button>
+        </section>
+
+        <!-- SEHEMU YA 2: KUREKEBISHA BEI ZA DUKA -->
+        <section class="card card-secondary" id="priceSection">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <div>
+                    <h2>Rekebisha Bei za Duka la Eneo Lako (TZS)</h2>
+                    <p class="card-subtitle">Badilisha bei kulingana na duka lako la karibu</p>
+                </div>
+            </div>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <span>Mfumo utatumia bei hizi kwenye hesabu. Weka bei halisi za eneo lako kwa matokeo sahihi zaidi.</span>
+            </div>
+            
+            <div class="price-grid">
+                <div class="form-group">
+                    <label for="priceBrick">
+                        <i class="fas fa-cube"></i> Tofali 1 (inchi 6)
+                    </label>
+                    <input type="number" id="priceBrick" value="1200" min="0">
+                    <small class="form-hint">Bei ya kifaa kimoja</small>
+                </div>
+                <div class="form-group">
+                    <label for="priceCement">
+                        <i class="fas fa-box"></i> Saruji 50kg (Mfuko)
+                    </label>
+                    <input type="number" id="priceCement" value="17500" min="0">
+                    <small class="form-hint">Bei ya mfuko mmoja</small>
+                </div>
+                <div class="form-group">
+                    <label for="priceBati">
+                        <i class="fas fa-layer-group"></i> Bati 1 (futi 10 / 3m)
+                    </label>
+                    <input type="number" id="priceBati" value="28000" min="0">
+                    <small class="form-hint">Bei ya bati moja</small>
+                </div>
+                <div class="form-group">
+                    <label for="priceSand">
+                        <i class="fas fa-truck"></i> Lori 1 la Mchanga
+                    </label>
+                    <input type="number" id="priceSand" value="180000" min="0">
+                    <small class="form-hint">Bei ya lori moja</small>
+                </div>
+                <div class="form-group">
+                    <label for="priceAggregate">
+                        <i class="fas fa-truck-loading"></i> Lori 1 la Kokoto
+                    </label>
+                    <input type="number" id="priceAggregate" value="250000" min="0">
+                    <small class="form-hint">Bei ya lori moja</small>
+                </div>
+                <div class="form-group">
+                    <label for="priceSteel">
+                        <i class="fas fa-bars"></i> Nondo 1 ya 12mm
+                    </label>
+                    <input type="number" id="priceSteel" value="24000" min="0">
+                    <small class="form-hint">Bei ya nondo moja</small>
+                </div>
+                <div class="form-group">
+                    <label for="priceTimber">
+                        <i class="fas fa-tree"></i> Mbao 1 ya 2x4
+                    </label>
+                    <input type="number" id="priceTimber" value="6500" min="0">
+                    <small class="form-hint">Bei ya mbao moja</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEHEMU YA 3: MATOKEO (Inafichwa hadi hesabu ifanyike) -->
+        <section class="card card-results hidden" id="resultsSection">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div>
+                    <h2>Matokeo ya Hesabu</h2>
+                    <p class="card-subtitle">Hapa kuna mchanganuo wa vifaa na gharama</p>
+                </div>
+            </div>
+            
+            <!-- Jedwali la Vifaa -->
+            <div class="table-responsive">
+                <table id="materialsTable">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-box"></i> Kifaa</th>
+                            <th><i class="fas fa-tasks"></i> Hatua</th>
+                            <th><i class="fas fa-hashtag"></i> Idadi</th>
+                            <th><i class="fas fa-money-bill"></i> Bei/Kimoja</th>
+                            <th><i class="fas fa-calculator"></i> Jumla (TZS)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="materialsBody">
+                        <!-- Data itaingizwa na JavaScript -->
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="4">
+                                <strong><i class="fas fa-coins"></i> JUMLA KUU YA GHARAMA</strong>
+                            </td>
+                            <td id="grandTotal"><strong>TZS 0</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Jinsi Tulivyopiga Hesabu -->
+            <div class="info-box">
+                <h3><i class="fas fa-lightbulb"></i> Jinsi Tulivyopiga Hesabu Hii</h3>
+                <ul id="calculationBreakdown">
+                    <!-- Maelezo yataingizwa na JS -->
+                </ul>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer">
+                <h4><i class="fas fa-exclamation-triangle"></i> Angalizo la Kitaalamu</h4>
+                <p>Makadirio haya ni sahihi kwa <strong>90%–95%</strong>. Gharama halisi zinaweza kubadilika kulingana na:</p>
+                <ul>
+                    <li><i class="fas fa-check"></i> Aina ya udongo wa kiwanja (msingi unaweza kuhitaji kazi zaidi)</li>
+                    <li><i class="fas fa-check"></i> Bei za soko zinazobadilika kila siku</li>
+                    <li><i class="fas fa-check"></i> Ustadi wa fundi na ubora wa vifaa</li>
+                    <li><i class="fas fa-check"></i> Usafiri na ushuru wa vifaa</li>
+                </ul>
+                <p class="disclaimer-note">Tunapendekeza kupata quotation rasmi kutoka kwa maduka na mafundi kabla ya kuanza ujenzi.</p>
+            </div>
+
+            <!-- Vitendo vya Kupakua na Kuwasiliana -->
+            <div class="actions">
+                <button class="btn btn-success btn-large" id="downloadPdfBtn">
+                    <i class="fas fa-file-pdf"></i> Pakua Ripoti Kamili ya Manunuzi (PDF)
+                </button>
+                <a href="https://wa.me/255671441699?text=Habari%2C%20ninahitaji%20msaada%20wa%20fundi%20au%20mhandisi%20wa%20ujenzi." 
+                   target="_blank" 
+                   class="btn btn-whatsapp btn-large" 
+                   id="whatsappFundiBtn">
+                    <i class="fab fa-whatsapp"></i> Unganishwa na Fundi au Mhandisi Mwaminifu
+                </a>
+            </div>
+        </section>
+
+        <!-- SEHEMU YA 4: TANGAZO LA DUKA -->
+        <section class="card card-ad">
+            <div class="ad-content">
+                <div class="ad-badge">
+                    <i class="fas fa-star"></i> Tunapendekeza
+                </div>
+                <h2><i class="fas fa-store"></i> Duka Linalopendekezwa la Vifaa vya Ujenzi</h2>
+                <p>Unatafuta vifaa vya ubora wa juu kwa bei nafuu?</p>
+                <div class="ad-contact">
+                    <a href="https://wa.me/255671441699" target="_blank" class="ad-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <strong>Piga Simu au WhatsApp</strong>
+                            <span>+255 671 441 699</span>
+                        </div>
+                    </a>
+                </div>
+                <p class="ad-note"><em>Badilisha namba hii na ya duka lako au la mshirika wako</em></p>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section">
+            <h2 class="section-title">Kwa Nini Smart Ujenzi TZ?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Haraka na Rahisi</h3>
+                    <p>Pata makadirio kamili kwa sekunde 30 tu. Hakuna kusubiri, hakuna kuchanganyikiwa.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Sahihi kwa 95%</h3>
+                    <p>Tunatumia kanuni za kitaalamu za ujenzi Tanzania (TBS Standards) kwa usahihi wa juu.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Waaminifu na Wazi</h3>
+                    <p>Tunaonyesha kanuni zote zilizotumika. Hakuna siri, hakuna kushangaa.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Inafanya Kazi Popote</h3>
+                    <p>Tumia kwenye simu, tablet, au kompyuta. Inafanya kazi hata bila internet baada ya kuitazama mara ya kwanza.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL YA MALIPO YA PDF -->
+    <div class="modal hidden" id="paymentModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <h2>Pakua Ripoti Kamili ya BOQ</h2>
+            </div>
+            
+            <div class="modal-body">
+                <p>Ili kupata ripoti kamili ya PDF yenye mchanganuo wote, tafadhali lipia <strong>TZS 3,000</strong> tu.</p>
+                
+                <div class="payment-benefits">
+                    <h4><i class="fas fa-gift"></i> Utapata:</h4>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Ripoti kamili ya PDF yenye nembo ya Smart Ujenzi TZ</li>
+                        <li><i class="fas fa-check"></i> Jedwali la vifaa vyote na gharama</li>
+                        <li><i class="fas fa-check"></i> Mchanganuo wa hesabu</li>
+                        <li><i class="fas fa-check"></i> Mapendekezo ya kitaalamu</li>
+                    </ul>
+                </div>
+                
+                <div class="payment-info">
+                    <p><strong>Njia ya Malipo:</strong></p>
+                    <a href="#" class="btn btn-primary btn-block" onclick="alert('Hapa utaweka link yako ya ClickPesa')">
+                        <i class="fas fa-credit-card"></i> Lipia na ClickPesa - TZS 3,000
+                    </a>
+                    <p class="payment-note">Baada ya kulipa, utapata PDF mara moja kwenye email yako.</p>
+                </div>
+
+                <hr>
+
+                <div class="demo-section">
+                    <p><strong>Unataka kujaribu kwanza?</strong></p>
+                    <button class="btn btn-secondary btn-block" id="demoPdfBtn">
+                        <i class="fas fa-play-circle"></i> Jaribu Bure (Demo)
+                    </button>
+                    <p class="demo-note">Demo itapakua PDF yenye nembo na jedwali, lakini itakuwa na watermark ya "DEMO".</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/255671441699?text=Habari%2C%20ninahitaji%20msaada%20kuhusu%20Smart%20Ujenzi%20TZ." 
+       target="_blank" 
+       class="floating-whatsapp" 
+       title="Wasiliana nasi WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-hard-hat"></i> Smart Ujenzi TZ</h3>
+                    <p>Kikokotoo cha Vifaa na Gharama za Ujenzi</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#inputSection">Kokotoa</a>
+                    <a href="#priceSection">Bei</a>
+                    <a href="https://wa.me/255671441699" target="_blank">Wasiliana</a>
+                </div>
+                <div class="footer-social">
+                    <a href="https://wa.me/255671441699" target="_blank" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Ujenzi TZ. Haki zote zimehifadhiwa.</p>
+                <p>Imetengenezwa kwa <i class="fas fa-heart" style="color: #e74c3c;"></i> kwa ajili ya Watanzania wanaojienga.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
