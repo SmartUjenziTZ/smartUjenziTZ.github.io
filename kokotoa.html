@@ -487,6 +487,70 @@
                 showToast('PDF imepakuliwa!', 'success');
             });
         });
+                // === CLICKPESA PAYMENT LOGIC ===
+        const PAYMENT_AMOUNT = 3000; // TZS
+        const CLICKPESA_LINK = "https://payment.clickpesa.com/your-link-here"; // BADILISHA HII NA LINK YAKO HALISI
+
+        function initiatePayment() {
+            if (!currentResults) {
+                showToast('Kokotoa kwanza kabla ya kununua ripoti!', 'warning');
+                return;
+            }
+            
+            // Fungua link ya malipo
+            window.open(CLICKPESA_LINK, '_blank');
+            
+            // Onyesha modal ya kuingiza Transaction ID (Tutaunda hii kwenye HTML)
+            document.getElementById('paymentModal').classList.add('active');
+        }
+
+        async function verifyAndDownload() {
+            const txId = document.getElementById('txIdInput').value.trim();
+            
+            if (txId.length < 6) {
+                showToast('Tafadhali ingiza Namba sahihi ya Muamala (Transaction ID).', 'error');
+                return;
+            }
+
+            showToast('Inathibitisha malipo...', 'info');
+
+            try {
+                if (typeof databases !== 'undefined') {
+                    // Hifadhi rekodi ya malipo kwenye Appwrite
+                    await databases.createDocument(
+                        '6b3410b2002cee747ee4', // DB ID
+                        '6b3416a9001af02bda73', // Payments Table ID
+                        Appwrite.ID.unique(),
+                        {
+                            projectName: currentResults.projectName,
+                            amount: PAYMENT_AMOUNT,
+                            transactionId: txId,
+                            paymentMethod: 'ClickPesa',
+                            status: 'pending_review', // Utai-change kuwa 'completed' baada ya kuangalia Appwrite
+                            pdfGenerated: true,
+                            createdAt: new Date().toISOString()
+                        }
+                    );
+                    
+                    document.getElementById('paymentModal').classList.remove('active');
+                    showToast('Malipo yamepokelewa! Inapakua PDF...', 'success');
+                    
+                    // Pakua PDF kamili
+                    const element = document.getElementById('resultsDashboard');
+                    const opt = {
+                        margin: 10,
+                        filename: `Ripoti_Kamili_${currentResults.projectName.replace(/\s+/g, '_')}.pdf`,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: { scale: 2 },
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                    };
+                    html2pdf().set(opt).from(element).save();
+                }
+            } catch (error) {
+                console.error(error);
+                showToast('Imeshindwa kuhifadhi rekodi. Jaribu tena.', 'error');
+            }
+        }
     </script>
 </body>
 </html>
