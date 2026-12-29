@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Ujenzi TZ - Kikokotoo cha Kisasa cha Ujenzi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">SMART UJENZI TZ</div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo"><i class="fas fa-hard-hat"></i> Smart Ujenzi TZ</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link active">Nyumbani</a></li>
+                <li><a href="kokotoa.html" class="nav-link">Kokotoa</a></li>
+                <li><a href="mwongozo.html" class="nav-link">Blog/Mwongozo</a></li>
+                <li><a href="kuhusu.html" class="nav-link">Kuhusu Sisi</a></li>
+                <li><a href="msaada.html" class="nav-link">Msaada</a></li>
+                <li><a href="wasiliana.html" class="nav-link">Wasiliana</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="themeToggle" style="padding: 10px 15px;"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-primary" id="mobileToggle" style="display: none;"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Jenga Kwa <span class="gradient-text">Ujasiri</span> na Hesabu Sahihi 95.5%</h1>
+            <p>Kikokotoo cha kisasa zaidi kinachokupa makadirio ya vifaa na gharama kwa usahihi wa hali ya juu. Usipoteze pesa tena ujenzi.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="kokotoa.html" class="btn btn-primary"><i class="fas fa-calculator"></i> Anza Kukokotoa</a>
+                <a href="mwongozo.html" class="btn btn-outline"><i class="fas fa-book"></i> Soma Mwongozo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="container" style="padding: 50px 0;">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 10px;">Kwa Nini <span class="gradient-text">Smart Ujenzi TZ?</span></h2>
+        <p style="text-align: center; color: var(--gray); margin-bottom: 40px;">Tumejenga zana bora zaidi kwa ajili ya mjenzi wa kisasa wa Tanzania.</p>
+        
+        <div class="features-grid">
+            <div class="card feature-card">
+                <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+                <h3>Usahihi wa 95.5%</h3>
+                <p>Tunatumia algorithm za TBS na kuzingatia aina ya udongo na mkoa wako kwa makadirio sahihi.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h3>Ripoti za BOQ</h3>
+                <p>Pata ripoti kamili ya PDF unayoweza kutoa kwa benki, mkandarasi, au duka la vifaa.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Salama & Faragha</h3>
+                <p>Data yako inalindwa na sheria za faragha za kimataifa. Hatuuzi taarifa zako.</p>
+            </div>
+            <div class="card feature-card">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>Msaada wa Fundi</h3>
+                <p>Tunakuunganisha moja kwa moja na mafundi na wahandisi waaminifu wa ujenzi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TZELIMUHUB STYLE FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-hard-hat"></i> Smart Ujenzi TZ</h3>
+                    <p>Tunawasaidia Watanzania kujenga nyumba zao kwa ujasiri, bajeti sahihi, na vifaa bora. Zana ya kisasa kwa mjenzi wa leo.</p>
+                    <div class="footer-social">
+                        <a href="https://wa.me/255671441699" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="index.html">Nyumbani</a></li>
+                        <li><a href="kokotoa.html">Kokotoa</a></li>
+                        <li><a href="mwongozo.html">Blog/Mwongozo</a></li>
+                        <li><a href="kuhusu.html">Kuhusu Sisi</a></li>
+                        <li><a href="wasiliana.html">Wasiliana Nasi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Rasilimali</h4>
+                    <ul>
+                        <li><a href="msaada.html">Msaada (Help)</a></li>
+                        <li><a href="bei.html">Bei za Vifaa</a></li>
+                        <li><a href="mwongozo.html">Makala za Ujenzi</a></li>
+                        <li><a href="faq.html">Maswali (FAQ)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Kisheria</h4>
+                    <ul>
+                        <li><a href="faragha.html">Sera ya Faragha</a></li>
+                        <li><a href="masharti.html">Masharti ya Matumizi</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="cookies.html">Sera ya Cookies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Wasiliana</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +255 671 441 699</li>
+                        <li><i class="fas fa-envelope"></i> info@smartujenzitz.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dar es Salaam, Tanzania</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Ujenzi TZ. Haki zote zimehifadhiwa. Imetengenezwa kwa ❤️ Tanzania.</p>
+                <div class="footer-legal">
+                    <a href="faragha.html">Faragha</a>
+                    <a href="masharti.html">Masharti</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="appwrite.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
