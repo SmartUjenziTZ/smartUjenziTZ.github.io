@@ -3,168 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ingia / Jisajili - Smart Ujenzi TZ</title>
+    <title>Kokotoa - Smart Ujenzi TZ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
     
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background: #f1f5f9; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-        .auth-container { display: flex; width: 100%; max-width: 1100px; min-height: 650px; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15); }
-        .auth-left { flex: 1; background: linear-gradient(135deg, #0a0f1c 0%, #0f172a 50%, #064e3b 100%); position: relative; padding: 50px 40px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-        .auth-left::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px); background-size: 40px 40px; animation: gridMove 20s linear infinite; }
-        @keyframes gridMove { from { transform: translate(0, 0); } to { transform: translate(40px, 40px); } }
-        .glow-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5; animation: float 8s ease-in-out infinite; }
-        .glow-orb-1 { width: 300px; height: 300px; background: #10b981; top: -100px; right: -100px; }
-        .glow-orb-2 { width: 250px; height: 250px; background: #059669; bottom: -80px; left: -80px; animation-delay: 2s; }
-        @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -20px); } }
-        .brand-logo { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: white; }
-        .brand-logo-icon { width: 45px; height: 45px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: white; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4); }
-        .brand-logo span { color: #10b981; }
-        .brand-content { position: relative; z-index: 2; color: white; margin-top: 40px; }
-        .brand-content h1 { font-family: 'Space Grotesk', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
-        .brand-content h1 .highlight { background: linear-gradient(135deg, #10b981, #6ee7b7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .brand-content p { font-size: 1.05rem; color: rgba(255, 255, 255, 0.75); line-height: 1.6; }
-        .floating-stats { display: flex; flex-direction: column; gap: 15px; margin-top: 40px; }
-        .stat-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 15px; width: fit-content; }
-        .stat-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; }
-        .stat-info { color: white; }
-        .stat-label { font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); }
-        .stat-value { font-size: 1.1rem; font-weight: 700; }
-        .bottom-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 16px; border-radius: 50px; color: #6ee7b7; font-size: 0.85rem; margin-top: 30px; }
-        .auth-right { flex: 1; padding: 50px 60px; display: flex; flex-direction: column; justify-content: center; background: white; }
-        .auth-tabs { display: flex; background: #f1f5f9; padding: 5px; border-radius: 14px; margin-bottom: 30px; }
-        .auth-tab { flex: 1; padding: 12px; text-align: center; border-radius: 10px; font-weight: 600; cursor: pointer; color: #64748b; transition: all 0.3s; }
-        .auth-tab.active { background: #0f172a; color: white; }
-        .form-header { margin-bottom: 28px; }
-        .form-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
-        .form-header p { color: #64748b; font-size: 0.95rem; }
-        .form-group { margin-bottom: 18px; }
-        .form-label { display: block; font-size: 0.875rem; font-weight: 600; color: #334155; margin-bottom: 8px; }
-        .input-wrapper { position: relative; }
-        .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
-        .form-input { width: 100%; padding: 13px 16px 13px 45px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 0.95rem; transition: all 0.3s; background: #f8fafc; }
-        .form-input:focus { outline: none; border-color: #10b981; background: white; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
-        .password-toggle { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; }
-        .form-options { display: flex; justify-content: space-between; margin-bottom: 22px; font-size: 0.875rem; }
-        .remember-me { display: flex; align-items: center; gap: 8px; color: #475569; cursor: pointer; }
-        .forgot-link { color: #10b981; font-weight: 600; cursor: pointer; }
-        .btn-auth { width: 100%; padding: 14px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
-        .btn-auth:hover { transform: translateY(-2px); }
-        .btn-auth:disabled { opacity: 0.7; cursor: not-allowed; }
-        .switch-link { text-align: center; margin-top: 20px; color: #64748b; font-size: 0.9rem; }
-        .switch-link a { color: #10b981; font-weight: 600; cursor: pointer; }
-        .auth-message { margin-top: 15px; padding: 12px 16px; border-radius: 10px; font-size: 0.875rem; text-align: center; display: none; }
-        .auth-message.success { background: #dcfce7; color: #166534; display: block; }
-        .auth-message.error { background: #fee2e2; color: #991b1b; display: block; }
-        @media (max-width: 900px) { .auth-container { flex-direction: column; max-width: 500px; } .auth-left { padding: 30px; min-height: 250px; } .floating-stats { display: none; } .auth-right { padding: 30px 25px; } }
-    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    
+    <!-- Appwrite SDK (kwa kuhifadhi estimates) -->
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    
+    <!-- PDF Generator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="auth-container">
-        <div class="auth-left">
-            <div class="glow-orb glow-orb-1"></div>
-            <div class="glow-orb glow-orb-2"></div>
-            <div class="brand-logo">
-                <div class="brand-logo-icon"><i class="fas fa-hard-hat"></i></div>
-                <div>smart<span>Ujenzi</span>TZ</div>
+    <div id="preloader"><div class="loader-logo"><i class="fas fa-hard-hat"></i></div><div class="loader-bar"></div><div class="loader-text">INAPAKIA...</div></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fas fa-hard-hat"></i></div><span>Smart Ujenzi TZ</span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Nyumbani</a></li>
+                <li><a href="kokotoa.html" class="nav-link active">Kokotoa</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span id="userDisplay" style="font-weight: 600; color: var(--primary-600); margin-right: 10px; display: none;"></span>
+                <button id="logoutBtn" class="btn btn-ghost btn-sm" style="display: none;" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Toka</button>
+                <button class="btn btn-icon btn-secondary" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
             </div>
-            <div class="brand-content">
-                <h1>Estimate Your <span class="highlight">Building Materials</span></h1>
-                <p>Calculate exact quantities with 95.5% accuracy for your construction project.</p>
-                <div class="floating-stats">
-                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-cubes"></i></div><div class="stat-info"><div class="stat-label">Bricks</div><div class="stat-value">4,250 pcs</div></div></div>
-                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-grip-lines"></i></div><div class="stat-info"><div class="stat-label">Steel Rebars</div><div class="stat-value">185 bars</div></div></div>
-                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-label">Accuracy</div><div class="stat-value">99.2%</div></div></div>
-                </div>
-            </div>
-            <div class="bottom-badge"><i class="fas fa-rocket"></i> 2027 Material Estimation Engine</div>
         </div>
+    </nav>
 
-        <div class="auth-right">
-            <div class="auth-tabs">
-                <div class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</div>
-                <div class="auth-tab" id="tabRegister" onclick="switchTab('register')">Sign Up</div>
-            </div>
-            <div class="form-header">
-                <h2 id="formTitle">Welcome back</h2>
-                <p id="formSubtitle">Enter your credentials to access your workspace.</p>
+    <main class="section">
+        <div class="container">
+            <div class="section-header" style="text-align: left; margin-bottom: 40px;">
+                <span class="section-tag"><i class="fas fa-calculator"></i> Kikokotoo cha Ujenzi</span>
+                <h1 class="section-title">Pata Makadirio ya <span class="text-gradient">Kweli</span></h1>
             </div>
 
-            <form id="loginForm">
-                <div class="form-group">
-                    <label class="form-label">Email Address</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-envelope input-icon"></i>
-                        <input type="email" id="loginEmail" class="form-input" required placeholder="juma@smartujenzi.tz">
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;"><i class="fas fa-ruler-combined" style="color: var(--primary-600);"></i> 1. Vipimo vya Nyumba</h3>
+                    <div class="form-grid form-grid-2">
+                        <div class="form-group"><label class="form-label">Jina la Mradi</label><input type="text" id="projectName" class="form-input" value="Nyumba Yangu"></div>
+                        <div class="form-group"><label class="form-label">Urefu (Mita)</label><input type="number" id="length" class="form-input" value="12" min="1"></div>
+                        <div class="form-group"><label class="form-label">Upana (Mita)</label><input type="number" id="width" class="form-input" value="10" min="1"></div>
+                        <div class="form-group"><label class="form-label">Vyumba vya Kulala</label><select id="rooms" class="form-select"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
+                        <div class="form-group"><label class="form-label">Aina ya Udongo</label><select id="soilType" class="form-select"><option value="1.0">Kawaida (Sandy)</option><option value="1.2">Mfinyanzi (Clay)</option><option value="1.5">Miamba (Rocky)</option></select></div>
+                        <div class="form-group"><label class="form-label">Aina ya Paa</label><select id="roofType" class="form-select"><option value="normal">Kawaida (Gable)</option><option value="hip">Kisasa (Hip)</option><option value="flat">Bapa (Flat)</option></select></div>
                     </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Password</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-lock input-icon"></i>
-                        <input type="password" id="loginPassword" class="form-input" required placeholder="••••••••">
-                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)"><i class="fas fa-eye"></i></button>
-                    </div>
-                </div>
-                <div class="form-options">
-                    <label class="remember-me"><input type="checkbox" id="rememberMe"><span>Remember me</span></label>
-                    <a class="forgot-link" onclick="forgotPassword(event)">Forgot password?</a>
-                </div>
-                <button type="submit" class="btn-auth" id="loginBtn">Sign In</button>
-                <div class="switch-link">Don't have an account? <a onclick="switchTab('register')">Sign up</a></div>
-            </form>
 
-            <form id="registerForm" style="display: none;">
-                <div class="form-group">
-                    <label class="form-label">Full Name</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-user input-icon"></i>
-                        <input type="text" id="regName" class="form-input" required placeholder="Juma Musa">
+                    <h3 style="margin: 30px 0 20px;"><i class="fas fa-tags" style="color: var(--accent-500);"></i> 2. Bei za Vifaa (TZS)</h3>
+                    <div class="form-grid form-grid-3">
+                        <div class="form-group"><label class="form-label">Tofali 1</label><input type="number" id="priceBrick" class="form-input" value="1200"></div>
+                        <div class="form-group"><label class="form-label">Saruji 50kg</label><input type="number" id="priceCement" class="form-input" value="17500"></div>
+                        <div class="form-group"><label class="form-label">Bati 1</label><input type="number" id="priceBati" class="form-input" value="28000"></div>
+                        <div class="form-group"><label class="form-label">Lori Mchanga</label><input type="number" id="priceSand" class="form-input" value="180000"></div>
+                        <div class="form-group"><label class="form-label">Lori Kokoto</label><input type="number" id="priceAggregate" class="form-input" value="250000"></div>
+                        <div class="form-group"><label class="form-label">Nondo (Tani)</label><input type="number" id="priceSteel" class="form-input" value="2400000"></div>
+                        <div class="form-group"><label class="form-label">Mbao 1</label><input type="number" id="priceTimber" class="form-input" value="6500"></div>
+                        <div class="form-group"><label class="form-label">Upotevu (%)</label><input type="number" id="wastage" class="form-input" value="5"></div>
                     </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Email Address</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-envelope input-icon"></i>
-                        <input type="email" id="regEmail" class="form-input" required placeholder="juma@smartujenzi.tz">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Password (8+ characters)</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-lock input-icon"></i>
-                        <input type="password" id="regPassword" class="form-input" required minlength="8" placeholder="Create strong password">
-                        <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)"><i class="fas fa-eye"></i></button>
-                    </div>
-                </div>
-                <button type="submit" class="btn-auth" id="registerBtn" style="margin-top: 10px;">Create Account</button>
-                <div class="switch-link">Already have an account? <a onclick="switchTab('login')">Sign in</a></div>
-            </form>
 
-            <div id="authMessage" class="auth-message"></div>
+                    <div style="margin-top: 30px; display: flex; gap: 15px;">
+                        <button class="btn btn-primary btn-lg" id="calculateBtn" style="flex: 1;"><i class="fas fa-calculator"></i> Kokotoa Sasa</button>
+                    </div>
+                </div>
+
+                <!-- RESULTS DASHBOARD -->
+                <div id="resultsDashboard" class="hidden" style="margin-top: 30px;">
+                    <div class="card" style="border-top: 4px solid var(--primary-500);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                            <h2 style="margin: 0;"><i class="fas fa-chart-pie" style="color: var(--primary-600);"></i> Matokeo</h2>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="btn btn-secondary btn-sm" id="saveDbBtn"><i class="fas fa-save"></i> Hifadhi</button>
+                                <button class="btn btn-primary btn-sm" onclick="openPaymentModal()"><i class="fas fa-file-pdf"></i> Nunua PDF (3,000)</button>
+                            </div>
+                        </div>
+
+                        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
+                            <div class="card" style="padding: 20px; text-align: center;"><div style="color: var(--text-tertiary); font-size: 0.875rem;">Jumla</div><div id="totalCostDisplay" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-600);">TZS 0</div></div>
+                            <div class="card" style="padding: 20px; text-align: center;"><div style="color: var(--text-tertiary); font-size: 0.875rem;">Eneo Sakafu</div><div id="floorAreaDisplay" style="font-size: 1.5rem; font-weight: 700;">0 m²</div></div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead><tr><th>Kifaa</th><th>Hatua</th><th>Idadi</th><th>Bei</th><th>Jumla</th></tr></thead>
+                                <tbody id="materialsBody"></tbody>
+                                <tfoot><tr class="table-total"><td colspan="4" style="text-align: right;">JUMLA KUU:</td><td id="grandTotalCell">TZS 0</td></tr></tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAYMENT MODAL -->
+    <div id="paymentModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+        <div class="card" style="max-width: 450px; width: 100%; position: relative; margin: auto;">
+            <button onclick="closePaymentModal()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <div class="feature-icon" style="margin: 0 auto 15px;"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Lipa TZS 3,000 Kupakua PDF</h3>
+            </div>
+            <div style="background: var(--bg-tertiary); padding: 15px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
+                <p style="font-size: 0.85rem; color: var(--text-tertiary); margin: 0;">Namba ya Kulipia</p>
+                <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-600); margin: 5px 0;">0671 441 699</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Namba ya Muamala (Transaction ID)</label>
+                <input type="text" id="transactionId" class="form-input" placeholder="Mfano: RGH78K9P2M" style="text-transform: uppercase;">
+            </div>
+            <div id="paymentStatusMsg" style="text-align: center; margin-bottom: 15px; font-size: 0.9rem;"></div>
+            <button id="submitPaymentBtn" onclick="submitPayment()" class="btn btn-primary btn-block"><i class="fas fa-check-circle"></i> Thibitisha Malipo</button>
+            <button id="downloadVerifiedPdfBtn" onclick="downloadFinalPDF()" class="btn btn-success btn-block hidden" style="margin-top: 10px; background: #10b981; color: white;"><i class="fas fa-file-pdf"></i> Pakua Ripoti Kamili</button>
         </div>
     </div>
 
-    <script type="module">
-        // Firebase Modular SDK v13.5.1
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-        import { 
-            getAuth, 
-            createUserWithEmailAndPassword, 
-            signInWithEmailAndPassword, 
-            updateProfile,
-            sendPasswordResetEmail,
-            setPersistence,
-            browserLocalPersistence,
-            browserSessionPersistence,
-            onAuthStateChanged
-        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    <footer class="footer"><div class="container"><div class="footer-bottom" style="border: none; padding: 0; justify-content: center;"><p>&copy; 2026 Smart Ujenzi TZ.</p></div></div></footer>
+    <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
 
-        // ✅ FIREBASE CONFIG YAKO HALISI
+    <script>
+        // ==========================================
+        // 1. FIREBASE INIT (Kwa Auth)
+        // ==========================================
         const firebaseConfig = {
             apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4",
             authDomain: "smart-ujenzi-tz.firebaseapp.com",
@@ -173,112 +143,169 @@
             messagingSenderId: "550445075208",
             appId: "1:550445075208:web:3d4293749d6dd594b47abd"
         };
+        firebase.initializeApp(firebaseConfig);
+        const firebaseAuth = firebase.auth();
 
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+        // ==========================================
+        // 2. APPWRITE INIT (Kwa Database)
+        // ==========================================
+        const appwriteClient = new Appwrite.Client()
+            .setEndpoint('https://nyc.cloud.appwrite.io/v1')
+            .setProject('6b34109300049b0b8dc1');
+        const appwriteDatabases = new Appwrite.Databases(appwriteClient);
+        const DB_ID = '6b3410b2002cee747ee4';
+        const ESTIMATES_COL = '6b341455001c527556e2';
+        const PAYMENTS_COL = '6b3416a9001af02bda73';
 
-        // UI Functions (Global scope)
-        window.switchTab = function(tab) {
-            document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
-            document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
-            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
-            document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
-            document.getElementById('formTitle').innerText = tab === 'login' ? 'Welcome back' : 'Create your account';
-            document.getElementById('formSubtitle').innerText = tab === 'login' ? 'Enter your credentials to access your workspace.' : 'Start building smarter estimates in minutes.';
-            hideMessage();
-        };
-
-        window.togglePassword = function(inputId, btn) {
-            const input = document.getElementById(inputId);
-            const icon = btn.querySelector('i');
-            input.type = input.type === 'password' ? 'text' : 'password';
-            icon.className = input.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
-        };
-
-        function showMessage(msg, type) {
-            const el = document.getElementById('authMessage');
-            el.innerText = msg; el.className = 'auth-message ' + type;
-        }
-        function hideMessage() { document.getElementById('authMessage').className = 'auth-message'; }
-
-        // REGISTER
-        document.getElementById('registerForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const name = document.getElementById('regName').value;
-            const email = document.getElementById('regEmail').value;
-            const password = document.getElementById('regPassword').value;
-            const btn = document.getElementById('registerBtn');
-
-            btn.disabled = true; btn.innerText = 'Creating account...';
-            hideMessage();
-
-            try {
-                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-                await updateProfile(userCredential.user, { displayName: name });
-                
-                showMessage('✅ Account created successfully! Redirecting...', 'success');
-                setTimeout(() => window.location.href = 'kokotoa.html', 1500);
-            } catch (error) {
-                let msg = error.message;
-                if (msg.includes('email-already-in-use')) msg = 'Email hii tayari imesajiliwa. Jaribu kuingia (Login).';
-                if (msg.includes('weak-password')) msg = 'Nenosiri ni dhaifu. Tumia herufi 6 au zaidi.';
-                if (msg.includes('invalid-email')) msg = 'Email si sahihi.';
-                showMessage('❌ ' + msg, 'error');
-                btn.disabled = false; btn.innerText = 'Create Account';
-            }
-        });
-
-        // LOGIN
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value;
-            const password = document.getElementById('loginPassword').value;
-            const remember = document.getElementById('rememberMe').checked;
-            const btn = document.getElementById('loginBtn');
-
-            btn.disabled = true; btn.innerText = 'Signing in...';
-            hideMessage();
-
-            try {
-                const persistence = remember ? browserLocalPersistence : browserSessionPersistence;
-                await setPersistence(auth, persistence);
-                await signInWithEmailAndPassword(auth, email, password);
-                
-                showMessage('✅ Welcome back, ' + (auth.currentUser.displayName || 'User') + '!', 'success');
-                setTimeout(() => window.location.href = 'kokotoa.html', 1000);
-            } catch (error) {
-                let msg = error.message;
-                if (msg.includes('user-not-found') || msg.includes('wrong-password') || msg.includes('invalid-credential')) {
-                    msg = 'Email au Nenosiri si sahihi.';
-                }
-                if (msg.includes('too-many-requests')) {
-                    msg = 'Umejaribu mara nyingi sana. Subiri dakika chache.';
-                }
-                showMessage('❌ ' + msg, 'error');
-                btn.disabled = false; btn.innerText = 'Sign In';
-            }
-        });
-
-        // FORGOT PASSWORD
-        window.forgotPassword = async function(e) {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value;
-            if (!email) return showMessage('Weka email yako kwanza.', 'error');
-            
-            try {
-                await sendPasswordResetEmail(auth, email);
-                showMessage('✅ Link ya kubadilisha nenosiri imetumwa kwenye email yako!', 'success');
-            } catch (error) {
-                showMessage('❌ ' + error.message, 'error');
-            }
-        };
-
-        // Check auth state
-        onAuthStateChanged(auth, (user) => {
+        // ==========================================
+        // 3. AUTH CHECK (Firebase-based)
+        // ==========================================
+        firebaseAuth.onAuthStateChanged((user) => {
             if (user) {
-                console.log('User logged in:', user.displayName);
+                // User amelogin - onyesha jina lake
+                document.getElementById('userDisplay').innerText = 'Habari, ' + (user.displayName || user.email);
+                document.getElementById('userDisplay').style.display = 'inline-block';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+            } else {
+                // User hajalogin - mrudishe auth.html
+                window.location.href = 'auth.html';
             }
+        });
+
+        async function logoutUser() {
+            await firebaseAuth.signOut();
+            window.location.href = 'auth.html';
+        }
+
+        // ==========================================
+        // 4. CALCULATOR LOGIC
+        // ==========================================
+        const CONSTANTS = { BRICKS_PER_M2: 52, CEMENT_MORTAR_PER_M2: 0.22, CEMENT_PLASTER_PER_M2: 0.15, SAND_PER_M3: 1.4, AGG_PER_M3: 1.1, STEEL_PER_M2: 0.012, TIMBER_PER_M2: 0.08, BATI_COV: 0.85, FOUND_D: 0.9, FOUND_W: 0.6, OPENING: 0.15 };
+        const els = { 
+            projectName: document.getElementById('projectName'), length: document.getElementById('length'), 
+            width: document.getElementById('width'), rooms: document.getElementById('rooms'), 
+            soilType: document.getElementById('soilType'), roofType: document.getElementById('roofType'), 
+            wastage: document.getElementById('wastage'), priceBrick: document.getElementById('priceBrick'), 
+            priceCement: document.getElementById('priceCement'), priceBati: document.getElementById('priceBati'), 
+            priceSand: document.getElementById('priceSand'), priceAggregate: document.getElementById('priceAggregate'), 
+            priceSteel: document.getElementById('priceSteel'), priceTimber: document.getElementById('priceTimber'), 
+            calculateBtn: document.getElementById('calculateBtn'), saveDbBtn: document.getElementById('saveDbBtn'), 
+            resultsDashboard: document.getElementById('resultsDashboard'), materialsBody: document.getElementById('materialsBody'), 
+            totalCostDisplay: document.getElementById('totalCostDisplay'), floorAreaDisplay: document.getElementById('floorAreaDisplay'), 
+            grandTotalCell: document.getElementById('grandTotalCell') 
+        };
+        
+        let currentResults = null;
+        let pollingInterval = null;
+
+        els.calculateBtn.addEventListener('click', () => {
+            const L = parseFloat(els.length.value), W = parseFloat(els.width.value), H = 2.7, R = parseInt(els.rooms.value), SF = parseFloat(els.soilType.value), RT = els.roofType.value, WF = 1 + (parseFloat(els.wastage.value)/100);
+            if(!L || !W) return alert('Ingiza urefu na upana!');
+            
+            const floorArea = L * W, perim = 2*(L+W), netWall = (perim * H * (1 + R*0.12)) * (1 - CONSTANTS.OPENING);
+            const roofArea = floorArea * (RT === 'hip' ? 1.5 : RT === 'flat' ? 1.05 : 1.3);
+            const foundVol = perim * CONSTANTS.FOUND_D * CONSTANTS.FOUND_W * SF;
+            
+            const mats = [
+                { n: 'Tofali', s: 'Kuta', q: Math.ceil(netWall * CONSTANTS.BRICKS_PER_M2 * WF), u: 'vipande', p: parseFloat(els.priceBrick.value) },
+                { n: 'Saruji', s: 'Msingi/Kuta', q: Math.ceil((netWall * CONSTANTS.CEMENT_MORTAR_PER_M2 + netWall*2 * CONSTANTS.CEMENT_PLASTER_PER_M2) * WF), u: 'mifuko', p: parseFloat(els.priceCement.value) },
+                { n: 'Bati', s: 'Paa', q: Math.ceil((roofArea / CONSTANTS.BATI_COV) * WF), u: 'vipande', p: parseFloat(els.priceBati.value) },
+                { n: 'Mchanga', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.SAND_PER_M3 + floorArea*0.15)/5) * WF), u: 'matori', p: parseFloat(els.priceSand.value) },
+                { n: 'Kokoto', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.AGG_PER_M3 + floorArea*0.12)/5) * WF), u: 'matori', p: parseFloat(els.priceAggregate.value) },
+                { n: 'Nondo', s: 'Sakafu', q: Math.ceil((floorArea * CONSTANTS.STEEL_PER_M2 * WF * 1000)/74), u: 'nondo', p: parseFloat(els.priceSteel.value) },
+                { n: 'Mbao', s: 'Paa', q: Math.ceil(roofArea * CONSTANTS.TIMBER_PER_M2 * WF), u: 'vipande', p: parseFloat(els.priceTimber.value) }
+            ];
+
+            let total = 0; els.materialsBody.innerHTML = '';
+            mats.forEach(m => { const t = m.q * m.p; total += t; els.materialsBody.innerHTML += `<tr><td>${m.n}</td><td>${m.s}</td><td>${m.q} ${m.u}</td><td>${m.p.toLocaleString()}</td><td>${t.toLocaleString()}</td></tr>`; });
+            
+            els.totalCostDisplay.innerText = 'TZS ' + total.toLocaleString(); els.floorAreaDisplay.innerText = floorArea.toFixed(1) + ' m²'; els.grandTotalCell.innerText = 'TZS ' + total.toLocaleString();
+            els.resultsDashboard.classList.remove('hidden'); els.resultsDashboard.scrollIntoView({behavior: 'smooth'});
+            currentResults = { projectName: els.projectName.value, length: L, width: W, rooms: R, totalCost: total, date: new Date().toISOString() };
+        });
+
+        // ==========================================
+        // 5. SAVE TO DB (Appwrite)
+        // ==========================================
+        els.saveDbBtn.addEventListener('click', async () => {
+            if(!currentResults) return alert('Kokotoa kwanza!');
+            try {
+                const user = firebaseAuth.currentUser;
+                await appwriteDatabases.createDocument(DB_ID, ESTIMATES_COL, Appwrite.ID.unique(), {
+                    projectName: currentResults.projectName, 
+                    length: currentResults.length, 
+                    width: currentResults.width, 
+                    rooms: currentResults.rooms, 
+                    totalCost: currentResults.totalCost, 
+                    createdAt: currentResults.date,
+                    userId: user.uid  // Firebase User ID
+                });
+                alert('✅ Hesabu imehifadhiwa!');
+            } catch (error) { alert('❌ Imeshindwa: ' + error.message); }
+        });
+
+        // ==========================================
+        // 6. PAYMENT LOGIC
+        // ==========================================
+        function openPaymentModal() {
+            if(!currentResults) return alert('Kokotoa kwanza!');
+            document.getElementById('paymentModal').style.display = 'flex';
+            document.getElementById('paymentStatusMsg').innerText = '';
+            document.getElementById('downloadVerifiedPdfBtn').classList.add('hidden');
+            document.getElementById('submitPaymentBtn').classList.remove('hidden');
+            document.getElementById('transactionId').value = '';
+        }
+        function closePaymentModal() { document.getElementById('paymentModal').style.display = 'none'; if(pollingInterval) clearInterval(pollingInterval); }
+
+        async function submitPayment() {
+            const txId = document.getElementById('transactionId').value.trim().toUpperCase();
+            const msgDiv = document.getElementById('paymentStatusMsg');
+            const btn = document.getElementById('submitPaymentBtn');
+            if(txId.length < 5) return msgDiv.innerText = 'Ingiza TX ID sahihi!';
+
+            btn.disabled = true; btn.innerHTML = 'Inasubiri...'; msgDiv.innerText = 'Tunasubiri uthibitisho...';
+            try {
+                const user = firebaseAuth.currentUser;
+                await appwriteDatabases.createDocument(DB_ID, PAYMENTS_COL, Appwrite.ID.unique(), { 
+                    order_id: 'ORD-'+Date.now(), 
+                    expected_amount: 3000, 
+                    transaction_id: txId, 
+                    status: 'PENDING', 
+                    userId: user.uid,
+                    created_at: new Date().toISOString() 
+                });
+                msgDiv.innerText = '✅ Imesajiliwa! Subiri admin...'; btn.classList.add('hidden');
+                
+                pollingInterval = setInterval(async () => {
+                    try {
+                        const res = await appwriteDatabases.listDocuments(DB_ID, PAYMENTS_COL, [Appwrite.Query.equal('transaction_id', txId)]);
+                        if(res.documents[0]?.status === 'VERIFIED') {
+                            clearInterval(pollingInterval); msgDiv.innerText = '🎉 Yamethibitishwa!'; document.getElementById('downloadVerifiedPdfBtn').classList.remove('hidden');
+                        }
+                    } catch(e) {}
+                }, 5000);
+            } catch (error) { msgDiv.innerText = 'Imeshindwa!'; btn.disabled = false; btn.innerHTML = 'Thibitisha'; }
+        }
+
+        function downloadFinalPDF() {
+            if(!currentResults) return;
+            const element = document.getElementById('resultsDashboard');
+            const opt = { margin: 10, filename: `BOQ_${currentResults.projectName}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
+            html2pdf().set(opt).from(element).save();
+            closePaymentModal();
+        }
+
+        // ==========================================
+        // 7. PRELOADER & THEME
+        // ==========================================
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) setTimeout(() => { preloader.style.display = 'none'; }, 500);
+        });
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
         });
     </script>
 </body>
