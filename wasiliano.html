@@ -4,41 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wasiliana Nasi - Smart Ujenzi TZ</title>
-    
-    <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Appwrite SDK -->
     <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
-    
-    <!-- ⚠️ MUHIMU: CSS Kuu (Tumeweka ?v=2.0 kulazimisha browser kupakia CSS mpya) -->
-    <link rel="stylesheet" href="style.css?v=2.0">
+    <!-- 👇 HII NDIO LINK MUHIMU ZAIDI - absolute path -->
+    <link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 
-    <!-- PRELOADER -->
     <div id="preloader">
         <div class="loader-logo"><i class="fas fa-hard-hat"></i></div>
         <div class="loader-bar"></div>
         <div class="loader-text">INAPAKIA...</div>
     </div>
 
-    <!-- NAVIGATION -->
     <nav class="navbar">
         <div class="container nav-container">
-            <a href="index.html" class="nav-logo">
+            <a href="/index.html" class="nav-logo">
                 <div class="nav-logo-icon"><i class="fas fa-hard-hat"></i></div>
                 <span>Smart Ujenzi TZ</span>
             </a>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link">Nyumbani</a></li>
-                <li><a href="kokotoa.html" class="nav-link">Kokotoa</a></li>
-                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
-                <li><a href="mwongozo.html" class="nav-link">Mwongozo</a></li>
-                <li><a href="kuhusu.html" class="nav-link">Kuhusu</a></li>
-                <li><a href="wasiliana.html" class="nav-link active">Wasiliana</a></li>
+                <li><a href="/index.html" class="nav-link">Nyumbani</a></li>
+                <li><a href="/kokotoa.html" class="nav-link">Kokotoa</a></li>
+                <li><a href="/dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="/mwongozo.html" class="nav-link">Mwongozo</a></li>
+                <li><a href="/kuhusu.html" class="nav-link">Kuhusu</a></li>
+                <li><a href="/wasiliana.html" class="nav-link active">Wasiliana</a></li>
             </ul>
             <div class="nav-actions">
                 <button class="btn btn-icon btn-secondary" id="themeToggle"><i class="fas fa-moon"></i></button>
@@ -47,12 +40,9 @@
         </div>
     </nav>
 
-    <!-- MAIN CONTENT (Code Yako Imewekwa Hapa) -->
     <main class="section">
         <div class="container container-narrow">
             <div class="card">
-                
-                <!-- CODE YAKO YA WASILIANA -->
                 <div style="text-align: center; margin-bottom: 40px;">
                     <span class="section-tag">Tupo Hapa Kwa Ajili Yako</span>
                     <h1 class="section-title">Wasiliana <span class="text-gradient">Nasi</span></h1>
@@ -99,13 +89,10 @@
                         </button>
                     </form>
                 </div>
-                <!-- MWISHO WA CODE YAKO -->
-
             </div>
         </div>
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom" style="border: none; padding: 0; justify-content: center;">
@@ -114,20 +101,15 @@
         </div>
     </footer>
 
-    <!-- FLOATING WHATSAPP -->
     <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
 
-    <!-- SCRIPTS -->
-    <script src="script.js"></script>
-    
-    <!-- Script ya Fomu ya WhatsApp -->
+    <script src="/script.js"></script>
     <script>
         function sendToWhatsApp(e) {
             e.preventDefault();
             const name = document.getElementById('cName').value;
             const subject = document.getElementById('cSubject').value;
             const message = document.getElementById('cMessage').value;
-            
             const text = `Habari Smart Ujenzi TZ!%0A%0AJina: ${name}%0AMada: ${subject}%0AUjumbe: ${message}`;
             window.open(`https://wa.me/255671441699?text=${text}`, '_blank');
         }
