@@ -7,8 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Appwrite SDK & PDF -->
     <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -74,8 +77,8 @@
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
                             <h2 style="margin: 0;"><i class="fas fa-chart-pie" style="color: var(--primary-600);"></i> Matokeo</h2>
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                <button class="btn btn-secondary btn-sm" id="saveDbBtn"><i class="fas fa-save"></i> Hifadhi kwenye Dashboard</button>
-                                <button class="btn btn-primary btn-sm" onclick="openPaymentModal()"><i class="fas fa-file-pdf"></i> Nunua & Pakua PDF (3,000)</button>
+                                <button class="btn btn-secondary btn-sm" id="saveDbBtn"><i class="fas fa-save"></i> Hifadhi</button>
+                                <button class="btn btn-primary btn-sm" onclick="openPaymentModal()"><i class="fas fa-file-pdf"></i> Nunua PDF (3,000)</button>
                             </div>
                         </div>
 
@@ -122,18 +125,27 @@
     <footer class="footer"><div class="container"><div class="footer-bottom" style="border: none; padding: 0; justify-content: center;"><p>&copy; 2026 Smart Ujenzi TZ.</p></div></div></footer>
     <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
 
-    <!-- SCRIPT KUU (Ina Preloader, Theme Toggle, na Appwrite Init) -->
-    <script src="script.js"></script>
-    
     <script>
-        // 1. TUNATUMIA 'databases' NA 'account' ZINAZOTOKA KWENDE script.js
-        // (Hakuna const client/databases/account hapa tena, hivyo hakuna error!)
-        
+        // 1. APPWRITE INIT (Iliyorekebishwa - Self-contained)
+        const client = new Appwrite.Client().setEndpoint('https://cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
+        const account = new Appwrite.Account(client);
+        const databases = new Appwrite.Databases(client);
         const DB_ID = '6b3410b2002cee747ee4';
         const ESTIMATES_COL = '6b341455001c527556e2';
         const PAYMENTS_COL = '6b3416a9001af02bda73';
 
-        // 2. AUTH CHECK (Lango la Kuingia)
+        // 2. PRELOADER & THEME (Inline ili kuepuka script.js conflicts)
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) { setTimeout(() => { preloader.style.display = 'none'; }, 500); }
+        });
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        });
+
+        // 3. AUTH CHECK
         async function checkAuth() {
             try {
                 const user = await account.get();
@@ -151,9 +163,21 @@
             window.location.href = 'auth.html';
         }
 
-        // 3. CALCULATOR LOGIC
+        // 4. CALCULATOR LOGIC
         const CONSTANTS = { BRICKS_PER_M2: 52, CEMENT_MORTAR_PER_M2: 0.22, CEMENT_PLASTER_PER_M2: 0.15, SAND_PER_M3: 1.4, AGG_PER_M3: 1.1, STEEL_PER_M2: 0.012, TIMBER_PER_M2: 0.08, BATI_COV: 0.85, FOUND_D: 0.9, FOUND_W: 0.6, OPENING: 0.15 };
-        const els = { projectName: document.getElementById('projectName'), length: document.getElementById('length'), width: document.getElementById('width'), rooms: document.getElementById('rooms'), soilType: document.getElementById('soilType'), roofType: document.getElementById('roofType'), wastage: document.getElementById('wastage'), priceBrick: document.getElementById('priceBrick'), priceCement: document.getElementById('priceCement'), priceBati: document.getElementById('priceBati'), priceSand: document.getElementById('priceSand'), priceAggregate: document.getElementById('priceAggregate'), priceSteel: document.getElementById('priceSteel'), priceTimber: document.getElementById('priceTimber'), calculateBtn: document.getElementById('calculateBtn'), saveDbBtn: document.getElementById('saveDbBtn'), resultsDashboard: document.getElementById('resultsDashboard'), materialsBody: document.getElementById('materialsBody'), totalCostDisplay: document.getElementById('totalCostDisplay'), floorAreaDisplay: document.getElementById('floorAreaDisplay'), grandTotalCell: document.getElementById('grandTotalCell') };
+        const els = { 
+            projectName: document.getElementById('projectName'), length: document.getElementById('length'), 
+            width: document.getElementById('width'), rooms: document.getElementById('rooms'), 
+            soilType: document.getElementById('soilType'), roofType: document.getElementById('roofType'), 
+            wastage: document.getElementById('wastage'), priceBrick: document.getElementById('priceBrick'), 
+            priceCement: document.getElementById('priceCement'), priceBati: document.getElementById('priceBati'), 
+            priceSand: document.getElementById('priceSand'), priceAggregate: document.getElementById('priceAggregate'), 
+            priceSteel: document.getElementById('priceSteel'), priceTimber: document.getElementById('priceTimber'), 
+            calculateBtn: document.getElementById('calculateBtn'), saveDbBtn: document.getElementById('saveDbBtn'), 
+            resultsDashboard: document.getElementById('resultsDashboard'), materialsBody: document.getElementById('materialsBody'), 
+            totalCostDisplay: document.getElementById('totalCostDisplay'), floorAreaDisplay: document.getElementById('floorAreaDisplay'), 
+            grandTotalCell: document.getElementById('grandTotalCell') 
+        };
         
         let currentResults = null;
         let pollingInterval = null;
@@ -184,20 +208,18 @@
             currentResults = { projectName: els.projectName.value, length: L, width: W, rooms: R, totalCost: total, date: new Date().toISOString() };
         });
 
-        // 4. SAVE TO DB
+        // 5. SAVE TO DB
         els.saveDbBtn.addEventListener('click', async () => {
             if(!currentResults) return alert('Kokotoa kwanza!');
             try {
                 await databases.createDocument(DB_ID, ESTIMATES_COL, Appwrite.ID.unique(), {
                     projectName: currentResults.projectName, length: currentResults.length, width: currentResults.width, rooms: currentResults.rooms, totalCost: currentResults.totalCost, createdAt: currentResults.date
                 });
-                alert('✅ Hesabu imehifadhiwa kwenye Dashboard!');
-            } catch (error) {
-                alert('❌ Imeshindwa kuhifadhi: ' + error.message);
-            }
+                alert('✅ Hesabu imehifadhiwa!');
+            } catch (error) { alert('❌ Imeshindwa: ' + error.message); }
         });
 
-        // 5. PAYMENT LOGIC
+        // 6. PAYMENT LOGIC
         function openPaymentModal() {
             if(!currentResults) return alert('Kokotoa kwanza!');
             document.getElementById('paymentModal').style.display = 'flex';
@@ -217,7 +239,7 @@
             btn.disabled = true; btn.innerHTML = 'Inasubiri...'; msgDiv.innerText = 'Tunasubiri uthibitisho...';
             try {
                 await databases.createDocument(DB_ID, PAYMENTS_COL, Appwrite.ID.unique(), { order_id: 'ORD-'+Date.now(), expected_amount: 3000, transaction_id: txId, status: 'PENDING', created_at: new Date().toISOString() });
-                msgDiv.innerText = '✅ Imesajiliwa! Subiri admin athibitishe...'; btn.classList.add('hidden');
+                msgDiv.innerText = '✅ Imesajiliwa! Subiri admin...'; btn.classList.add('hidden');
                 
                 pollingInterval = setInterval(async () => {
                     try {
@@ -227,13 +249,11 @@
                         }
                     } catch(e) {}
                 }, 5000);
-            } catch (error) {
-                msgDiv.innerText = 'Imeshindwa! Angalia Permissions.'; btn.disabled = false; btn.innerHTML = 'Thibitisha';
-            }
+            } catch (error) { msgDiv.innerText = 'Imeshindwa!'; btn.disabled = false; btn.innerHTML = 'Thibitisha'; }
         }
 
         function downloadFinalPDF() {
-            if(!currentResults) return alert('Kokotoa kwanza!');
+            if(!currentResults) return;
             const element = document.getElementById('resultsDashboard');
             const opt = { margin: 10, filename: `BOQ_${currentResults.projectName}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
             html2pdf().set(opt).from(element).save();
