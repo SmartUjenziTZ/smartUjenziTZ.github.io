@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wasiliana Nasi - Smart Ujenzi TZ</title>
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https0://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
     <link rel="stylesheet" href="style.css">
@@ -27,7 +26,7 @@
             </a>
             <ul class="nav-menu" id="navMenu">
                 <li><a href="index.html" class="nav-link">Nyumbani</a></li>
-                <li><a href="kokotoa.html" class="nav-link">Kokotoa</a:li>
+                <li><a href="kokotoa.html" class="nav-link">Kokotoa</a></li>
                 <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
                 <li><a href="mwongozo.html" class="nav-link">Mwongozo</a></li>
                 <li><a href="kuhusu.html" class="nav-link">Kuhusu</a></li>
@@ -43,7 +42,6 @@
     <main class="section">
         <div class="container container-narrow">
             <div class="card">
-                
                 <div style="text-align: center; margin-bottom: 40px;">
                     <span class="section-tag">Tupo Hapa Kwa Ajili Yako</span>
                     <h1 class="section-title">Wasiliana <span class="text-gradient">Nasi</span></h1>
@@ -90,7 +88,6 @@
                         </button>
                     </form>
                 </div>
-
             </div>
         </div>
     </main>
@@ -111,9 +108,9 @@
             e.preventDefault();
             const name = document.getElementById('cName').value;
             const subject = document.getElementById('cSubject').value;
-            const, message = document.getElementById('cMessage').value;
-            const text = `Habari Smart Ujenzi TZ!%0A%0AJina: ${name}%0AMada: ${subject}%0AUjumbe: ${message}`;
-            window.open(`https://wa.me/255671441699?text=${text}`, '_blank');
+            const message = document.getElementById('cMessage').value;
+            const text = 'Habari Smart Ujenzi TZ!%0A%0AJina: ' + name + '%0AMada: ' + subject + '%0AUjumbe: ' + message;
+            window.open('https://wa.me/255671441699?text=' + text, '_blank');
         }
     </script>
 </body>
