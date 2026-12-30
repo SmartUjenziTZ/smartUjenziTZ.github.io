@@ -7,12 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Appwrite SDK -->
     <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
-    <!-- PDF Generator (Bila defer ili ipakike haraka) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,11 +22,12 @@
                 <li><a href="index.html" class="nav-link">Nyumbani</a></li>
                 <li><a href="kokotoa.html" class="nav-link active">Kokotoa</a></li>
                 <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
-                <li><a href="auth.html" class="nav-link">Ingia</a></li>
             </ul>
             <div class="nav-actions">
+                <!-- User Info (Itaonekana baada ya login) -->
+                <span id="userDisplay" style="font-weight: 600; color: var(--primary-600); margin-right: 10px; display: none;"></span>
+                <button id="logoutBtn" class="btn btn-ghost btn-sm" style="display: none;" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Toka</button>
                 <button class="btn btn-icon btn-secondary" id="themeToggle"><i class="fas fa-moon"></i></button>
-                <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
             </div>
         </div>
     </nav>
@@ -46,36 +43,12 @@
                 <div class="card">
                     <h3 style="margin-bottom: 20px;"><i class="fas fa-ruler-combined" style="color: var(--primary-600);"></i> 1. Vipimo vya Nyumba</h3>
                     <div class="form-grid form-grid-2">
-                        <div class="form-group">
-                            <label class="form-label">Jina la Mradi</label>
-                            <input type="text" id="projectName" class="form-input" value="Nyumba Yangu">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Urefu (Mita)</label>
-                            <input type="number" id="length" class="form-input" value="12" min="1">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Upana (Mita)</label>
-                            <input type="number" id="width" class="form-input" value="10" min="1">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Vyumba vya Kulala</label>
-                            <select id="rooms" class="form-select">
-                                <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Aina ya Udongo</label>
-                            <select id="soilType" class="form-select">
-                                <option value="1.0">Kawaida (Sandy)</option><option value="1.2">Mfinyanzi (Clay)</option><option value="1.5">Miamba (Rocky)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Aina ya Paa</label>
-                            <select id="roofType" class="form-select">
-                                <option value="normal">Kawaida (Gable)</option><option value="hip">Kisasa (Hip)</option><option value="flat">Bapa (Flat)</option>
-                            </select>
-                        </div>
+                        <div class="form-group"><label class="form-label">Jina la Mradi</label><input type="text" id="projectName" class="form-input" value="Nyumba Yangu"></div>
+                        <div class="form-group"><label class="form-label">Urefu (Mita)</label><input type="number" id="length" class="form-input" value="12" min="1"></div>
+                        <div class="form-group"><label class="form-label">Upana (Mita)</label><input type="number" id="width" class="form-input" value="10" min="1"></div>
+                        <div class="form-group"><label class="form-label">Vyumba vya Kulala</label><select id="rooms" class="form-select"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
+                        <div class="form-group"><label class="form-label">Aina ya Udongo</label><select id="soilType" class="form-select"><option value="1.0">Kawaida (Sandy)</option><option value="1.2">Mfinyanzi (Clay)</option><option value="1.5">Miamba (Rocky)</option></select></div>
+                        <div class="form-group"><label class="form-label">Aina ya Paa</label><select id="roofType" class="form-select"><option value="normal">Kawaida (Gable)</option><option value="hip">Kisasa (Hip)</option><option value="flat">Bapa (Flat)</option></select></div>
                     </div>
 
                     <h3 style="margin: 30px 0 20px;"><i class="fas fa-tags" style="color: var(--accent-500);"></i> 2. Bei za Vifaa (TZS)</h3>
@@ -101,8 +74,8 @@
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
                             <h2 style="margin: 0;"><i class="fas fa-chart-pie" style="color: var(--primary-600);"></i> Matokeo</h2>
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                <button class="btn btn-secondary btn-sm" id="saveDbBtn"><i class="fas fa-save"></i> Hifadhi</button>
-                                <button class="btn btn-primary btn-sm" onclick="openPaymentModal()"><i class="fas fa-file-pdf"></i> Pakua PDF (3,000)</button>
+                                <button class="btn btn-secondary btn-sm" id="saveDbBtn"><i class="fas fa-save"></i> Hifadhi kwenye Dashboard</button>
+                                <button class="btn btn-primary btn-sm" onclick="openPaymentModal()"><i class="fas fa-file-pdf"></i> Nunua & Pakua PDF (3,000)</button>
                             </div>
                         </div>
 
@@ -154,11 +127,33 @@
         // 1. APPWRITE INIT
         const client = new Appwrite.Client().setEndpoint('https://cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
         const databases = new Appwrite.Databases(client);
+        const account = new Appwrite.Account(client);
         const DB_ID = '6b3410b2002cee747ee4';
         const ESTIMATES_COL = '6b341455001c527556e2';
         const PAYMENTS_COL = '6b3416a9001af02bda73';
 
-        // 2. CALCULATOR LOGIC
+        // 2. AUTH CHECK (Lango la Kuingia)
+        async function checkAuth() {
+            try {
+                const user = await account.get();
+                // User ameingia, onyesha jina lake
+                document.getElementById('userDisplay').innerText = 'Habari, ' + user.name;
+                document.getElementById('userDisplay').style.display = 'inline-block';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+            } catch (error) {
+                // User hajayingia, mrudishe auth.html
+                window.location.href = 'auth.html';
+            }
+        }
+        checkAuth(); // Endesha hii mara page inapofunguka
+
+        // Logout Function
+        async function logoutUser() {
+            await account.deleteSession('current');
+            window.location.href = 'auth.html';
+        }
+
+        // 3. CALCULATOR LOGIC
         const CONSTANTS = { BRICKS_PER_M2: 52, CEMENT_MORTAR_PER_M2: 0.22, CEMENT_PLASTER_PER_M2: 0.15, SAND_PER_M3: 1.4, AGG_PER_M3: 1.1, STEEL_PER_M2: 0.012, TIMBER_PER_M2: 0.08, BATI_COV: 0.85, FOUND_D: 0.9, FOUND_W: 0.6, OPENING: 0.15 };
         const els = { projectName: document.getElementById('projectName'), length: document.getElementById('length'), width: document.getElementById('width'), rooms: document.getElementById('rooms'), soilType: document.getElementById('soilType'), roofType: document.getElementById('roofType'), wastage: document.getElementById('wastage'), priceBrick: document.getElementById('priceBrick'), priceCement: document.getElementById('priceCement'), priceBati: document.getElementById('priceBati'), priceSand: document.getElementById('priceSand'), priceAggregate: document.getElementById('priceAggregate'), priceSteel: document.getElementById('priceSteel'), priceTimber: document.getElementById('priceTimber'), calculateBtn: document.getElementById('calculateBtn'), saveDbBtn: document.getElementById('saveDbBtn'), resultsDashboard: document.getElementById('resultsDashboard'), materialsBody: document.getElementById('materialsBody'), totalCostDisplay: document.getElementById('totalCostDisplay'), floorAreaDisplay: document.getElementById('floorAreaDisplay'), grandTotalCell: document.getElementById('grandTotalCell') };
         
@@ -191,7 +186,7 @@
             currentResults = { projectName: els.projectName.value, length: L, width: W, rooms: R, totalCost: total, date: new Date().toISOString() };
         });
 
-        // 3. SAVE TO DB (With Error Handling)
+        // 4. SAVE TO DB
         els.saveDbBtn.addEventListener('click', async () => {
             if(!currentResults) return alert('Kokotoa kwanza!');
             try {
@@ -200,12 +195,11 @@
                 });
                 alert('✅ Hesabu imehifadhiwa kwenye Dashboard!');
             } catch (error) {
-                console.error(error);
-                alert('❌ Imeshindwa kuhifadhi. Sababu: ' + error.message + '\n\nTafadhali hakikisha ume-weka Permissions za "Any" kwenye table ya estimates kwenye Appwrite Console.');
+                alert('❌ Imeshindwa kuhifadhi: ' + error.message);
             }
         });
 
-        // 4. PAYMENT LOGIC
+        // 5. PAYMENT LOGIC
         function openPaymentModal() {
             if(!currentResults) return alert('Kokotoa kwanza!');
             document.getElementById('paymentModal').style.display = 'flex';
@@ -236,24 +230,16 @@
                     } catch(e) {}
                 }, 5000);
             } catch (error) {
-                msgDiv.innerText = 'Imeshindwa! Angalia Permissions za payments table.'; btn.disabled = false; btn.innerHTML = 'Thibitisha';
+                msgDiv.innerText = 'Imeshindwa! Angalia Permissions.'; btn.disabled = false; btn.innerHTML = 'Thibitisha';
             }
         }
 
-        // 5. PDF DOWNLOAD (Fixed)
         function downloadFinalPDF() {
             if(!currentResults) return alert('Kokotoa kwanza!');
-            if(typeof html2pdf === 'undefined') return alert('PDF library haijapakia. Refresh page!');
-            
             const element = document.getElementById('resultsDashboard');
             const opt = { margin: 10, filename: `BOQ_${currentResults.projectName}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
-            
-            try {
-                html2pdf().set(opt).from(element).save();
-                closePaymentModal();
-            } catch (error) {
-                alert('PDF imeshindwa kupakua: ' + error.message);
-            }
+            html2pdf().set(opt).from(element).save();
+            closePaymentModal();
         }
     </script>
 </body>
