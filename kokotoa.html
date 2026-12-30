@@ -24,10 +24,10 @@
                 <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
             </ul>
             <div class="nav-actions">
-                <!-- User Info (Itaonekana baada ya login) -->
                 <span id="userDisplay" style="font-weight: 600; color: var(--primary-600); margin-right: 10px; display: none;"></span>
                 <button id="logoutBtn" class="btn btn-ghost btn-sm" style="display: none;" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Toka</button>
                 <button class="btn btn-icon btn-secondary" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
             </div>
         </div>
     </nav>
@@ -122,12 +122,13 @@
     <footer class="footer"><div class="container"><div class="footer-bottom" style="border: none; padding: 0; justify-content: center;"><p>&copy; 2026 Smart Ujenzi TZ.</p></div></div></footer>
     <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
 
+    <!-- SCRIPT KUU (Ina Preloader, Theme Toggle, na Appwrite Init) -->
     <script src="script.js"></script>
+    
     <script>
-        // 1. APPWRITE INIT
-        const client = new Appwrite.Client().setEndpoint('https://cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
-        const databases = new Appwrite.Databases(client);
-        const account = new Appwrite.Account(client);
+        // 1. TUNATUMIA 'databases' NA 'account' ZINAZOTOKA KWENDE script.js
+        // (Hakuna const client/databases/account hapa tena, hivyo hakuna error!)
+        
         const DB_ID = '6b3410b2002cee747ee4';
         const ESTIMATES_COL = '6b341455001c527556e2';
         const PAYMENTS_COL = '6b3416a9001af02bda73';
@@ -136,18 +137,15 @@
         async function checkAuth() {
             try {
                 const user = await account.get();
-                // User ameingia, onyesha jina lake
                 document.getElementById('userDisplay').innerText = 'Habari, ' + user.name;
                 document.getElementById('userDisplay').style.display = 'inline-block';
                 document.getElementById('logoutBtn').style.display = 'inline-block';
             } catch (error) {
-                // User hajayingia, mrudishe auth.html
                 window.location.href = 'auth.html';
             }
         }
-        checkAuth(); // Endesha hii mara page inapofunguka
+        checkAuth();
 
-        // Logout Function
         async function logoutUser() {
             await account.deleteSession('current');
             window.location.href = 'auth.html';
