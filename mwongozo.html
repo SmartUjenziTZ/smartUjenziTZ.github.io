@@ -1,30 +1,94 @@
-<div style="text-align: center; margin-bottom: 40px;">
-    <span class="section-tag">Elimu ya Ujenzi</span>
-    <h1 class="section-title">Mwongozo wa <span class="text-gradient">Kujenga Nyumba</span></h1>
-</div>
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mwongozo wa Ujenzi - Smart Ujenzi TZ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<div class="features-grid" style="grid-template-columns: 1fr;">
-    <div class="card card-hover" style="display: flex; gap: 20px; align-items: flex-start;">
-        <div class="feature-icon" style="margin: 0;"><i class="fas fa-search-location"></i></div>
-        <div>
-            <h3 style="margin-bottom: 10px;">1. Chunguza Udongo Kabla Ya Kuanza</h3>
-            <p style="color: var(--text-secondary);">Aina ya udongo inaamua ukubwa wa msingi. Udongo wa mfinyanzi (clay) unahitaji msingi mpana zaidi kuliko udongo wa mchanga. Hii inaweza kuongeza gharama za saruji na kokoto hadi 50%.</p>
-        </div>
+    <div id="preloader">
+        <div class="loader-logo"><i class="fas fa-hard-hat"></i></div>
+        <div class="loader-bar"></div>
+        <div class="loader-text">INAPAKIA...</)
     </div>
 
-    <div class="card card-hover" style="display: flex; gap: 20px; align-items: flex-start;">
-        <div class="feature-icon" style="margin: 0;"><i class="fas fa-layer-group"></i></div>
-        <div>
-            <h3 style="margin-bottom: 10px;">2. Chagua Vifaa Vya Ubora</h3>
-            <p style="color: var(--text-secondary);">Usiokoe kwenye saruji na nondo. Saruji iliyoisha muda (expired) haina nguvu ya kufunga. Nondo za kutu zinafanya slab iwe dhaifu. Daima nunua kutoka maduka yanayojulikana.</p>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon"><i class="fas fa-hard-hat"></i></div>
+                <span>Smart Ujenzi TZ</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Nyumbani</a></li>
+                <li><a href="kokotoa.html" class="nav-link">Kokotoa</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="mwongozo.html" class="nav-link active">Mwongozo</a></li>
+                <li><a href="kuhusu.html" class="nav-link">Kuhusu</a></li>
+                <li><a href="wasiliana.html" class="nav-link">Wasiliana</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon btn-secondary" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+            </div>
         </div>
-    </div>
+    </nav>
 
-    <div class="card card-hover" style="display: flex; gap: 20px; align-items: flex-start;">
-        <div class="feature-icon" style="margin: 0;"><i class="fas fa-file-contract"></i></div>
-        <div>
-            <h3 style="margin-bottom: 10px;">3. Pata Makadirio (BOQ) Kabla ya Kuanza</h3>
-            <p style="color: var(--text-secondary);">Kutumia Smart Ujenzi TZ kukupa wazo la gharama, lakini daima ulipa mhandisi mtaalamu atengeneze BOQ rasmi na michoro ya kiufundi (structural drawings) kabla ya fundi kuanza kuchimba msingi.</p>
+    <main class="section">
+        <div class="container container-narrow">
+            <div class="card">
+                
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <span class="section-tag">Elimu ya Ujenzi</span>
+                    <h1 class="section-title">Mwongozo wa <span class="text-gradient">Kujenga Nyumba</span></h1>
+                </div>
+
+                <div class="features-grid" style="grid-template-columns: 1fr;">
+                    <div class="card card-hover" style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div class="feature-icon" style="margin: 0;"><i class="fas fa-search-location"></i></div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">1. Chunguza Udongo Kabla Ya Kuanza</h3>
+                            <p style="color: var(--text-secondary);">Aina ya udongo inaamua ukubwa wa msingi. Udongo wa mfinyanzi (clay) unahitaji msingi mpana zaidi kuliko udongo wa mchanga. Hii inaweza kuongeza gharama za saruji na kokoto hadi 50%.</p>
+                        </div>
+                    </div>
+
+                    <div class="card card-hover" style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div class="feature-icon" style="margin: 0;"><i class="fas fa-layer-group"></i></div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">2. Chagua Vifaa Vya Ubora</h3>
+                            <p style="color: var(--text-secondary);">Usiokoe kwenye saruji na nondo. Saruji iliyoisha muda (expired) haina nguvu ya kufunga. Nondo za kutu zinafanya slab iwe dhaifu. Daima nunua kutoka maduka yanayojulikana.</p>
+                        </div>
+                    </div>
+
+                    <div class="card card-hover" style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div class="feature-icon" style="margin: 0;"><i class="fas fa-file-contract"></i></div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">3. Pata Makadirio (BOQ) Kabla ya Kuanza</h3>
+                            <p style="color: var(--text-secondary);">Kutumia Smart Ujenzi TZ kukupa wazo la gharama, lakini daima ulipa mhandisi mtaalamu atengeneze BOQ rasmi na michoro ya kiufundi (structural drawings) kabla ya fundi k  kuanza kuchimba msingi.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
-    </div>
-</div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border: none; padding: 0; justify-content: center;">
+                <p>&copy; 2026 Smart Ujenzi TZ. Haki zote zimehifadhiwa.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="script.js"></script>
+</body>
+</html>
