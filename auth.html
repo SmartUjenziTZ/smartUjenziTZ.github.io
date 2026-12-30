@@ -29,7 +29,7 @@
                 <div style="text-align: center; margin-bottom: 30px;">
                     <div class="feature-icon" style="margin: 0 auto 15px;"><i class="fas fa-user-lock"></i></div>
                     <h1 class="section-title" style="font-size: 1.8rem;">Karibu Tena!</h1>
-                    <p style="color: var(--text-secondary);">Ingia au jisajili ili kuhifadhi miradi yako.</p>
+                    <p style="color: var(--text-secondary);">Ingia au jisajili ili kuhifadhi miradi yako na kupakua PDF.</p>
                 </div>
 
                 <!-- Toggle Buttons -->
@@ -73,10 +73,12 @@
         </div>
     </main>
 
-    <script src="script.js"></script>
+    <footer class="footer"><div class="container"><div class="footer-bottom" style="border: none; padding: 0; justify-content: center;"><p>&copy; 2026 Smart Ujenzi TZ.</p></div></div></footer>
+
     <script>
-        // AUTH LOGIC
-        const account = new Appwrite.Account(window.client || new Appwrite.Client().setEndpoint('https://cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1'));
+        // Appwrite Config
+        const client = new Appwrite.Client().setEndpoint('https://cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
+        const account = new Appwrite.Account(client);
 
         // Toggle Forms
         document.getElementById('showLogin').addEventListener('click', () => {
@@ -105,12 +107,14 @@
                 msg.style.color = 'var(--primary-600)';
                 msg.innerText = 'Inatengeneza akaunti...';
                 
+                // Create User
                 await account.create(Appwrite.ID.unique(), email, password, name);
+                // Auto Login
                 await account.createEmailSession(email, password);
                 
                 msg.style.color = 'green';
-                msg.innerText = 'Umesajiliwa! Inaelekeza kwenye Dashboard...';
-                setTimeout(() => window.location.href = 'dashboard.html', 1500);
+                msg.innerText = 'Umesajiliwa! Inaelekeza...';
+                setTimeout(() => window.location.href = 'kokotoa.html', 1500);
             } catch (error) {
                 msg.style.color = 'red';
                 msg.innerText = 'Imeshindwa: ' + error.message;
@@ -132,7 +136,7 @@
                 
                 msg.style.color = 'green';
                 msg.innerText = 'Umeingia! Inaelekeza...';
-                setTimeout(() => window.location.href = 'dashboard.html', 1000);
+                setTimeout(() => window.location.href = 'kokotoa.html', 1000);
             } catch (error) {
                 msg.style.color = 'red';
                 msg.innerText = 'Imeshindwa: Email au Nenosiri si sahihi.';
