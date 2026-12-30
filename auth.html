@@ -12,393 +12,90 @@
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f1f5f9; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
         
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #f1f5f9;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+        .auth-container { display: flex; width: 100%; max-width: 1100px; min-height: 650px; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15); }
         
-        /* Main Container */
-        .auth-container {
-            display: flex;
-            width: 100%;
-            max-width: 1100px;
-            min-height: 650px;
-            background: white;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
-        }
+        /* LEFT SIDE */
+        .auth-left { flex: 1; background: linear-gradient(135deg, #0a0f1c 0%, #0f172a 50%, #064e3b 100%); position: relative; padding: 50px 40px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+        .auth-left::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px); background-size: 40px 40px; animation: gridMove 20s linear infinite; }
+        @keyframes gridMove { from { transform: translate(0, 0); } to { transform: translate(40px, 40px); } }
         
-        /* ===== LEFT SIDE - BRANDING ===== */
-        .auth-left {
-            flex: 1;
-            background: linear-gradient(135deg, #0a0f1c 0%, #0f172a 50%, #064e3b 100%);
-            position: relative;
-            padding: 50px 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-        }
-        
-        /* Animated Grid Background */
-        .auth-left::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: 
-                linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px);
-            background-size: 40px 40px;
-            animation: gridMove 20s linear infinite;
-        }
-        @keyframes gridMove {
-            from { transform: translate(0, 0); }
-            to { transform: translate(40px, 40px); }
-        }
-        
-        /* Glowing Orbs */
-        .glow-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(60px);
-            opacity: 0.5;
-            animation: float 8s ease-in-out infinite;
-        }
+        .glow-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5; animation: float 8s ease-in-out infinite; }
         .glow-orb-1 { width: 300px; height: 300px; background: #10b981; top: -100px; right: -100px; }
         .glow-orb-2 { width: 250px; height: 250px; background: #059669; bottom: -80px; left: -80px; animation-delay: 2s; }
-        .glow-orb-3 { width: 200px; height: 200px; background: #3b82f6; top: 50%; left: 50%; animation-delay: 4s; }
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0); }
-            50% { transform: translate(20px, -20px); }
-        }
+        @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -20px); } }
         
-        /* Logo */
-        .brand-logo {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-        }
-        .brand-logo-icon {
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, #10b981, #059669);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            color: white;
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
-        }
+        .brand-logo { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: white; }
+        .brand-logo-icon { width: 45px; height: 45px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: white; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4); }
         .brand-logo span { color: #10b981; }
         
-        /* Hero Content */
-        .brand-content {
-            position: relative;
-            z-index: 2;
-            color: white;
-            margin-top: 40px;
-        }
-        .brand-content h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 2.8rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            letter-spacing: -0.02em;
-        }
-        .brand-content h1 .highlight {
-            background: linear-gradient(135deg, #10b981, #6ee7b7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .brand-content p {
-            font-size: 1.05rem;
-            color: rgba(255, 255, 255, 0.75);
-            line-height: 1.6;
-            max-width: 400px;
-        }
+        .brand-content { position: relative; z-index: 2; color: white; margin-top: 40px; }
+        .brand-content h1 { font-family: 'Space Grotesk', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.02em; }
+        .brand-content h1 .highlight { background: linear-gradient(135deg, #10b981, #6ee7b7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .brand-content p { font-size: 1.05rem; color: rgba(255, 255, 255, 0.75); line-height: 1.6; max-width: 400px; }
         
-        /* Floating Stats Cards */
-        .floating-stats {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 40px;
-        }
-        .stat-card {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 16px;
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            width: fit-content;
-            animation: slideIn 0.6s ease-out both;
-        }
+        .floating-stats { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 15px; margin-top: 40px; }
+        .stat-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 15px; width: fit-content; animation: slideIn 0.6s ease-out both; }
         .stat-card:nth-child(1) { animation-delay: 0.2s; }
         .stat-card:nth-child(2) { animation-delay: 0.4s; margin-left: 30px; }
         .stat-card:nth-child(3) { animation-delay: 0.6s; margin-left: 60px; }
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-30px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        .stat-icon {
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, #10b981, #059669);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.1rem;
-        }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+        .stat-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; }
         .stat-info { color: white; }
         .stat-label { font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); margin-bottom: 2px; }
         .stat-value { font-size: 1.1rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
         
-        /* Bottom Badge */
-        .bottom-badge {
-            position: relative;
-            z-index: 2;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 8px 16px;
-            border-radius: 50px;
-            color: #6ee7b7;
-            font-size: 0.85rem;
-            font-weight: 500;
-            margin-top: 30px;
-        }
+        .bottom-badge { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 16px; border-radius: 50px; color: #6ee7b7; font-size: 0.85rem; font-weight: 500; margin-top: 30px; }
         
-        /* ===== RIGHT SIDE - FORM ===== */
-        .auth-right {
-            flex: 1;
-            padding: 50px 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            background: white;
-        }
+        /* RIGHT SIDE */
+        .auth-right { flex: 1; padding: 50px 60px; display: flex; flex-direction: column; justify-content: center; background: white; }
         
-        /* Tabs */
-        .auth-tabs {
-            display: flex;
-            background: #f1f5f9;
-            padding: 5px;
-            border-radius: 14px;
-            margin-bottom: 30px;
-        }
-        .auth-tab {
-            flex: 1;
-            padding: 12px;
-            text-align: center;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            color: #64748b;
-            transition: all 0.3s;
-        }
-        .auth-tab.active {
-            background: #0f172a;
-            color: white;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
+        .auth-tabs { display: flex; background: #f1f5f9; padding: 5px; border-radius: 14px; margin-bottom: 30px; }
+        .auth-tab { flex: 1; padding: 12px; text-align: center; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; color: #64748b; transition: all 0.3s; }
+        .auth-tab.active { background: #0f172a; color: white; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
         
-        /* Header */
         .form-header { margin-bottom: 28px; }
-        .form-header h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.9rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 8px;
-        }
+        .form-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
         .form-header p { color: #64748b; font-size: 0.95rem; }
         
-        /* Form Groups */
         .form-group { margin-bottom: 18px; }
-        .form-label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 8px;
-        }
+        .form-label { display: block; font-size: 0.875rem; font-weight: 600; color: #334155; margin-bottom: 8px; }
         
-        /* Input with Icon */
-        .input-wrapper {
-            position: relative;
-        }
-        .input-icon {
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #94a3b8;
-            font-size: 1rem;
-            pointer-events: none;
-        }
-        .form-input {
-            width: 100%;
-            padding: 13px 16px 13px 45px;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-family: inherit;
-            transition: all 0.3s;
-            background: #f8fafc;
-        }
-        .form-input:focus {
-            outline: none;
-            border-color: #10b981;
-            background: white;
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
-        }
-        .password-toggle {
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: #94a3b8;
-            cursor: pointer;
-            font-size: 1rem;
-            padding: 4px;
-        }
+        .input-wrapper { position: relative; }
+        .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 1rem; pointer-events: none; }
+        .form-input { width: 100%; padding: 13px 16px 13px 45px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 0.95rem; font-family: inherit; transition: all 0.3s; background: #f8fafc; }
+        .form-input:focus { outline: none; border-color: #10b981; background: white; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+        .password-toggle { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 1rem; padding: 4px; }
         .password-toggle:hover { color: #10b981; }
         
-        /* Remember & Forgot */
-        .form-options {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 22px;
-            font-size: 0.875rem;
-        }
-        .remember-me {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #475569;
-            cursor: pointer;
-        }
-        .remember-me input {
-            width: 16px;
-            height: 16px;
-            accent-color: #10b981;
-            cursor: pointer;
-        }
-        .forgot-link {
-            color: #10b981;
-            font-weight: 600;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
+        .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; font-size: 0.875rem; }
+        .remember-me { display: flex; align-items: center; gap: 8px; color: #475569; cursor: pointer; }
+        .remember-me input { width: 16px; height: 16px; accent-color: #10b981; cursor: pointer; }
+        .forgot-link { color: #10b981; font-weight: 600; text-decoration: none; cursor: pointer; }
         .forgot-link:hover { color: #059669; }
         
-        /* Submit Button */
-        .btn-auth {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-            font-family: inherit;
-        }
-        .btn-auth:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.45);
-        }
-        .btn-auth:active { transform: translateY(0); }
+        .btn-auth { width: 100%; padding: 14px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); font-family: inherit; }
+        .btn-auth:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.45); }
         .btn-auth:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
         
-        /* Switch Link */
-        .switch-link {
-            text-align: center;
-            margin-top: 20px;
-            color: #64748b;
-            font-size: 0.9rem;
-        }
-        .switch-link a {
-            color: #10b981;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-        }
+        .switch-link { text-align: center; margin-top: 20px; color: #64748b; font-size: 0.9rem; }
+        .switch-link a { color: #10b981; font-weight: 600; text-decoration: none; cursor: pointer; }
         .switch-link a:hover { color: #059669; }
         
-        /* Message */
-        .auth-message {
-            margin-top: 15px;
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 0.875rem;
-            text-align: center;
-            display: none;
-            font-weight: 500;
-        }
+        .auth-message { margin-top: 15px; padding: 12px 16px; border-radius: 10px; font-size: 0.875rem; text-align: center; display: none; font-weight: 500; }
         .auth-message.success { background: #dcfce7; color: #166534; display: block; }
         .auth-message.error { background: #fee2e2; color: #991b1b; display: block; }
-        .auth-message.info { background: #dbeafe; color: #1e40af; display: block; }
         
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 900px) {
-            .auth-container { flex-direction: column; max-width: 500px; }
-            .auth-left { padding: 40px 30px; min-height: 300px; }
-            .brand-content h1 { font-size: 2rem; }
-            .floating-stats { display: none; }
-            .auth-right { padding: 35px 25px; }
-        }
-        @media (max-width: 500px) {
-            body { padding: 10px; }
-            .auth-container { border-radius: 16px; }
-            .auth-left { padding: 30px 20px; min-height: 250px; }
-            .brand-content h1 { font-size: 1.6rem; }
-            .brand-logo { font-size: 1.2rem; }
-            .auth-right { padding: 25px 20px; }
-            .form-header h2 { font-size: 1.5rem; }
-        }
+        @media (max-width: 900px) { .auth-container { flex-direction: column; max-width: 500px; } .auth-left { padding: 40px 30px; min-height: 300px; } .brand-content h1 { font-size: 2rem; } .floating-stats { display: none; } .auth-right { padding: 35px 25px; } }
     </style>
 </head>
 <body>
 
     <div class="auth-container">
-        <!-- LEFT SIDE: Branding -->
         <div class="auth-left">
             <div class="glow-orb glow-orb-1"></div>
             <div class="glow-orb glow-orb-2"></div>
-            <div class="glow-orb glow-orb-3"></div>
             
             <div class="brand-logo">
                 <div class="brand-logo-icon"><i class="fas fa-hard-hat"></i></div>
@@ -412,35 +109,22 @@
                 <div class="floating-stats">
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-cubes"></i></div>
-                        <div class="stat-info">
-                            <div class="stat-label">Bricks</div>
-                            <div class="stat-value">4,250 pcs</div>
-                        </div>
+                        <div class="stat-info"><div class="stat-label">Bricks</div><div class="stat-value">4,250 pcs</div></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-grip-lines"></i></div>
-                        <div class="stat-info">
-                            <div class="stat-label">Steel Rebars</div>
-                            <div class="stat-value">185 bars</div>
-                        </div>
+                        <div class="stat-info"><div class="stat-label">Steel Rebars</div><div class="stat-value">185 bars</div></div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
-                        <div class="stat-info">
-                            <div class="stat-label">Accuracy</div>
-                            <div class="stat-value">99.2%</div>
-                        </div>
+                        <div class="stat-info"><div class="stat-label">Accuracy</div><div class="stat-value">99.2%</div></div>
                     </div>
                 </div>
             </div>
             
-            <div class="bottom-badge">
-                <i class="fas fa-rocket"></i>
-                2027 Material Estimation Engine
-            </div>
+            <div class="bottom-badge"><i class="fas fa-rocket"></i> 2027 Material Estimation Engine</div>
         </div>
 
-        <!-- RIGHT SIDE: Form -->
         <div class="auth-right">
             <div class="auth-tabs">
                 <div class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</div>
@@ -466,22 +150,15 @@
                     <div class="input-wrapper">
                         <i class="fas fa-lock input-icon"></i>
                         <input type="password" id="loginPassword" class="form-input" required placeholder="••••••••••••">
-                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)">
-                            <i class="fas fa-eye"></i>
-                        </button>
+                        <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)"><i class="fas fa-eye"></i></button>
                     </div>
                 </div>
                 <div class="form-options">
-                    <label class="remember-me">
-                        <input type="checkbox" id="rememberMe">
-                        <span>Remember me</span>
-                    </label>
-                    <a href="#" class="forgot-link" onclick="forgotPassword(event)">Forgot password?</a>
+                    <label class="remember-me"><input type="checkbox" id="rememberMe"><span>Remember me</span></label>
+                    <a class="forgot-link" onclick="forgotPassword(event)">Forgot password?</a>
                 </div>
                 <button type="submit" class="btn-auth" id="loginBtn">Sign In</button>
-                <div class="switch-link">
-                    Don't have an account? <a onclick="switchTab('register')">Sign up</a>
-                </div>
+                <div class="switch-link">Don't have an account? <a onclick="switchTab('register')">Sign up</a></div>
             </form>
 
             <!-- REGISTER FORM -->
@@ -505,15 +182,11 @@
                     <div class="input-wrapper">
                         <i class="fas fa-lock input-icon"></i>
                         <input type="password" id="regPassword" class="form-input" required minlength="8" placeholder="Create a strong password">
-                        <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)">
-                            <i class="fas fa-eye"></i>
-                        </button>
+                        <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)"><i class="fas fa-eye"></i></button>
                     </div>
                 </div>
                 <button type="submit" class="btn-auth" id="registerBtn" style="margin-top: 10px;">Create Account</button>
-                <div class="switch-link">
-                    Already have an account? <a onclick="switchTab('login')">Sign in</a>
-                </div>
+                <div class="switch-link">Already have an account? <a onclick="switchTab('login')">Sign in</a></div>
             </form>
 
             <div id="authMessage" class="auth-message"></div>
@@ -521,88 +194,43 @@
     </div>
 
     <script>
-        // Appwrite Init
-        const client = new Appwrite.Client()
-            .setEndpoint('https://nyc.cloud.appwrite.io/v1')
-            .setProject('6b34109300049b0b8dc1');
+        const client = new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
         const account = new Appwrite.Account(client);
 
-        // Tab Switching
         function switchTab(tab) {
             document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
             document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
             document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
             document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
-            
-            const title = document.getElementById('formTitle');
-            const subtitle = document.getElementById('formSubtitle');
-            if (tab === 'login') {
-                title.innerText = 'Welcome back';
-                subtitle.innerText = 'Enter your credentials to access your smartUjenzi workspace.';
-            } else {
-                title.innerText = 'Create your account';
-                subtitle.innerText = 'Start building smarter estimates in minutes.';
-            }
+            document.getElementById('formTitle').innerText = tab === 'login' ? 'Welcome back' : 'Create your account';
+            document.getElementById('formSubtitle').innerText = tab === 'login' ? 'Enter your credentials to access your smartUjenzi workspace.' : 'Start building smarter estimates in minutes.';
             hideMessage();
         }
 
-        // Password Toggle
         function togglePassword(inputId, btn) {
             const input = document.getElementById(inputId);
             const icon = btn.querySelector('i');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.className = 'fas fa-eye-slash';
-            } else {
-                input.type = 'password';
-                icon.className = 'fas fa-eye';
-            }
+            input.type = input.type === 'password' ? 'text' : 'password';
+            icon.className = input.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
         }
 
-        // Forgot Password
         async function forgotPassword(e) {
             e.preventDefault();
             const email = document.getElementById('loginEmail').value;
-            if (!email) {
-                showMessage('Please enter your email address first.', 'error');
-                return;
-            }
+            if (!email) return showMessage('Please enter your email address first.', 'error');
             try {
-                await account.createRecovery(email, 'https://smartujenzitz.github.io/auth.html');
+                await account.createRecovery(email, window.location.origin + window.location.pathname);
                 showMessage('✅ Recovery link sent to your email!', 'success');
-            } catch (error) {
-                showMessage('❌ ' + (error.message || 'Failed to send recovery link.'), 'error');
-            }
+            } catch (error) { showMessage('❌ ' + (error.message || 'Failed.'), 'error'); }
         }
 
-        // Messages
         function showMessage(msg, type) {
             const el = document.getElementById('authMessage');
-            el.innerText = msg;
-            el.className = 'auth-message ' + type;
+            el.innerText = msg; el.className = 'auth-message ' + type;
         }
         function hideMessage() { document.getElementById('authMessage').className = 'auth-message'; }
 
-        // Email Verification Check
-        async function checkVerification() {
-            const params = new URLSearchParams(window.location.search);
-            const userId = params.get('userId');
-            const secret = params.get('secret');
-            
-            if (userId && secret) {
-                showMessage('Verifying your email...', 'info');
-                try {
-                    await account.updateVerification(userId, secret);
-                    showMessage('✅ Email verified! You can now sign in.', 'success');
-                    setTimeout(() => switchTab('login'), 2000);
-                } catch (error) {
-                    showMessage('❌ Verification failed. Link may have expired.', 'error');
-                }
-            }
-        }
-        checkVerification();
-
-        // Register
+        // REGISTER (IMMEDIATE LOGIN - NO EMAIL VERIFICATION)
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('regName').value;
@@ -614,17 +242,20 @@
             hideMessage();
 
             try {
+                // 1. Create User
                 await account.create(Appwrite.ID.unique(), email, password, name);
-                await account.createVerification('https://smartujenzitz.github.io/auth.html');
-                showMessage('✅ Account created! Check your email for the verification link.', 'success');
-                btn.disabled = false; btn.innerText = 'Create Account';
+                // 2. Auto Login Immediately
+                await account.createEmailPasswordSession(email, password);
+                
+                showMessage('✅ Account created successfully! Redirecting...', 'success');
+                setTimeout(() => window.location.href = 'kokotoa.html', 1000);
             } catch (error) {
                 showMessage('❌ ' + (error.message || 'Failed to create account.'), 'error');
                 btn.disabled = false; btn.innerText = 'Create Account';
             }
         });
 
-        // Login
+        // LOGIN (NO EMAIL VERIFICATION CHECK)
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('loginEmail').value;
@@ -639,19 +270,8 @@
                 await account.createEmailPasswordSession(email, password);
                 const user = await account.get();
                 
-                if (!user.emailVerification) {
-                    await account.deleteSession('current');
-                    showMessage('⚠️ Email not verified. Please check your inbox.', 'error');
-                    btn.disabled = false; btn.innerText = 'Sign In';
-                    return;
-                }
-
-                // Remember me - extend session
-                if (remember) {
-                    localStorage.setItem('rememberedEmail', email);
-                } else {
-                    localStorage.removeItem('rememberedEmail');
-                }
+                if (remember) localStorage.setItem('rememberedEmail', email);
+                else localStorage.removeItem('rememberedEmail');
 
                 showMessage('✅ Welcome back, ' + user.name + '!', 'success');
                 setTimeout(() => window.location.href = 'kokotoa.html', 1000);
@@ -661,13 +281,9 @@
             }
         });
 
-        // Load remembered email
         window.addEventListener('DOMContentLoaded', () => {
             const remembered = localStorage.getItem('rememberedEmail');
-            if (remembered) {
-                document.getElementById('loginEmail').value = remembered;
-                document.getElementById('rememberMe').checked = true;
-            }
+            if (remembered) { document.getElementById('loginEmail').value = remembered; document.getElementById('rememberMe').checked = true; }
         });
     </script>
 </body>
