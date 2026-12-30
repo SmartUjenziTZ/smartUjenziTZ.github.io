@@ -10,32 +10,22 @@
     <link rel="stylesheet" href="style.css">
     
     <style>
-        /* ===== PRELOADER STYLES ===== */
+        /* ===== PRELOADER ===== */
         #preloader {
             position: fixed; inset: 0; background: #ffffff; z-index: 99999;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.4s ease;
         }
         [data-theme="dark"] #preloader { background: #0f172a; }
-        .loader-logo {
-            font-size: 3.5rem; color: #10b981; margin-bottom: 20px;
-            animation: bounce 1.5s infinite ease-in-out;
-        }
-        .loader-bar {
-            width: 200px; height: 4px; background: #e2e8f0; border-radius: 2px; overflow: hidden;
-        }
+        .loader-logo { font-size: 3.5rem; color: #10b981; margin-bottom: 20px; animation: bounce 1.5s infinite ease-in-out; }
+        .loader-bar { width: 200px; height: 4px; background: #e2e8f0; border-radius: 2px; overflow: hidden; }
         [data-theme="dark"] .loader-bar { background: #334155; }
-        .loader-bar::after {
-            content: ''; display: block; width: 40%; height: 100%; background: #10b981;
-            animation: loading 1.2s infinite ease-in-out;
-        }
-        .loader-text {
-            margin-top: 20px; font-weight: 700; color: #64748b; letter-spacing: 3px; font-size: 0.85rem;
-        }
+        .loader-bar::after { content: ''; display: block; width: 40%; height: 100%; background: #10b981; animation: loading 1.2s infinite ease-in-out; }
+        .loader-text { margin-top: 20px; font-weight: 700; color: #64748b; letter-spacing: 3px; font-size: 0.85rem; }
         @keyframes loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(350%); } }
         @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
 
-        /* ===== AUTH PAGE STYLES ===== */
+        /* ===== AUTH STYLES ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: #f1f5f9; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
         .auth-container { display: flex; width: 100%; max-width: 1100px; min-height: 650px; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15); }
@@ -90,13 +80,14 @@
 </head>
 <body>
 
-    <!-- PRELOADER (Imeundwa na Fail-Safe) -->
+    <!-- PRELOADER -->
     <div id="preloader">
         <div class="loader-logo"><i class="fas fa-hard-hat"></i></div>
         <div class="loader-bar"></div>
         <div class="loader-text">SMART UJENZI TZ</div>
     </div>
 
+    <!-- UI YOTE -->
     <div class="auth-container">
         <div class="auth-left">
             <div class="glow-orb glow-orb-1"></div>
@@ -182,25 +173,28 @@
         </div>
     </div>
 
-    <script type="module">
-        // ==========================================
-        // 1. PRELOADER FAIL-SAFE (Haitastuck tena!)
-        // ==========================================
-        function hidePreloader() {
+    <!-- ========================================== -->
+    <!-- 1. PRELOADER LOGIC (INDEPENDENT SCRIPT)    -->
+    <!-- ========================================== -->
+    <script>
+        // Hii inatekelezwa MARA MOJA HTML inapomaliza kusomeka.
+        // Haihusiani na Firebase. Hivyo haitastuck kamwe.
+        document.addEventListener('DOMContentLoaded', () => {
             const preloader = document.getElementById('preloader');
-            if (preloader && preloader.style.display !== 'none') {
-                preloader.style.opacity = '0';
-                setTimeout(() => { preloader.style.display = 'none'; }, 500);
+            if (preloader) {
+                // Tunasubiri 400ms tu ili CSS ionekane vizuri, kisha tunaficha
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => { preloader.style.display = 'none'; }, 400);
+                }, 400);
             }
-        }
-        // Ficha preloader page inapomaliza kupakia
-        window.addEventListener('load', () => { setTimeout(hidePreloader, 800); });
-        // Dharura: Ficha baada ya sekunde 3 hata kama load imefeli
-        setTimeout(hidePreloader, 3000);
+        });
+    </script>
 
-        // ==========================================
-        // 2. FIREBASE SDK (v13.5.1 Modular)
-        // ==========================================
+    <!-- ========================================== -->
+    <!-- 2. FIREBASE LOGIC (MODULAR v13.5.1)        -->
+    <!-- ========================================== -->
+    <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
         import { 
             getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, 
@@ -217,99 +211,107 @@
             appId: "1:550445075208:web:3d4293749d6dd594b47abd"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+        // Try-Catch Block: Ikiwa Firebase itashindwa kupakia, itaonyesha error badala ya kubanika
+        try {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
 
-        // UI Functions
-        window.switchTab = function(tab) {
-            document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
-            document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
-            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
-            document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
-            document.getElementById('formTitle').innerText = tab === 'login' ? 'Welcome back' : 'Create your account';
-            document.getElementById('formSubtitle').innerText = tab === 'login' ? 'Enter your credentials to access your workspace.' : 'Start building smarter estimates in minutes.';
-            hideMessage();
-        };
+            // UI Functions
+            window.switchTab = function(tab) {
+                document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+                document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+                document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+                document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+                document.getElementById('formTitle').innerText = tab === 'login' ? 'Welcome back' : 'Create your account';
+                document.getElementById('formSubtitle').innerText = tab === 'login' ? 'Enter your credentials to access your workspace.' : 'Start building smarter estimates in minutes.';
+                hideMessage();
+            };
 
-        window.togglePassword = function(inputId, btn) {
-            const input = document.getElementById(inputId);
-            const icon = btn.querySelector('i');
-            input.type = input.type === 'password' ? 'text' : 'password';
-            icon.className = input.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
-        };
+            window.togglePassword = function(inputId, btn) {
+                const input = document.getElementById(inputId);
+                const icon = btn.querySelector('i');
+                input.type = input.type === 'password' ? 'text' : 'password';
+                icon.className = input.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+            };
 
-        function showMessage(msg, type) {
-            const el = document.getElementById('authMessage');
-            el.innerText = msg; el.className = 'auth-message ' + type;
+            function showMessage(msg, type) {
+                const el = document.getElementById('authMessage');
+                el.innerText = msg; el.className = 'auth-message ' + type;
+            }
+            function hideMessage() { document.getElementById('authMessage').className = 'auth-message'; }
+
+            // REGISTER
+            document.getElementById('registerForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('regName').value;
+                const email = document.getElementById('regEmail').value;
+                const password = document.getElementById('regPassword').value;
+                const btn = document.getElementById('registerBtn');
+
+                btn.disabled = true; btn.innerText = 'Creating account...';
+                hideMessage();
+
+                try {
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    await updateProfile(userCredential.user, { displayName: name });
+                    showMessage('✅ Account created successfully! Redirecting...', 'success');
+                    setTimeout(() => window.location.href = 'kokotoa.html', 1500);
+                } catch (error) {
+                    let msg = error.message;
+                    if (msg.includes('email-already-in-use')) msg = 'Email hii tayari imesajiliwa. Jaribu kuingia (Login).';
+                    if (msg.includes('weak-password')) msg = 'Nenosiri ni dhaifu. Tumia herufi 6 au zaidi.';
+                    showMessage('❌ ' + msg, 'error');
+                    btn.disabled = false; btn.innerText = 'Create Account';
+                }
+            });
+
+            // LOGIN
+            document.getElementById('loginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                const remember = document.getElementById('rememberMe').checked;
+                const btn = document.getElementById('loginBtn');
+
+                btn.disabled = true; btn.innerText = 'Signing in...';
+                hideMessage();
+
+                try {
+                    const persistence = remember ? browserLocalPersistence : browserSessionPersistence;
+                    await setPersistence(auth, persistence);
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showMessage('✅ Welcome back, ' + (auth.currentUser.displayName || 'User') + '!', 'success');
+                    setTimeout(() => window.location.href = 'kokotoa.html', 1000);
+                } catch (error) {
+                    let msg = error.message;
+                    if (msg.includes('user-not-found') || msg.includes('wrong-password') || msg.includes('invalid-credential')) msg = 'Email au Nenosiri si sahihi.';
+                    if (msg.includes('too-many-requests')) msg = 'Umejaribu mara nyingi sana. Subiri dakika chache.';
+                    showMessage('❌ ' + msg, 'error');
+                    btn.disabled = false; btn.innerText = 'Sign In';
+                }
+            });
+
+            // FORGOT PASSWORD
+            window.forgotPassword = async function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                if (!email) return showMessage('Weka email yako kwanza.', 'error');
+                try {
+                    await sendPasswordResetEmail(auth, email);
+                    showMessage('✅ Link ya kubadilisha nenosiri imetumwa kwenye email yako!', 'success');
+                } catch (error) { showMessage('❌ ' + error.message, 'error'); }
+            };
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) console.log('User logged in:', user.displayName);
+            });
+
+        } catch (error) {
+            // Hii ndio sehemu muhimu: Ikiwa Firebase itashindwa kupakia kabisa
+            console.error("Firebase failed to load:", error);
+            document.getElementById('authMessage').innerText = '⚠️ Tatizo la mtandao. Firebase haijapakia vizuri. Tafadhali refresh page.';
+            document.getElementById('authMessage').className = 'auth-message error';
         }
-        function hideMessage() { document.getElementById('authMessage').className = 'auth-message'; }
-
-        // REGISTER
-        document.getElementById('registerForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const name = document.getElementById('regName').value;
-            const email = document.getElementById('regEmail').value;
-            const password = document.getElementById('regPassword').value;
-            const btn = document.getElementById('registerBtn');
-
-            btn.disabled = true; btn.innerText = 'Creating account...';
-            hideMessage();
-
-            try {
-                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-                await updateProfile(userCredential.user, { displayName: name });
-                showMessage('✅ Account created successfully! Redirecting...', 'success');
-                setTimeout(() => window.location.href = 'kokotoa.html', 1500);
-            } catch (error) {
-                let msg = error.message;
-                if (msg.includes('email-already-in-use')) msg = 'Email hii tayari imesajiliwa. Jaribu kuingia (Login).';
-                if (msg.includes('weak-password')) msg = 'Nenosiri ni dhaifu. Tumia herufi 6 au zaidi.';
-                if (msg.includes('invalid-email')) msg = 'Email si sahihi.';
-                showMessage('❌ ' + msg, 'error');
-                btn.disabled = false; btn.innerText = 'Create Account';
-            }
-        });
-
-        // LOGIN
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value;
-            const password = document.getElementById('loginPassword').value;
-            const remember = document.getElementById('rememberMe').checked;
-            const btn = document.getElementById('loginBtn');
-
-            btn.disabled = true; btn.innerText = 'Signing in...';
-            hideMessage();
-
-            try {
-                const persistence = remember ? browserLocalPersistence : browserSessionPersistence;
-                await setPersistence(auth, persistence);
-                await signInWithEmailAndPassword(auth, email, password);
-                showMessage('✅ Welcome back, ' + (auth.currentUser.displayName || 'User') + '!', 'success');
-                setTimeout(() => window.location.href = 'kokotoa.html', 1000);
-            } catch (error) {
-                let msg = error.message;
-                if (msg.includes('user-not-found') || msg.includes('wrong-password') || msg.includes('invalid-credential')) msg = 'Email au Nenosiri si sahihi.';
-                if (msg.includes('too-many-requests')) msg = 'Umejaribu mara nyingi sana. Subiri dakika chache.';
-                showMessage('❌ ' + msg, 'error');
-                btn.disabled = false; btn.innerText = 'Sign In';
-            }
-        });
-
-        // FORGOT PASSWORD
-        window.forgotPassword = async function(e) {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value;
-            if (!email) return showMessage('Weka email yako kwanza.', 'error');
-            try {
-                await sendPasswordResetEmail(auth, email);
-                showMessage('✅ Link ya kubadilisha nenosiri imetumwa kwenye email yako!', 'success');
-            } catch (error) { showMessage('❌ ' + error.message, 'error'); }
-        };
-
-        onAuthStateChanged(auth, (user) => {
-            if (user) console.log('User logged in:', user.displayName);
-        });
     </script>
 </body>
 </html>
