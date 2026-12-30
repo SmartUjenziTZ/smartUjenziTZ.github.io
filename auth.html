@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingia / Jisajili - Smart Ujenzi TZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="preloader"><div class="loader-logo"><i class="fas fa-hard-hat"></i></div><div class="loader-bar"></div><div class="loader-text">INAPAKIA...</div></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><i class="fas fa-hard-hat"></i></div><span>Smart Ujenzi TZ</span></a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-ghost btn-sm"><i class="fas fa-arrow-left"></i> Rudi Nyumbani</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="section" style="min-height: 80vh; display: flex; align-items: center;">
+        <div class="container" style="max-width: 450px;">
+            <div class="card">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div class="feature-icon" style="margin: 0 auto 15px;"><i class="fas fa-user-lock"></i></div>
+                    <h1 class="section-title" style="font-size: 1.8rem;">Karibu Tena!</h1>
+                    <p style="color: var(--text-secondary);">Ingia au jisajili ili kuhifadhi miradi yako.</p>
+                </div>
+
+                <!-- Toggle Buttons -->
+                <div style="display: flex; background: var(--bg-tertiary); padding: 5px; border-radius: 12px; margin-bottom: 25px;">
+                    <button id="showLogin" class="btn btn-primary btn-sm" style="flex: 1; border-radius: 8px;">Ingia (Login)</button>
+                    <button id="showRegister" class="btn btn-ghost btn-sm" style="flex: 1; border-radius: 8px;">Jisajili (Register)</button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">Barua Pepe (Email)</label>
+                        <input type="email" id="loginEmail" class="form-input" required placeholder="mfano@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nenosiri (Password)</label>
+                        <input type="password" id="loginPassword" class="form-input" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Ingia Sasa</button>
+                </form>
+
+                <!-- REGISTER FORM (Hidden by default) -->
+                <form id="registerForm" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Jina Kamili</label>
+                        <input type="text" id="regName" class="form-input" required placeholder="Jina lako">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Barua Pepe (Email)</label>
+                        <input type="email" id="regEmail" class="form-input" required placeholder="mfano@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nenosiri (Password)</label>
+                        <input type="password" id="regPassword" class="form-input" required placeholder="Angalau herufi 8">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Tengeneza Akaunti</button>
+                </form>
+
+                <div id="authMessage" style="margin-top: 15px; text-align: center; font-size: 0.9rem;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // AUTH LOGIC
+        const account = new Appwrite.Account(window.client || new Appwrite.Client().setEndpoint('https://cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1'));
+
+        // Toggle Forms
+        document.getElementById('showLogin').addEventListener('click', () => {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('showLogin').className = 'btn btn-primary btn-sm';
+            document.getElementById('showRegister').className = 'btn btn-ghost btn-sm';
+        });
+
+        document.getElementById('showRegister').addEventListener('click', () => {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+            document.getElementById('showRegister').className = 'btn btn-primary btn-sm';
+            document.getElementById('showLogin').className = 'btn btn-ghost btn-sm';
+        });
+
+        // Register Function
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const msg = document.getElementById('authMessage');
+
+            try {
+                msg.style.color = 'var(--primary-600)';
+                msg.innerText = 'Inatengeneza akaunti...';
+                
+                await account.create(Appwrite.ID.unique(), email, password, name);
+                await account.createEmailSession(email, password);
+                
+                msg.style.color = 'green';
+                msg.innerText = 'Umesajiliwa! Inaelekeza kwenye Dashboard...';
+                setTimeout(() => window.location.href = 'dashboard.html', 1500);
+            } catch (error) {
+                msg.style.color = 'red';
+                msg.innerText = 'Imeshindwa: ' + error.message;
+            }
+        });
+
+        // Login Function
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const msg = document.getElementById('authMessage');
+
+            try {
+                msg.style.color = 'var(--primary-600)';
+                msg.innerText = 'Inaingia...';
+                
+                await account.createEmailSession(email, password);
+                
+                msg.style.color = 'green';
+                msg.innerText = 'Umeingia! Inaelekeza...';
+                setTimeout(() => window.location.href = 'dashboard.html', 1000);
+            } catch (error) {
+                msg.style.color = 'red';
+                msg.innerText = 'Imeshindwa: Email au Nenosiri si sahihi.';
+            }
+        });
+    </script>
+</body>
+</html>
