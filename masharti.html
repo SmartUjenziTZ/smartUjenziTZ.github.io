@@ -1,10 +1,74 @@
-<h1 class="section-title">Masharti ya <span class="text-gradient">Matumizi</span></h1>
-<div style="color: var(--text-secondary); line-height: 1.8;">
-    <p>Kwa kutumia tovuti hii, unakubali masharti yafuatayo:</p>
-    <ol style="margin-left: 20px; margin-top: 15px;">
-        <li style="margin-bottom: 10px;">Huduma zetu ni za makadirio ya mwongozo na hazichukui nafasi ya mhandisi mtaalamu aliyesajiliwa.</li>
-        <li style="margin-bottom: 10px;">Usahihi wa 95.5% unategemea usahihi wa data unayoingiza kwenye fomu.</li>
-        <li style="margin-bottom: 10px;">Ripoti za PDF zinazouzwa kwa TZS 3,000 ni za matumizi binafsi na haziruhusiwi kuuza upya.</li>
-        <li style="margin-bottom: 10px;">Smart Ujenzi TZ haihusiki na hasara yoyote inayotokana na ujenzi halisi kulingana na makadirio haya pekee.</li>
-    </ol>
-</div>
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masharti ya Matumizi - Smart Ujenzi TZ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;8  800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-logo"><i class="fas fa-hard-hat"></i></div>
+        <div class="loader-bar"></div>
+        <div class="loader-text">INAPAKIA...</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon"><i class="fas fa-hard-hat"></i></div>
+                <span>Smart Ujen: TZ</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Nyumbani</a></li>
+                <li><a href="kokotoa.html" class="nav-link">Kokotoa</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="mwongozo.html" class="nav-link">Mwongozo</a></li>
+                <li><a href="kuhusu.html" class="nav-link">Kuhusu</a></li>
+                <li><a href="wasiliana.html" class="nav-link">Wasiliana</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon btn-secondary" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-icon btn-secondary nav-toggle" id="mobile,Toggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="section">
+        <div class="container container-narrow">
+            <div class="card">
+                
+                <h1 class="section-title">Masharti ya <span class="text-gradient">Matumizi</span></h1>
+                <div style="color: var(--text-secondary); line-height: 1.8;">
+                    <p>Kwa kutumia tovuti hii, unakubali masharti yafuatayo:</p>
+                    <ol style="margin-left: 20px; margin-top: 15px;">
+                        <li style="margin-bottom: 10px;">Huduma zetu ni za makadirio ya mwongozo na hazichukui nafasi ya mhandisi mtaalamu aliyesajiliwa.</li>
+                        <li style="margin-bottom: 10px;">Usahihi wa 95.5% unategemea usahihi wa data unayoingiza kwenye fomu.</li>
+                        <li style="margin-bottom: 10px;">Ripoti za PDF zinazouzwa kwa TZS 3,000 ni za matumizi binafsi na haziruhusiwi kuuza upya.</li>
+                        <li style="margin-bottom: 10px;">Smart Ujenzi TZ haihusiki na hasara yoyote inayotokana na ujenzi halisi kulingana na makadirio haya pekee.</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border: none; padding: 0; justify-content: center;">
+                <p>&copy; 2026 Smart Ujenzi TZ. Haki zote zimehifadhiwa.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/25567140" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="script.js"></script>
+</body>
+</html>
