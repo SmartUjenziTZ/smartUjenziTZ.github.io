@@ -1,21 +1,85 @@
-<div style="text-align: center; margin-bottom: 40px;">
-    <span class="section-tag">Story Yetu</span>
-    <h1 class="section-title">Tunasaidia Tanzania <span class="text-gradient">Kujenga Vizuri</span></h1>
-</div>
-
-<div style="display: grid; gap: 30px; color: var(--text-secondary); line-height: 1.8;">
-    <div>
-        <h3 style="color: var(--text-primary); margin-bottom: 15px;"><i class="fas fa-bullseye" style="color: var(--primary-600);"></i> Misioni Yetu</h3>
-        <p>Kuongeza uwazi na usahihi katika tasnia ya ujenzi nchini Tanzania. Tunataka kila Mtanzania anayejenga nyumba awe na uwezo wa kupanga bajeti yake vizuri, kuepuka upotevu wa vifaa, na kuzuia kudanganywa na makadirio yasiyo sahihi.</p>
-    </div>
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuhusu Sisi - Smart Ujenzi TZ</title>
     
-    <div>
-        <h3 style="color: var(--text-primary); margin-bottom: 15px;"><i class="fas fa-eye" style="color: var(--accent-500);"></i> Maono Yetu</h3>
-        <p>Kuwa jukwaa la kwanza la teknolojia ya ujenzi (Construction Tech) linalotumika zaidi Afrika Mashariki, linalounganisha wananchi, mafundi, na wahandisi kupitia data sahihi na ya uhakika.</p>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=e0:Inter:wght@400;500;600;700&family=Space+Groe0:Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-logo"><i class="fas fa-hard-hat"></i></div>
+        <div class="loader-bar"></div>
+        <div class="loader-text">INAPAKIA...</div>
     </div>
 
-    <div>
-        <h3 style="color: var(--text-primary); margin-bottom: 15px;"><i class="fas fa-heart" style="color: var(--danger-500);"></i> Kwa Nini Tumeunda Hii?</h3>
-        <p>Tuliona changamoto nyingi za wananchi wanaojienga: kukadiria vibaya vifaa, kupoteza pesa nyingi kwenye mchanga na saruji, na kutopata ushauri wa haraka. Smart Ujenzi TZ ni jibu la changamoto hizo, likitumia kanuni za kimataifa zilizorekebishwa kulingana na mazingira ya Tanzania.</p>
-    </div>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon"><i class="fas fa-hard-hat"></i></div>
+                <span>Smart Ujenzi TZ</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Nyumbani</a></li>
+                <li><a href="kokotoa.html" class="nav-link">Kokotoa</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="mwongozo.html" class="nav-link">Mwongozo</a></li>
+                <li><a href="kuhusu.html" class="nav-link active">Kuhusu</a></li>
+                <li><a href="wasiliana.html" class="nav-link">Wasiliana</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon btn-secondary" id="themeToggle"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="section">
+        <div class="container container-narrow">
+            <div class="card">
+                
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <span class="section-tag">Story Yetu</span>
+                    <h1 class="section-title">Tunasaidia Tanzania <span class="text-gradient">Kujenga Vizuri</span></h1>
+                </div>
+
+                <div style="display: grid; gap: 30px; color: var(--text-secondary); line-height: 1.8;">
+                    <div>
+                        <h3 style="color: var(--text-primary); margin-bottom: 15px;"><i class="fas fa-bullseye" style="color: var(--primary-600);"></i> Misioni Yetu</h3>
+                        <p>Kuongeza uwazi na usahihi katika tasnia ya ujenzi nchini Tanzania. Tunataka kila Mtanzania anayejenga nyumba awe na uwezo wa of kupanga bajeti yake vizuri, kuepuka upotevu wa vifaa, na kuzuia kudanganywa na makadirio yasiyo sahihi.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 style="color: var(--text-primary); margin-bottom: 15px;"><i class="fas fa-eye" style="color: var(--accent-500);"></i> Maono Yetu</h3>
+                        <p>Kuwa jukwaa la kwanza la teknolojia ya ujenzi (Construction Tech) linalotumika zaidi Afrika Mashariki, linalounganisha wananchi, mafundi, na wahandisi kupitia data sahihi na ya uhakika.</p>
+                    </div>
+
+                    <div>
+                        <h3 style="color: var(--text-primary); margin-bottom: 15px;"><i class="fas fa-heart" style="color: var(--danger-500);"></i> Kwa Nini Tumeunda Hii?</h3>
+                        <p>Tuliona changamoto nyingi za wananchi wanaojienga: kukadiria vibaya vifaa, kupoteza pesa nyingi kwenye mchanga na saruji, na kutopata ushauri wa haraka. Smart Ujenzi TZ ni jibu la changamoto hizo, likitumia kanuni za kimataifa zilizorekebishwa kulingana na mazingira ya Tanzania.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border: none; padding: 0; justify-content: center;">
+                <p>&copy; 2026 Smart Ujenzi TZ. Haki zote zimehif
 </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="script.js"></script>
+</body>
+</html>
