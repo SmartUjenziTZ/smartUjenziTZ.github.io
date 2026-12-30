@@ -7,87 +7,59 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
     <link rel="stylesheet" href="style.css">
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: #f1f5f9; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-        
         .auth-container { display: flex; width: 100%; max-width: 1100px; min-height: 650px; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15); }
-        
-        /* LEFT SIDE */
         .auth-left { flex: 1; background: linear-gradient(135deg, #0a0f1c 0%, #0f172a 50%, #064e3b 100%); position: relative; padding: 50px 40px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
         .auth-left::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px); background-size: 40px 40px; animation: gridMove 20s linear infinite; }
         @keyframes gridMove { from { transform: translate(0, 0); } to { transform: translate(40px, 40px); } }
-        
         .glow-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5; animation: float 8s ease-in-out infinite; }
         .glow-orb-1 { width: 300px; height: 300px; background: #10b981; top: -100px; right: -100px; }
         .glow-orb-2 { width: 250px; height: 250px; background: #059669; bottom: -80px; left: -80px; animation-delay: 2s; }
         @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(20px, -20px); } }
-        
         .brand-logo { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: white; }
         .brand-logo-icon { width: 45px; height: 45px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: white; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4); }
         .brand-logo span { color: #10b981; }
-        
         .brand-content { position: relative; z-index: 2; color: white; margin-top: 40px; }
-        .brand-content h1 { font-family: 'Space Grotesk', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.02em; }
-        .brand-content h1 .highlight { background: linear-gradient(135deg, #10b981, #6ee7b7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-        .brand-content p { font-size: 1.05rem; color: rgba(255, 255, 255, 0.75); line-height: 1.6; max-width: 400px; }
-        
-        .floating-stats { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 15px; margin-top: 40px; }
-        .stat-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 15px; width: fit-content; animation: slideIn 0.6s ease-out both; }
-        .stat-card:nth-child(1) { animation-delay: 0.2s; }
-        .stat-card:nth-child(2) { animation-delay: 0.4s; margin-left: 30px; }
-        .stat-card:nth-child(3) { animation-delay: 0.6s; margin-left: 60px; }
-        @keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
-        .stat-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; }
+        .brand-content h1 { font-family: 'Space Grotesk', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .brand-content h1 .highlight { background: linear-gradient(135deg, #10b981, #6ee7b7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .brand-content p { font-size: 1.05rem; color: rgba(255, 255, 255, 0.75); line-height: 1.6; }
+        .floating-stats { display: flex; flex-direction: column; gap: 15px; margin-top: 40px; }
+        .stat-card { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 15px; width: fit-content; }
+        .stat-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; }
         .stat-info { color: white; }
-        .stat-label { font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); margin-bottom: 2px; }
-        .stat-value { font-size: 1.1rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
-        
-        .bottom-badge { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 16px; border-radius: 50px; color: #6ee7b7; font-size: 0.85rem; font-weight: 500; margin-top: 30px; }
-        
-        /* RIGHT SIDE */
+        .stat-label { font-size: 0.75rem; color: rgba(255, 255, 255, 0.6); }
+        .stat-value { font-size: 1.1rem; font-weight: 700; }
+        .bottom-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 16px; border-radius: 50px; color: #6ee7b7; font-size: 0.85rem; margin-top: 30px; }
         .auth-right { flex: 1; padding: 50px 60px; display: flex; flex-direction: column; justify-content: center; background: white; }
-        
         .auth-tabs { display: flex; background: #f1f5f9; padding: 5px; border-radius: 14px; margin-bottom: 30px; }
-        .auth-tab { flex: 1; padding: 12px; text-align: center; border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer; color: #64748b; transition: all 0.3s; }
-        .auth-tab.active { background: #0f172a; color: white; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
-        
+        .auth-tab { flex: 1; padding: 12px; text-align: center; border-radius: 10px; font-weight: 600; cursor: pointer; color: #64748b; transition: all 0.3s; }
+        .auth-tab.active { background: #0f172a; color: white; }
         .form-header { margin-bottom: 28px; }
         .form-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
         .form-header p { color: #64748b; font-size: 0.95rem; }
-        
         .form-group { margin-bottom: 18px; }
         .form-label { display: block; font-size: 0.875rem; font-weight: 600; color: #334155; margin-bottom: 8px; }
-        
         .input-wrapper { position: relative; }
-        .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 1rem; pointer-events: none; }
-        .form-input { width: 100%; padding: 13px 16px 13px 45px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 0.95rem; font-family: inherit; transition: all 0.3s; background: #f8fafc; }
+        .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        .form-input { width: 100%; padding: 13px 16px 13px 45px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 0.95rem; transition: all 0.3s; background: #f8fafc; }
         .form-input:focus { outline: none; border-color: #10b981; background: white; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
-        .password-toggle { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 1rem; padding: 4px; }
-        .password-toggle:hover { color: #10b981; }
-        
-        .form-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; font-size: 0.875rem; }
+        .password-toggle { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #94a3b8; cursor: pointer; }
+        .form-options { display: flex; justify-content: space-between; margin-bottom: 22px; font-size: 0.875rem; }
         .remember-me { display: flex; align-items: center; gap: 8px; color: #475569; cursor: pointer; }
-        .remember-me input { width: 16px; height: 16px; accent-color: #10b981; cursor: pointer; }
-        .forgot-link { color: #10b981; font-weight: 600; text-decoration: none; cursor: pointer; }
-        .forgot-link:hover { color: #059669; }
-        
-        .btn-auth { width: 100%; padding: 14px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); font-family: inherit; }
-        .btn-auth:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.45); }
-        .btn-auth:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
-        
+        .forgot-link { color: #10b981; font-weight: 600; cursor: pointer; }
+        .btn-auth { width: 100%; padding: 14px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); }
+        .btn-auth:hover { transform: translateY(-2px); }
+        .btn-auth:disabled { opacity: 0.7; cursor: not-allowed; }
         .switch-link { text-align: center; margin-top: 20px; color: #64748b; font-size: 0.9rem; }
-        .switch-link a { color: #10b981; font-weight: 600; text-decoration: none; cursor: pointer; }
-        .switch-link a:hover { color: #059669; }
-        
-        .auth-message { margin-top: 15px; padding: 12px 16px; border-radius: 10px; font-size: 0.875rem; text-align: center; display: none; font-weight: 500; }
+        .switch-link a { color: #10b981; font-weight: 600; cursor: pointer; }
+        .auth-message { margin-top: 15px; padding: 12px 16px; border-radius: 10px; font-size: 0.875rem; text-align: center; display: none; }
         .auth-message.success { background: #dcfce7; color: #166534; display: block; }
         .auth-message.error { background: #fee2e2; color: #991b1b; display: block; }
-        
-        @media (max-width: 900px) { .auth-container { flex-direction: column; max-width: 500px; } .auth-left { padding: 40px 30px; min-height: 300px; } .brand-content h1 { font-size: 2rem; } .floating-stats { display: none; } .auth-right { padding: 35px 25px; } }
+        @media (max-width: 900px) { .auth-container { flex-direction: column; max-width: 500px; } .auth-left { padding: 30px; min-height: 250px; } .floating-stats { display: none; } .auth-right { padding: 30px 25px; } }
     </style>
 </head>
 <body>
@@ -96,32 +68,19 @@
         <div class="auth-left">
             <div class="glow-orb glow-orb-1"></div>
             <div class="glow-orb glow-orb-2"></div>
-            
             <div class="brand-logo">
                 <div class="brand-logo-icon"><i class="fas fa-hard-hat"></i></div>
                 <div>smart<span>Ujenzi</span>TZ</div>
             </div>
-            
             <div class="brand-content">
                 <h1>Estimate Your <span class="highlight">Building Materials</span></h1>
-                <p>Calculate exact quantities of bricks, steel rebars, and cement for your construction project with 95.5% accuracy.</p>
-                
+                <p>Calculate exact quantities with 95.5% accuracy for your construction project.</p>
                 <div class="floating-stats">
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-cubes"></i></div>
-                        <div class="stat-info"><div class="stat-label">Bricks</div><div class="stat-value">4,250 pcs</div></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-grip-lines"></i></div>
-                        <div class="stat-info"><div class="stat-label">Steel Rebars</div><div class="stat-value">185 bars</div></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
-                        <div class="stat-info"><div class="stat-label">Accuracy</div><div class="stat-value">99.2%</div></div>
-                    </div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-cubes"></i></div><div class="stat-info"><div class="stat-label">Bricks</div><div class="stat-value">4,250 pcs</div></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-grip-lines"></i></div><div class="stat-info"><div class="stat-label">Steel Rebars</div><div class="stat-value">185 bars</div></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-label">Accuracy</div><div class="stat-value">99.2%</div></div></div>
                 </div>
             </div>
-            
             <div class="bottom-badge"><i class="fas fa-rocket"></i> 2027 Material Estimation Engine</div>
         </div>
 
@@ -130,26 +89,24 @@
                 <div class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</div>
                 <div class="auth-tab" id="tabRegister" onclick="switchTab('register')">Sign Up</div>
             </div>
-
             <div class="form-header">
                 <h2 id="formTitle">Welcome back</h2>
-                <p id="formSubtitle">Enter your credentials to access your smartUjenzi workspace.</p>
+                <p id="formSubtitle">Enter your credentials to access your workspace.</p>
             </div>
 
-            <!-- LOGIN FORM -->
             <form id="loginForm">
                 <div class="form-group">
                     <label class="form-label">Email Address</label>
                     <div class="input-wrapper">
                         <i class="fas fa-envelope input-icon"></i>
-                        <input type="email" id="loginEmail" class="form-input" required placeholder="juma.musa@smartujenzi.tz">
+                        <input type="email" id="loginEmail" class="form-input" required placeholder="juma@smartujenzi.tz">
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Password</label>
                     <div class="input-wrapper">
                         <i class="fas fa-lock input-icon"></i>
-                        <input type="password" id="loginPassword" class="form-input" required placeholder="••••••••••••">
+                        <input type="password" id="loginPassword" class="form-input" required placeholder="••••••••">
                         <button type="button" class="password-toggle" onclick="togglePassword('loginPassword', this)"><i class="fas fa-eye"></i></button>
                     </div>
                 </div>
@@ -161,7 +118,6 @@
                 <div class="switch-link">Don't have an account? <a onclick="switchTab('register')">Sign up</a></div>
             </form>
 
-            <!-- REGISTER FORM -->
             <form id="registerForm" style="display: none;">
                 <div class="form-group">
                     <label class="form-label">Full Name</label>
@@ -174,14 +130,14 @@
                     <label class="form-label">Email Address</label>
                     <div class="input-wrapper">
                         <i class="fas fa-envelope input-icon"></i>
-                        <input type="email" id="regEmail" class="form-input" required placeholder="juma.musa@smartujenzi.tz">
+                        <input type="email" id="regEmail" class="form-input" required placeholder="juma@smartujenzi.tz">
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Password (8+ characters)</label>
                     <div class="input-wrapper">
                         <i class="fas fa-lock input-icon"></i>
-                        <input type="password" id="regPassword" class="form-input" required minlength="8" placeholder="Create a strong password">
+                        <input type="password" id="regPassword" class="form-input" required minlength="8" placeholder="Create strong password">
                         <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)"><i class="fas fa-eye"></i></button>
                     </div>
                 </div>
@@ -193,36 +149,52 @@
         </div>
     </div>
 
-    <script>
-        const client = new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
-        const account = new Appwrite.Account(client);
+    <script type="module">
+        // Firebase Modular SDK v13.5.1
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword, 
+            updateProfile,
+            sendPasswordResetEmail,
+            setPersistence,
+            browserLocalPersistence,
+            browserSessionPersistence,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-        function switchTab(tab) {
+        // ✅ FIREBASE CONFIG YAKO HALISI
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4",
+            authDomain: "smart-ujenzi-tz.firebaseapp.com",
+            projectId: "smart-ujenzi-tz",
+            storageBucket: "smart-ujenzi-tz.firebasestorage.app",
+            messagingSenderId: "550445075208",
+            appId: "1:550445075208:web:3d4293749d6dd594b47abd"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // UI Functions (Global scope)
+        window.switchTab = function(tab) {
             document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
             document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
             document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
             document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
             document.getElementById('formTitle').innerText = tab === 'login' ? 'Welcome back' : 'Create your account';
-            document.getElementById('formSubtitle').innerText = tab === 'login' ? 'Enter your credentials to access your smartUjenzi workspace.' : 'Start building smarter estimates in minutes.';
+            document.getElementById('formSubtitle').innerText = tab === 'login' ? 'Enter your credentials to access your workspace.' : 'Start building smarter estimates in minutes.';
             hideMessage();
-        }
+        };
 
-        function togglePassword(inputId, btn) {
+        window.togglePassword = function(inputId, btn) {
             const input = document.getElementById(inputId);
             const icon = btn.querySelector('i');
             input.type = input.type === 'password' ? 'text' : 'password';
             icon.className = input.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
-        }
-
-        async function forgotPassword(e) {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value;
-            if (!email) return showMessage('Please enter your email address first.', 'error');
-            try {
-                await account.createRecovery(email, window.location.origin + window.location.pathname);
-                showMessage('✅ Recovery link sent to your email!', 'success');
-            } catch (error) { showMessage('❌ ' + (error.message || 'Failed.'), 'error'); }
-        }
+        };
 
         function showMessage(msg, type) {
             const el = document.getElementById('authMessage');
@@ -230,7 +202,7 @@
         }
         function hideMessage() { document.getElementById('authMessage').className = 'auth-message'; }
 
-        // REGISTER (IMMEDIATE LOGIN - NO EMAIL VERIFICATION)
+        // REGISTER
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('regName').value;
@@ -242,20 +214,22 @@
             hideMessage();
 
             try {
-                // 1. Create User
-                await account.create(Appwrite.ID.unique(), email, password, name);
-                // 2. Auto Login Immediately
-                await account.createEmailPasswordSession(email, password);
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(userCredential.user, { displayName: name });
                 
                 showMessage('✅ Account created successfully! Redirecting...', 'success');
-                setTimeout(() => window.location.href = 'kokotoa.html', 1000);
+                setTimeout(() => window.location.href = 'kokotoa.html', 1500);
             } catch (error) {
-                showMessage('❌ ' + (error.message || 'Failed to create account.'), 'error');
+                let msg = error.message;
+                if (msg.includes('email-already-in-use')) msg = 'Email hii tayari imesajiliwa. Jaribu kuingia (Login).';
+                if (msg.includes('weak-password')) msg = 'Nenosiri ni dhaifu. Tumia herufi 6 au zaidi.';
+                if (msg.includes('invalid-email')) msg = 'Email si sahihi.';
+                showMessage('❌ ' + msg, 'error');
                 btn.disabled = false; btn.innerText = 'Create Account';
             }
         });
 
-        // LOGIN (NO EMAIL VERIFICATION CHECK)
+        // LOGIN
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('loginEmail').value;
@@ -267,23 +241,44 @@
             hideMessage();
 
             try {
-                await account.createEmailPasswordSession(email, password);
-                const user = await account.get();
+                const persistence = remember ? browserLocalPersistence : browserSessionPersistence;
+                await setPersistence(auth, persistence);
+                await signInWithEmailAndPassword(auth, email, password);
                 
-                if (remember) localStorage.setItem('rememberedEmail', email);
-                else localStorage.removeItem('rememberedEmail');
-
-                showMessage('✅ Welcome back, ' + user.name + '!', 'success');
+                showMessage('✅ Welcome back, ' + (auth.currentUser.displayName || 'User') + '!', 'success');
                 setTimeout(() => window.location.href = 'kokotoa.html', 1000);
             } catch (error) {
-                showMessage('❌ Invalid email or password.', 'error');
+                let msg = error.message;
+                if (msg.includes('user-not-found') || msg.includes('wrong-password') || msg.includes('invalid-credential')) {
+                    msg = 'Email au Nenosiri si sahihi.';
+                }
+                if (msg.includes('too-many-requests')) {
+                    msg = 'Umejaribu mara nyingi sana. Subiri dakika chache.';
+                }
+                showMessage('❌ ' + msg, 'error');
                 btn.disabled = false; btn.innerText = 'Sign In';
             }
         });
 
-        window.addEventListener('DOMContentLoaded', () => {
-            const remembered = localStorage.getItem('rememberedEmail');
-            if (remembered) { document.getElementById('loginEmail').value = remembered; document.getElementById('rememberMe').checked = true; }
+        // FORGOT PASSWORD
+        window.forgotPassword = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            if (!email) return showMessage('Weka email yako kwanza.', 'error');
+            
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showMessage('✅ Link ya kubadilisha nenosiri imetumwa kwenye email yako!', 'success');
+            } catch (error) {
+                showMessage('❌ ' + error.message, 'error');
+            }
+        };
+
+        // Check auth state
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                console.log('User logged in:', user.displayName);
+            }
         });
     </script>
 </body>
