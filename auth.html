@@ -21,7 +21,6 @@
     <link rel="stylesheet" href="style.css">
     
     <style>
-        /* Auth Gate Styles */
         #authGate {
             position: fixed; inset: 0; background: #ffffff; z-index: 99999;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -193,41 +192,52 @@
         const PAYMENTS_COL = '6b3416a9001af02bda73';
 
         // ==========================================
-        // 4. SMART AUTH GATE (The Fix!)
+        // 4. BULLETPROOF AUTH GATE (Mfumo wa Dharura)
         // ==========================================
         const authGate = document.getElementById('authGate');
-        let userFound = false;
+        let authResolved = false;
 
-        // Weka muda wa rehema wa sekunde 3. 
-        // Ikiwa Firebase haitakukumbuka ndani ya sekunde 3, ndio tutakurudisha nyuma.
-        const safetyTimer = setTimeout(() => {
-            if (!userFound) {
-                console.log("Auth timeout: No user found after 3s.");
+        // Dharura: Kama chochote kitashindwa, baada ya sekunde 5 rudisha login
+        const hardTimeout = setTimeout(() => {
+            if (!authResolved) {
+                console.error("Auth gate timeout. Redirecting to login.");
                 window.location.replace('auth.html');
             }
-        }, 3000);
+        }, 5000);
 
         firebaseAuth.onAuthStateChanged((user) => {
+            if (authResolved) return; // Zuia kutekelezwa mara mbili
+
             if (user) {
-                userFound = true;
-                clearTimeout(safetyTimer); // HAKIKISHA: Futa timer ya kurudi nyuma!
+                // ✅ User amelogin!
+                authResolved = true;
+                clearTimeout(hardTimeout);
                 
-                // Ficha mlango
-                authGate.style.opacity = '0';
-                setTimeout(() => { authGate.style.display = 'none'; }, 400);
-                
-                // Onyesha taarifa za user
-                document.getElementById('userDisplay').innerText = 'Habari, ' + (user.displayName || user.email);
-                document.getElementById('userDisplay').style.display = 'inline-block';
-                document.getElementById('logoutBtn').style.display = 'inline-block';
-                
-                console.log("User logged in:", user.email);
-            } else {
-                // Ikiwa tulimwona user awali, na sasa yupo null, inamaanisha amelog out.
-                if (userFound) {
-                    window.location.replace('auth.html');
+                try {
+                    // Ficha mlango
+                    authGate.style.opacity = '0';
+                    setTimeout(() => { authGate.style.display = 'none'; }, 400);
+                    
+                    // Onyesha taarifa
+                    document.getElementById('userDisplay').innerText = 'Habari, ' + (user.displayName || user.email);
+                    document.getElementById('userDisplay').style.display = 'inline-block';
+                    document.getElementById('logoutBtn').style.display = 'inline-block';
+                } catch (e) {
+                    console.error("Error updating UI:", e);
                 }
-                // Ikiwa bado hatujamwona user, tusifanye chochote, tuendelee kusubiri timer au event inayofuata.
+            } else {
+                // ❌ Hakuna user bado. Subiri sekunde 2 ili Firebase ikukumbuke.
+                setTimeout(() => {
+                    if (!authResolved) {
+                        // Angalia tena kwa njia ya moja kwa moja
+                        if (!firebaseAuth.currentUser) {
+                            authResolved = true;
+                            clearTimeout(hardTimeout);
+                            console.log("No user found after waiting. Redirecting.");
+                            window.location.replace('auth.html');
+                        }
+                    }
+                }, 2000);
             }
         });
 
@@ -237,7 +247,7 @@
         }
 
         // ==========================================
-        // 5. CALCULATOR LOGIC
+        // 5. CALCULATOR & PAYMENT LOGIC
         // ==========================================
         const CONSTANTS = { BRICKS_PER_M2: 52, CEMENT_MORTAR_PER_M2: 0.22, CEMENT_PLASTER_PER_M2: 0.15, SAND_PER_M3: 1.4, AGG_PER_M3: 1.1, STEEL_PER_M2: 0.012, TIMBER_PER_M2: 0.08, BATI_COV: 0.85, FOUND_D: 0.9, FOUND_W: 0.6, OPENING: 0.15 };
         const els = { 
