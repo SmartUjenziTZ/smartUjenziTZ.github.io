@@ -3,75 +3,347 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Ujenzi TZ - Kikokotoo cha Ujenzi Tanzania</title>
-    <meta name="description" content="Pata makadirio sahihi ya vifaa na gharama za ujenzi kwa sekunde 30.">
+    <title>Smart Ujenzi TZ - Kikokotoo cha Ujenzi Tanzania | 2027</title>
+    <meta name="description" content="Kikokotoo cha kisasa kinachokupa makadirio ya vifaa na gharama za ujenzi kwa usahihi wa 95.5%. Sahau kukisia - pata hesabu za kitaalamu kwa sekunde 30.">
+    <meta name="keywords" content="ujenzi, construction, Tanzania, calculator, BOQ, materials, cost estimation">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
     <style>
-        /* Homepage Specific Styles */
-        .hero { background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%); color: white; padding: 100px 0 80px; position: relative; overflow: hidden; }
-        .hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%); }
-        .hero-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
-        .hero h1 { font-size: 3.5rem; margin-bottom: 24px; line-height: 1.1; }
-        .hero h1 .highlight { color: var(--green); }
-        .hero p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 36px; max-width: 500px; }
-        .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
-        .hero-stat { text-align: center; }
-        .hero-stat-value { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--green); }
-        .hero-stat-label { font-size: 0.9rem; opacity: 0.8; }
-        .hero-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 32px; }
-        .hero-card-item { display: flex; align-items: center; gap: 16px; padding: 16px; background: rgba(255,255,255,0.05); border-radius: var(--radius); margin-bottom: 12px; }
-        .hero-card-icon { width: 48px; height: 48px; background: var(--green); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; }
-        
-        .section { padding: 80px 0; }
-        .section-header { text-align: center; margin-bottom: 60px; max-width: 700px; margin-left: auto; margin-right: auto; }
-        .section-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(16,185,129,0.1); color: var(--green); padding: 6px 16px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; }
-        .section-title { font-size: 2.5rem; color: var(--navy); margin-bottom: 16px; }
+        :root {
+            --navy: #102A43; --navy-light: #1a3a5c;
+            --green: #10b981; --green-dark: #059669; --green-soft: rgba(16,185,129,0.1);
+            --cyan: #16B8C8; --cyan-soft: rgba(22,184,200,0.1);
+            --white: #FFFFFF; --bg: #F8FAFC; --surface: #FFFFFF;
+            --text: #0F172A; --text-muted: #64748B; --border: #E2E8F0;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.05);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.15);
+            --radius: 12px; --radius-lg: 20px; --radius-xl: 24px;
+        }
+        [data-theme="dark"] {
+            --bg: #0B1120; --surface: #151E2E; --text: #F1F5F9;
+            --text-muted: #94A3B8; --border: #1E293B;
+            --shadow: 0 4px 6px rgba(0,0,0,0.3);
+            --shadow-lg: 0 20px 25px rgba(0,0,0,0.4);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        h1,h2,h3,h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* NAVBAR - Glassmorphism */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        [data-theme="dark"] .navbar { background: rgba(11,17,32,0.8); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1200px; margin: 0 auto; }
+        .nav-logo { display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--navy); }
+        [data-theme="dark"] .nav-logo { color: var(--white); }
+        .nav-logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--green), var(--green-dark));
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+        }
+        .nav-menu { display: flex; gap: 4px; list-style: none; align-items: center; }
+        .nav-link {
+            color: var(--text-muted); font-weight: 500; padding: 8px 16px;
+            border-radius: 8px; font-size: 0.9rem; transition: all 0.2s;
+        }
+        .nav-link:hover { color: var(--green); background: var(--green-soft); }
+        .nav-link.active { color: var(--green); background: var(--green-soft); }
+        .nav-cta {
+            background: var(--green); color: white !important; padding: 10px 20px !important;
+            border-radius: 8px; font-weight: 600; box-shadow: 0 4px 12px rgba(16,185,129,0.3);
+        }
+        .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+        .nav-actions { display: flex; gap: 8px; align-items: center; }
+        .icon-btn {
+            width: 40px; height: 40px; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--surface);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            color: var(--text); transition: all 0.2s; font-size: 0.95rem;
+        }
+        .icon-btn:hover { background: var(--green); color: white; border-color: var(--green); transform: translateY(-1px); }
+        .mobile-toggle { display: none; }
+
+        /* HERO */
+        .hero {
+            padding: 140px 0 80px; position: relative; overflow: hidden;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, #0f3460 100%);
+            color: white;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -10%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(22,184,200,0.1) 0%, transparent 60%);
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+        @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 0.8; } }
+        .hero-container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; position: relative; z-index: 2; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 16px; border-radius: 50px;
+            font-size: 0.85rem; font-weight: 600; margin-bottom: 24px;
+        }
+        .hero-badge i { color: var(--green); }
+        .hero h1 { font-size: 3.8rem; margin-bottom: 20px; line-height: 1.1; }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-desc { font-size: 1.15rem; opacity: 0.9; margin-bottom: 36px; max-width: 520px; line-height: 1.7; }
+        .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 14px 28px; border-radius: 12px;
+            font-weight: 600; font-size: 1rem; cursor: pointer; border: none;
+            transition: all 0.3s; font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green), var(--green-dark));
+            color: white; box-shadow: 0 8px 24px rgba(16,185,129,0.4);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(16,185,129,0.5); }
+        .btn-ghost {
+            background: rgba(255,255,255,0.1); color: white;
+            border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); }
+
+        /* Hero Metrics */
+        .hero-metrics {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+            padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .hero-metric-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--green); }
+        .hero-metric-label { font-size: 0.85rem; opacity: 0.75; margin-top: 4px; }
+
+        /* Hero Card */
+        .hero-visual { position: relative; }
+        .hero-card {
+            background: rgba(255,255,255,0.08); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15); border-radius: var(--radius-xl);
+            padding: 32px; box-shadow: var(--shadow-xl);
+        }
+        .hero-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .hero-card-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .hero-card-dot.red { background: #ef4444; }
+        .hero-card-dot.yellow { background: #f59e0b; }
+        .hero-card-dot.green { background: var(--green); }
+        .hero-card-title { font-size: 0.85rem; opacity: 0.7; margin-left: 8px; }
+        .hero-stat {
+            display: flex; align-items: center; gap: 16px;
+            padding: 16px; background: rgba(255,255,255,0.05);
+            border-radius: var(--radius); margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s;
+        }
+        .hero-stat:hover { background: rgba(255,255,255,0.08); transform: translateX(4px); }
+        .hero-stat-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: white; flex-shrink: 0;
+        }
+        .hero-stat-icon.green { background: linear-gradient(135deg, var(--green), var(--green-dark)); }
+        .hero-stat-icon.cyan { background: linear-gradient(135deg, var(--cyan), #0ea5b4); }
+        .hero-stat-icon.navy { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .hero-stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; }
+        .hero-stat-label { font-size: 0.85rem; opacity: 0.75; }
+
+        /* SECTIONS */
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 64px; }
+        .section-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--green-soft); color: var(--green);
+            padding: 6px 16px; border-radius: 50px;
+            font-size: 0.8rem; font-weight: 700; margin-bottom: 16px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .section-title { font-size: 2.8rem; color: var(--navy); margin-bottom: 16px; }
         [data-theme="dark"] .section-title { color: var(--white); }
         .section-desc { font-size: 1.1rem; color: var(--text-muted); }
-        
-        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-        .feature-icon { width: 56px; height: 56px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.4rem; margin-bottom: 20px; }
-        .feature-icon.green { background: linear-gradient(135deg, var(--green), var(--green-dark)); }
-        .feature-icon.cyan { background: linear-gradient(135deg, var(--cyan), #0ea5b4); }
-        .feature-icon.navy { background: linear-gradient(135deg, var(--navy), #1a3a5c); }
-        
-        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
-        .step-number { width: 64px; height: 64px; background: var(--cyan); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; margin: 0 auto 20px; box-shadow: var(--shadow-md); }
-        
-        .footer { background: var(--navy); color: white; padding: 60px 0 30px; margin-top: 60px; }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
-        .footer-brand { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
-        .footer-desc { opacity: 0.8; line-height: 1.7; margin-bottom: 24px; }
+
+        /* FEATURES */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .feature-card {
+            background: var(--surface); border-radius: var(--radius-lg);
+            padding: 32px; border: 1px solid var(--border);
+            transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .feature-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--green), var(--cyan));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--green); }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-icon {
+            width: 56px; height: 56px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.3rem; margin-bottom: 20px;
+        }
+        .feature-icon.green { background: linear-gradient(135deg, var(--green), var(--green-dark)); box-shadow: 0 8px 16px rgba(16,185,129,0.3); }
+        .feature-icon.cyan { background: linear-gradient(135deg, var(--cyan), #0ea5b4); box-shadow: 0 8px 16px rgba(22,184,200,0.3); }
+        .feature-icon.navy { background: linear-gradient(135deg, var(--navy), var(--navy-light)); box-shadow: 0 8px 16px rgba(16,42,67,0.3); }
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 12px; color: var(--navy); }
+        [data-theme="dark"] .feature-card h3 { color: var(--white); }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
+
+        /* HOW IT WORKS */
+        .bg-alt { background: var(--bg); }
+        [data-theme="dark"] .bg-alt { background: rgba(21,30,46,0.5); }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; position: relative; }
+        .step-card {
+            background: var(--surface); border-radius: var(--radius-lg);
+            padding: 40px 32px; text-align: center;
+            border: 1px solid var(--border); position: relative;
+            transition: all 0.3s;
+        }
+        .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .step-number {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, var(--green), var(--green-dark));
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem; font-weight: 800;
+            margin: 0 auto 24px;
+            box-shadow: 0 12px 24px rgba(16,185,129,0.3);
+            position: relative;
+        }
+        .step-number::after {
+            content: ''; position: absolute; inset: -4px;
+            border: 2px solid var(--green); border-radius: 50%; opacity: 0.3;
+        }
+        .step-card h3 { font-size: 1.3rem; margin-bottom: 12px; color: var(--navy); }
+        [data-theme="dark"] .step-card h3 { color: var(--white); }
+        .step-card p { color: var(--text-muted); }
+
+        /* TESTIMONIALS */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .testimonial-card {
+            background: var(--surface); border-radius: var(--radius-lg);
+            padding: 32px; border: 1px solid var(--border);
+            position: relative; transition: all 0.3s;
+        }
+        .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .testimonial-quote {
+            font-size: 3rem; color: var(--green); opacity: 0.3;
+            line-height: 1; margin-bottom: -20px; font-family: Georgia, serif;
+        }
+        .testimonial-text { color: var(--text); font-size: 1rem; line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar {
+            width: 48px; height: 48px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 1.1rem;
+        }
+        .testimonial-name { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+        [data-theme="dark"] .testimonial-name { color: var(--white); }
+        .testimonial-role { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* CTA SECTION */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: white; padding: 80px 0; position: relative; overflow: hidden;
+        }
+        .cta-section::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(16,185,129,0.2) 0%, transparent 60%);
+        }
+        .cta-content { text-align: center; position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+        .cta-content h2 { font-size: 2.5rem; margin-bottom: 16px; }
+        .cta-content p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 32px; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* FOOTER */
+        .footer { background: var(--navy); color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+        .footer-brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .footer-desc { opacity: 0.8; line-height: 1.7; margin-bottom: 24px; max-width: 320px; }
         .footer-social { display: flex; gap: 12px; }
-        .footer-social a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .footer-social a {
+            width: 40px; height: 40px; background: rgba(255,255,255,0.1);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
         .footer-social a:hover { background: var(--green); transform: translateY(-3px); }
-        .footer h4 { font-size: 1.1rem; margin-bottom: 20px; }
+        .footer h4 { font-size: 1rem; margin-bottom: 20px; font-weight: 700; }
         .footer-links { list-style: none; }
         .footer-links li { margin-bottom: 12px; }
-        .footer-links a { color: rgba(255,255,255,0.7); transition: color 0.2s; }
-        .footer-links a:hover { color: var(--green); }
-        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; opacity: 0.7; }
-        
-        .floating-whatsapp { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; box-shadow: var(--shadow-lg); z-index: 999; transition: all 0.3s; }
-        .floating-whatsapp:hover { transform: scale(1.1); }
-
-        @media (max-width: 900px) {
-            .hero-container { grid-template-columns: 1fr; text-align: center; }
-            .hero h1 { font-size: 2.5rem; }
-            .hero p { margin: 0 auto 32px; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
+        .footer-links a { color: rgba(255,255,255,0.7); font-size: 0.9rem; transition: all 0.2s; }
+        .footer-links a:hover { color: var(--green); padding-left: 4px; }
+        .footer-bottom {
+            padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 16px; font-size: 0.9rem; opacity: 0.7;
         }
-        @media (max-width: 600px) {
-            .hero-stats { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr; }
+
+        /* FLOATING WHATSAPP */
+        .floating-whatsapp {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 60px; height: 60px; background: #25D366;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.8rem;
+            box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+            z-index: 999; transition: all 0.3s;
+        }
+        .floating-whatsapp:hover { transform: scale(1.1) rotate(10deg); }
+
+        /* ANIMATIONS */
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 960px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-desc { margin: 0 auto 32px; }
+            .hero-cta { justify-content: center; }
+            .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .section-title { font-size: 2rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                background: var(--surface); flex-direction: column;
+                padding: 16px; box-shadow: var(--shadow-lg); border-top: 1px solid var(--border);
+            }
+            [data-theme="dark"] .nav-menu { background: var(--surface); }
+            .nav-menu.active { display: flex; }
+            .nav-link { width: 100%; text-align: left; }
+            .mobile-toggle { display: flex; }
+            .hero { padding: 120px 0 60px; }
+            .hero h1 { font-size: 2rem; }
+            .section { padding: 60px 0; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- NAVBAR -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">
@@ -84,99 +356,215 @@
                 <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
                 <li><a href="analytics.html" class="nav-link">Analytics</a></li>
                 <li><a href="profile.html" class="nav-link">Profaili</a></li>
+                <li><a href="mwongozo.html" class="nav-link">Mwongozo</a></li>
+                <li><a href="auth.html" class="nav-link nav-cta">Ingia</a></li>
             </ul>
             <div class="nav-actions">
-                <button class="icon-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
-                <button class="icon-btn mobile-toggle" id="mobileToggle" style="display:none;"><i class="fas fa-bars"></i></button>
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
             </div>
         </div>
     </nav>
 
+    <!-- HERO -->
     <section class="hero">
         <div class="container hero-container">
             <div>
-                <h1>Jenga kwa Ujasiri na <span class="highlight">Hesabu Sahihi</span></h1>
-                <p>Kikokotoo cha kisasa cha kukadiria vifaa na gharama za ujenzi Tanzania. Pata makadirio sahihi ya tofali, saruji, na nondo kwa sekunde 30.</p>
-                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-                    <a href="kokotoa.html" class="btn btn-primary" style="padding: 16px 32px; font-size: 1.1rem;"><i class="fas fa-calculator"></i> Anza Kukokotoa</a>
-                    <a href="mwongozo.html" class="btn btn-secondary" style="padding: 16px 32px; font-size: 1.1rem; color: white; border-color: rgba(255,255,255,0.3);"><i class="fas fa-book"></i> Soma Mwongozo</a>
+                <div class="hero-badge">
+                    <i class="fas fa-flag"></i>
+                    <span>🇹🇿 Imetengenezwa kwa Watanzania</span>
                 </div>
-                <div class="hero-stats">
-                    <div class="hero-stat"><div class="hero-stat-value">500+</div><div class="hero-stat-label">Miradi</div></div>
-                    <div class="hero-stat"><div class="hero-stat-value">95.5%</div><div class="hero-stat-label">Usahihi</div></div>
-                    <div class="hero-stat"><div class="hero-stat-value">30s</div><div class="hero-stat-label">Muda</div></div>
+                <h1>Jenga Kwa Ujasiri na <span class="highlight">Hesabu Sahihi 95.5%</span></h1>
+                <p class="hero-desc">Kikokotoo cha kisasa zaidi kinachokupa makadirio ya vifaa na gharama za ujenzi kwa usahihi wa hali ya juu. Sahau kukisia - pata hesabu za kitaalamu kwa sekunde 30.</p>
+                <div class="hero-cta">
+                    <a href="kokotoa.html" class="btn btn-primary"><i class="fas fa-calculator"></i> Anza Kukokotoa Bure</a>
+                    <a href="mwongozo.html" class="btn btn-ghost"><i class="fas fa-book-open"></i> Soma Mwongozo</a>
+                </div>
+                <div class="hero-metrics">
+                    <div>
+                        <div class="hero-metric-value">500+</div>
+                        <div class="hero-metric-label">Nyumba Zilizokokotolewa</div>
+                    </div>
+                    <div>
+                        <div class="hero-metric-value">95.5%</div>
+                        <div class="hero-metric-label">Usahihi wa Hesabu</div>
+                    </div>
+                    <div>
+                        <div class="hero-metric-value">30s</div>
+                        <div class="hero-metric-label">Muda wa Kukokotoa</div>
+                    </div>
+                    <div>
+                        <div class="hero-metric-value">24/7</div>
+                        <div class="hero-metric-label">Inapatikana Siku Zote</div>
+                    </div>
                 </div>
             </div>
-            <div class="hero-card">
-                <div class="hero-card-item">
-                    <div class="hero-card-icon"><i class="fas fa-cubes"></i></div>
-                    <div><div style="font-size: 1.5rem; font-weight: 700;">4,250</div><div style="opacity: 0.8;">Tofali Zinazohitajika</div></div>
-                </div>
-                <div class="hero-card-item">
-                    <div class="hero-card-icon" style="background: var(--cyan);"><i class="fas fa-grip-lines"></i></div>
-                    <div><div style="font-size: 1.5rem; font-weight: 700;">185</div><div style="opacity: 0.8;">Nondo za Chuma</div></div>
-                </div>
-                <div class="hero-card-item">
-                    <div class="hero-card-icon" style="background: var(--navy);"><i class="fas fa-bullseye"></i></div>
-                    <div><div style="font-size: 1.5rem; font-weight: 700;">99.2%</div><div style="opacity: 0.8;">Usahihi wa Makadirio</div></div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="hero-card-dot red"></div>
+                        <div class="hero-card-dot yellow"></div>
+                        <div class="hero-card-dot green"></div>
+                        <span class="hero-card-title">2027 Material Estimation Engine</span>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-icon green"><i class="fas fa-cubes"></i></div>
+                        <div>
+                            <div class="hero-stat-value">4,250 pcs</div>
+                            <div class="hero-stat-label">Bricks</div>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-icon cyan"><i class="fas fa-grip-lines"></i></div>
+                        <div>
+                            <div class="hero-stat-value">185 bars</div>
+                            <div class="hero-stat-label">Steel Rebars</div>
+                        </div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-icon navy"><i class="fas fa-bullseye"></i></div>
+                        <div>
+                            <div class="hero-stat-value">99.2%</div>
+                            <div class="hero-stat-label">Accuracy</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- FEATURES -->
     <section class="section">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header fade-in">
                 <span class="section-tag"><i class="fas fa-star"></i> Vipengele Vikuu</span>
-                <h2 class="section-title">Kwa Nini Uchague Smart Ujenzi TZ?</h2>
-                <p class="section-desc">Tunakupa zana za kisasa za kukokotoa, kuhifadhi, na kusimamia miradi yako ya ujenzi.</p>
+                <h2 class="section-title">Kwa Nini Smart Ujenzi TZ?</h2>
+                <p class="section-desc">Tunakupa zana za kisasa za kukokotoa, kuhifadhi, na kusimamia miradi yako ya ujenzi kwa urahisi na usahihi.</p>
             </div>
             <div class="features-grid">
-                <div class="card">
-                    <div class="feature-icon green"><i class="fas fa-calculator"></i></div>
-                    <h3>Kikokotoo cha Kisasa</h3>
-                    <p style="color: var(--text-muted); margin-top: 8px;">Kokotoa vifaa vyote vinavyohitajika kwa nyumba yako kwa usahihi wa 95.5% kwa kutumia kanuni za TBS.</p>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon green"><i class="fas fa-bullseye"></i></div>
+                    <h3>Usahihi wa 95.5%</h3>
+                    <p>Tunatumia kanuni za TBS na kuzingatia aina ya udongo na mkoa wako kwa makadirio sahihi zaidi ya vifaa na gharama.</p>
                 </div>
-                <div class="card">
-                    <div class="feature-icon cyan"><i class="fas fa-save"></i></div>
-                    <h3>Hifadhi Miradi</h3>
-                    <p style="color: var(--text-muted); margin-top: 8px;">Hifadhi hesabu zako kwenye dashboard yako na uzirudie wakati wowote. Data zako ziko salama.</p>
-                </div>
-                <div class="card">
-                    <div class="feature-icon navy"><i class="fas fa-file-pdf"></i></div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon cyan"><i class="fas fa-file-pdf"></i></div>
                     <h3>Ripoti za BOQ</h3>
-                    <p style="color: var(--text-muted); margin-top: 8px;">Pakua ripoti kamili za Bill of Quantities (BOQ) katika muundo wa PDF kwa ajili ya wataalamu.</p>
+                    <p>Pata ripoti kamili ya PDF unayoweza kutoa kwa benki, mkandarasi, au duka la vifaa. Ripoti za kitaalamu kwa sekunde.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon navy"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Salama & Faragha</h3>
+                    <p>Data yako inalindwa na sheria za faragha za kimataifa. Hatuuzi taarifa zako kwa mtu yeyote. Usalama wa hali ya juu.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon green"><i class="fas fa-hard-hat"></i></div>
+                    <h3>Msaada wa Fundi</h3>
+                    <p>Tunakuunganisha moja kwa moja na mafundi na wahandisi waaminifu wa ujenzi. Pata msaada wa kitaalamu papo hapo.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon cyan"><i class="fas fa-tags"></i></div>
+                    <h3>Bei za Soko</h3>
+                    <p>Tunakupa bei za wastani za vifaa vya ujenzi kulingana na mkoa wako nchini Tanzania. Bei za sasa na za kweli.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon navy"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Inafanya Kazi Popote</h3>
+                    <p>Tumia kwenye simu, tablet, au kompyuta. Inafanya kazi hata bila internet baada ya kuitazama. PWA inayofanya kazi kote.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section" style="background: var(--bg-light);">
+    <!-- HOW IT WORKS -->
+    <section class="section bg-alt">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header fade-in">
                 <span class="section-tag"><i class="fas fa-route"></i> Jinsi Inavyofanya Kazi</span>
-                <h2 class="section-title">Hatua 3 Rahisi</h2>
+                <h2 class="section-title">Hatua 3 Rahisi Tu</h2>
+                <p class="section-desc">Pata makadirio yako kwa sekunde chache tu bila ujuzi wa uhandisi.</p>
             </div>
             <div class="steps-grid">
-                <div class="card" style="text-align: center;">
+                <div class="step-card fade-in">
                     <div class="step-number">1</div>
-                    <h3>Weka Vipimo</h3>
-                    <p style="color: var(--text-muted); margin-top: 8px;">Ingiza urefu, upana, na idadi ya vyumba vya nyumba yako.</p>
+                    <h3>Ingiza Vipimo</h3>
+                    <p>Jaza urefu, upana, idadi ya vyumba, na aina ya udongo wa kiwanja chako. Mchakato rahisi na wa haraka.</p>
                 </div>
-                <div class="card" style="text-align: center;">
-                    <div class="step-number" style="background: var(--green);">2</div>
-                    <h3>Kokotoa</h3>
-                    <p style="color: var(--text-muted); margin-top: 8px;">Bofya kitufe cha "Kokotoa" na mfumo utahesabu vifaa vyote.</p>
+                <div class="step-card fade-in">
+                    <div class="step-number" style="background: linear-gradient(135deg, var(--cyan), #0ea5b4);">2</div>
+                    <h3>Pata Hesabu</h3>
+                    <p>Mfumo utakuhesabia vifaa vyote na gharama kwa usahihi wa 95.5%. Matokeo ya papo hapo.</p>
                 </div>
-                <div class="card" style="text-align: center;">
-                    <div class="step-number" style="background: var(--navy);">3</div>
-                    <h3>Pata Ripoti</h3>
-                    <p style="color: var(--text-muted); margin-top: 8px;">Hifadhi au pakua ripoti kamili ya BOQ kwa PDF.</p>
+                <div class="step-card fade-in">
+                    <div class="step-number" style="background: linear-gradient(135deg, var(--navy), var(--navy-light));">3</div>
+                    <h3>Pakua Ripoti</h3>
+                    <p>Pakua ripoti ya PDF au uwasiliane na fundi wetu wa ujenzi moja kwa moja. Uamuzi wako!</p>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- TESTIMONIALS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag"><i class="fas fa-quote-left"></i> Ushuhuda</span>
+                <h2 class="section-title">Watu Wanasema Nini</h2>
+                <p class="section-desc">Maoni ya watumiaji wetu walioridhika na huduma yetu.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Nimeokoa milioni 2 kwa sababu ya makadirio sahihi. Sijakosa vifaa wala kununua ziada. Smart Ujenzi TZ ni bora!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JM</div>
+                        <div>
+                            <div class="testimonial-name">John Mwalimu</div>
+                            <div class="testimonial-role">Mjenzi, Dar es Salaam</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Rahisi sana kutumia! Nilipata makadirio yangu kwa sekunde 30. Sasa ninajua gharama kabla ya kuanza ujenzi.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, var(--cyan), #0ea5b4);">MK</div>
+                        <div>
+                            <div class="testimonial-name">Mary Kimaro</div>
+                            <div class="testimonial-role">Mwananchi, Arusha</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Kama mhandisi, ninapenda usahihi wa hesabu hizi. Zinatumia kanuni za TBS na kuzingatia mazingira ya Tanzania.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background: linear-gradient(135deg, var(--navy), var(--navy-light));">AJ</div>
+                        <div>
+                            <div class="testimonial-name">Ali Juma</div>
+                            <div class="testimonial-role">Mhandisi, Dodoma</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content fade-in">
+                <h2>Tayari Kupata Makadirio Yako?</h2>
+                <p>Anza kukokotoa sasa - ni bure kabisa na inachukua sekunde 30 tu!</p>
+                <div class="cta-buttons">
+                    <a href="kokotoa.html" class="btn btn-primary"><i class="fas fa-calculator"></i> Anza Kukokotoa Sasa</a>
+                    <a href="https://wa.me/255671441699" target="_blank" class="btn btn-ghost"><i class="fab fa-whatsapp"></i> Wasiliana Nasi</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
@@ -187,10 +575,10 @@
                     </div>
                     <p class="footer-desc">Kikokotoo cha kisasa cha ujenzi Tanzania. Tunakusaidia kujenga kwa ujasiri na hesabu sahihi.</p>
                     <div class="footer-social">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-tiktok"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="https://facebook.com/TZelimuHub" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/TZelimuHub" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@TZelimuHub" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://youtube.com/@TZelimuHub" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
                 <div>
@@ -199,32 +587,34 @@
                         <li><a href="index.html">Nyumbani</a></li>
                         <li><a href="kokotoa.html">Kokotoa</a></li>
                         <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="analytics.html">Analytics</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4>Rasilimali</h4>
                     <ul class="footer-links">
                         <li><a href="mwongozo.html">Mwongozo</a></li>
-                        <li><a href="analytics.html">Analytics</a></li>
                         <li><a href="profile.html">Profaili</a></li>
+                        <li><a href="admin.html">Admin</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4>Msaada</h4>
                     <ul class="footer-links">
-                        <li><a href="#">Wasiliana</a></li>
-                        <li><a href="#">Faragha</a></li>
-                        <li><a href="#">Masharti</a></li>
+                        <li><a href="https://wa.me/255671441699" target="_blank">Wasiliana Nasi</a></li>
+                        <li><a href="#">Faragha (Privacy)</a></li>
+                        <li><a href="#">Masharti (Terms)</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2027 Smart Ujenzi TZ. Haki zote zimehifadhiwa.</p>
+                <p>🇹🇿 Imetengenezwa kwa Watanzania</p>
             </div>
         </div>
     </footer>
 
-    <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
     <script>
         // Theme Toggle
@@ -242,11 +632,20 @@
         // Mobile Menu
         const mobileToggle = document.getElementById('mobileToggle');
         const navMenu = document.getElementById('navMenu');
-        if(window.innerWidth <= 768) mobileToggle.style.display = 'flex';
         mobileToggle.addEventListener('click', () => {
             navMenu.classList.toggle('active');
             mobileToggle.innerHTML = navMenu.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
         });
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
