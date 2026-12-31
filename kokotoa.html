@@ -8,15 +8,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Appwrite SDK & PDF -->
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    
+    <!-- Appwrite SDK -->
     <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    
+    <!-- PDF Generator -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div id="preloader"><div class="loader-logo"><i class="fas fa-hard-hat"></i></div><div class="loader-bar"></div><div class="loader-text">INAPAKIA...</div></div>
+    <div id="preloader">
+        <div class="loader-logo"><i class="fas fa-hard-hat"></i></div>
+        <div class="loader-bar"></div>
+        <div class="loader-text">INAPAKIA...</div>
+    </div>
 
     <nav class="navbar">
         <div class="container nav-container">
@@ -71,7 +81,6 @@
                     </div>
                 </div>
 
-                <!-- RESULTS DASHBOARD -->
                 <div id="resultsDashboard" class="hidden" style="margin-top: 30px;">
                     <div class="card" style="border-top: 4px solid var(--primary-500);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
@@ -81,12 +90,10 @@
                                 <button class="btn btn-primary btn-sm" onclick="openPaymentModal()"><i class="fas fa-file-pdf"></i> Nunua PDF (3,000)</button>
                             </div>
                         </div>
-
                         <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
                             <div class="card" style="padding: 20px; text-align: center;"><div style="color: var(--text-tertiary); font-size: 0.875rem;">Jumla</div><div id="totalCostDisplay" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-600);">TZS 0</div></div>
                             <div class="card" style="padding: 20px; text-align: center;"><div style="color: var(--text-tertiary); font-size: 0.875rem;">Eneo Sakafu</div><div id="floorAreaDisplay" style="font-size: 1.5rem; font-weight: 700;">0 m²</div></div>
                         </div>
-
                         <div class="table-wrapper">
                             <table class="table">
                                 <thead><tr><th>Kifaa</th><th>Hatua</th><th>Idadi</th><th>Bei</th><th>Jumla</th></tr></thead>
@@ -100,7 +107,6 @@
         </div>
     </main>
 
-    <!-- PAYMENT MODAL -->
     <div id="paymentModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
         <div class="card" style="max-width: 450px; width: 100%; position: relative; margin: auto;">
             <button onclick="closePaymentModal()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
@@ -126,44 +132,74 @@
     <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
 
     <script>
-        // 1. APPWRITE INIT (Iliyorekebishwa - Self-contained)
-        const client = new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
-        const account = new Appwrite.Account(client);
-        const databases = new Appwrite.Databases(client);
+        // ==========================================
+        // 1. PRELOADER (Inafichika mara moja, hakuna kusubiri)
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.display = 'none'; }, 400);
+            }
+        });
+
+        // ==========================================
+        // 2. FIREBASE INIT
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4",
+            authDomain: "smart-ujenzi-tz.firebaseapp.com",
+            projectId: "smart-ujenzi-tz",
+            storageBucket: "smart-ujenzi-tz.firebasestorage.app",
+            messagingSenderId: "550445075208",
+            appId: "1:550445075208:web:3d4293749d6dd594b47abd"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const firebaseAuth = firebase.auth();
+
+        // ==========================================
+        // 3. APPWRITE INIT
+        // ==========================================
+        const appwriteClient = new Appwrite.Client()
+            .setEndpoint('https://nyc.cloud.appwrite.io/v1')
+            .setProject('6b34109300049b0b8dc1');
+        const appwriteDatabases = new Appwrite.Databases(appwriteClient);
         const DB_ID = '6b3410b2002cee747ee4';
         const ESTIMATES_COL = '6b341455001c527556e2';
         const PAYMENTS_COL = '6b3416a9001af02bda73';
 
-        // 2. PRELOADER & THEME (Inline ili kuepuka script.js conflicts)
-        window.addEventListener('load', () => {
-            const preloader = document.getElementById('preloader');
-            if (preloader) { setTimeout(() => { preloader.style.display = 'none'; }, 500); }
-        });
-        document.getElementById('themeToggle')?.addEventListener('click', () => {
-            const isDark = document.body.getAttribute('data-theme') === 'dark';
-            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-            document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-        });
+        // ==========================================
+        // 4. SULUHISHO LA KUDUMU: LocalStorage Gatekeeper
+        // ==========================================
+        // Angalia mara moja (sekunde 0) kama user amelogin. Hakuna kusubiri Firebase!
+        const isAuth = localStorage.getItem('smartUjenzi_auth');
+        if (isAuth !== 'true') {
+            window.location.replace('auth.html');
+        }
 
-        // 3. AUTH CHECK
-        async function checkAuth() {
-            try {
-                const user = await account.get();
-                document.getElementById('userDisplay').innerText = 'Habari, ' + user.name;
+        // Firebase inafanya kazi nyuma (background) kuhakikisha session ni halali
+        firebaseAuth.onAuthStateChanged((user) => {
+            if (user) {
+                // User ni halali, onyesha jina lake
+                document.getElementById('userDisplay').innerText = 'Habari, ' + (user.displayName || user.email);
                 document.getElementById('userDisplay').style.display = 'inline-block';
                 document.getElementById('logoutBtn').style.display = 'inline-block';
-            } catch (error) {
-                window.location.href = 'auth.html';
+            } else {
+                // Session imeisha au si halali. Futa alama na rudisha login.
+                localStorage.removeItem('smartUjenzi_auth');
+                window.location.replace('auth.html');
             }
-        }
-        checkAuth();
+        });
 
         async function logoutUser() {
-            await account.deleteSession('current');
-            window.location.href = 'auth.html';
+            await firebaseAuth.signOut();
+            localStorage.removeItem('smartUjenzi_auth'); // Futa alama ya login
+            window.location.replace('auth.html');
         }
 
-        // 4. CALCULATOR LOGIC
+        // ==========================================
+        // 5. CALCULATOR & PAYMENT LOGIC
+        // ==========================================
         const CONSTANTS = { BRICKS_PER_M2: 52, CEMENT_MORTAR_PER_M2: 0.22, CEMENT_PLASTER_PER_M2: 0.15, SAND_PER_M3: 1.4, AGG_PER_M3: 1.1, STEEL_PER_M2: 0.012, TIMBER_PER_M2: 0.08, BATI_COV: 0.85, FOUND_D: 0.9, FOUND_W: 0.6, OPENING: 0.15 };
         const els = { 
             projectName: document.getElementById('projectName'), length: document.getElementById('length'), 
@@ -208,18 +244,18 @@
             currentResults = { projectName: els.projectName.value, length: L, width: W, rooms: R, totalCost: total, date: new Date().toISOString() };
         });
 
-        // 5. SAVE TO DB
         els.saveDbBtn.addEventListener('click', async () => {
             if(!currentResults) return alert('Kokotoa kwanza!');
             try {
-                await databases.createDocument(DB_ID, ESTIMATES_COL, Appwrite.ID.unique(), {
-                    projectName: currentResults.projectName, length: currentResults.length, width: currentResults.width, rooms: currentResults.rooms, totalCost: currentResults.totalCost, createdAt: currentResults.date
+                const user = firebaseAuth.currentUser;
+                if(!user) return alert('Tafadhali login kwanza!');
+                await appwriteDatabases.createDocument(DB_ID, ESTIMATES_COL, Appwrite.ID.unique(), {
+                    projectName: currentResults.projectName, length: currentResults.length, width: currentResults.width, rooms: currentResults.rooms, totalCost: currentResults.totalCost, createdAt: currentResults.date, userId: user.uid
                 });
                 alert('✅ Hesabu imehifadhiwa!');
             } catch (error) { alert('❌ Imeshindwa: ' + error.message); }
         });
 
-        // 6. PAYMENT LOGIC
         function openPaymentModal() {
             if(!currentResults) return alert('Kokotoa kwanza!');
             document.getElementById('paymentModal').style.display = 'flex';
@@ -238,12 +274,16 @@
 
             btn.disabled = true; btn.innerHTML = 'Inasubiri...'; msgDiv.innerText = 'Tunasubiri uthibitisho...';
             try {
-                await databases.createDocument(DB_ID, PAYMENTS_COL, Appwrite.ID.unique(), { order_id: 'ORD-'+Date.now(), expected_amount: 3000, transaction_id: txId, status: 'PENDING', created_at: new Date().toISOString() });
+                const user = firebaseAuth.currentUser;
+                if(!user) return alert('Tafadhali login kwanza!');
+                await appwriteDatabases.createDocument(DB_ID, PAYMENTS_COL, Appwrite.ID.unique(), { 
+                    order_id: 'ORD-'+Date.now(), expected_amount: 3000, transaction_id: txId, status: 'PENDING', userId: user.uid, created_at: new Date().toISOString() 
+                });
                 msgDiv.innerText = '✅ Imesajiliwa! Subiri admin...'; btn.classList.add('hidden');
                 
                 pollingInterval = setInterval(async () => {
                     try {
-                        const res = await databases.listDocuments(DB_ID, PAYMENTS_COL, [Appwrite.Query.equal('transaction_id', txId)]);
+                        const res = await appwriteDatabases.listDocuments(DB_ID, PAYMENTS_COL, [Appwrite.Query.equal('transaction_id', txId)]);
                         if(res.documents[0]?.status === 'VERIFIED') {
                             clearInterval(pollingInterval); msgDiv.innerText = '🎉 Yamethibitishwa!'; document.getElementById('downloadVerifiedPdfBtn').classList.remove('hidden');
                         }
@@ -259,6 +299,12 @@
             html2pdf().set(opt).from(element).save();
             closePaymentModal();
         }
+
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        });
     </script>
 </body>
 </html>
