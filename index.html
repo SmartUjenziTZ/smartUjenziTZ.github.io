@@ -20,10 +20,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* ===== DESIGN TOKENS (Rangi Mpya) ===== */
+        /* ===== DESIGN TOKENS (Green Theme) ===== */
         :root {
             --navy: #102A43;
-            --orange: #FF8A00;
+            --green: #10b981;
+            --green-dark: #059669;
             --cyan: #16B8C8;
             --white: #FFFFFF;
             --bg-light: #F4F6F8;
@@ -71,20 +72,16 @@
             transition: all 0.3s ease; 
         }
         .btn-primary { 
-            background: var(--orange); color: var(--white); 
-            box-shadow: 0 8px 20px rgba(255,138,0,0.3); 
+            background: linear-gradient(135deg, var(--green), var(--green-dark)); 
+            color: var(--white); 
+            box-shadow: 0 8px 20px rgba(16,185,129,0.3); 
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(255,138,0,0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(16,185,129,0.4); }
         .btn-secondary { 
             background: transparent; color: var(--white); 
             border: 2px solid rgba(255,255,255,0.3); 
         }
         .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
-        .btn-outline {
-            background: transparent; color: var(--navy); border: 2px solid var(--border);
-        }
-        [data-theme="dark"] .btn-outline { color: var(--white); }
-        .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
 
         /* ===== NAVBAR ===== */
         .navbar { 
@@ -105,11 +102,11 @@
         [data-theme="dark"] .nav-logo { color: var(--white); }
         .nav-logo-icon { 
             width: 42px; height: 42px; 
-            background: linear-gradient(135deg, var(--orange), #FF6B00); 
+            background: linear-gradient(135deg, var(--green), var(--green-dark)); 
             border-radius: var(--radius); 
             display: flex; align-items: center; justify-content: center; 
             color: white; font-size: 1.2rem; 
-            box-shadow: 0 4px 12px rgba(255,138,0,0.3); 
+            box-shadow: 0 4px 12px rgba(16,185,129,0.3); 
         }
         .nav-menu { display: flex; gap: 8px; list-style: none; align-items: center; }
         .nav-link { 
@@ -117,8 +114,8 @@
             border-radius: var(--radius); font-size: 0.95rem; 
         }
         [data-theme="dark"] .nav-link { color: var(--text-muted); }
-        .nav-link:hover { background: rgba(255,138,0,0.1); color: var(--orange); }
-        .nav-link.active { background: var(--orange); color: var(--white); }
+        .nav-link:hover { background: rgba(16,185,129,0.1); color: var(--green); }
+        .nav-link.active { background: var(--green); color: var(--white); }
         .nav-actions { display: flex; gap: 12px; align-items: center; }
         .icon-btn { 
             width: 40px; height: 40px; border-radius: var(--radius); 
@@ -127,7 +124,7 @@
             color: var(--text-main); transition: all 0.2s; font-size: 1rem; 
         }
         [data-theme="dark"] .icon-btn { background: var(--bg-dark); color: var(--text-muted); }
-        .icon-btn:hover { background: var(--orange); color: var(--white); border-color: var(--orange); }
+        .icon-btn:hover { background: var(--green); color: var(--white); border-color: var(--green); }
         .lang-select {
             padding: 8px 12px; border-radius: var(--radius); border: 1px solid var(--border);
             background: var(--bg-light); color: var(--text-main); font-weight: 600; cursor: pointer;
@@ -142,7 +139,7 @@
         .hero::before { 
             content: ''; position: absolute; top: -50%; right: -20%; 
             width: 600px; height: 600px; 
-            background: radial-gradient(circle, rgba(255,138,0,0.15) 0%, transparent 70%); 
+            background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%); 
             animation: float 8s ease-in-out infinite; 
         }
         @keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px,30px); } }
@@ -152,7 +149,7 @@
             position: relative; z-index: 2; 
         }
         .hero-content h1 { font-size: 3.5rem; margin-bottom: 24px; }
-        .hero-content h1 .highlight { color: var(--orange); }
+        .hero-content h1 .highlight { color: var(--green); }
         .hero-content p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 36px; max-width: 520px; }
         .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
         .hero-visual { position: relative; }
@@ -173,9 +170,9 @@
             display: flex; align-items: center; justify-content: center; 
             font-size: 1.4rem; color: var(--white); 
         }
-        .hero-stat-icon.orange { background: var(--orange); }
+        .hero-stat-icon.green { background: var(--green); }
         .hero-stat-icon.cyan { background: var(--cyan); }
-        .hero-stat-icon.green { background: #10b981; }
+        .hero-stat-icon.navy { background: #3b82f6; }
         .hero-stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; }
         .hero-stat-label { font-size: 0.85rem; opacity: 0.8; }
 
@@ -184,7 +181,7 @@
         .section-header { text-align: center; margin-bottom: 64px; max-width: 700px; margin-left: auto; margin-right: auto; }
         .section-tag { 
             display: inline-flex; align-items: center; gap: 8px; 
-            background: rgba(255,138,0,0.1); color: var(--orange); 
+            background: rgba(16,185,129,0.1); color: var(--green); 
             padding: 8px 16px; border-radius: 50px; 
             font-size: 0.85rem; font-weight: 700; margin-bottom: 16px; 
             text-transform: uppercase; letter-spacing: 0.5px;
@@ -201,15 +198,15 @@
             transition: all 0.3s ease; border: 1px solid var(--border); 
         }
         [data-theme="dark"] .feature-card { background: var(--bg-dark); }
-        .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange); }
+        .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--green); }
         .feature-icon { 
             width: 64px; height: 64px; border-radius: 16px; 
             display: flex; align-items: center; justify-content: center; 
             color: var(--white); font-size: 1.6rem; margin-bottom: 24px; 
         }
-        .feature-icon.orange { background: linear-gradient(135deg, var(--orange), #FF6B00); }
+        .feature-icon.green { background: linear-gradient(135deg, var(--green), var(--green-dark)); }
         .feature-icon.cyan { background: linear-gradient(135deg, var(--cyan), #0ea5b4); }
-        .feature-icon.green { background: linear-gradient(135deg, #10b981, #059669); }
+        .feature-icon.blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
         .feature-card h3 { font-size: 1.3rem; margin-bottom: 12px; color: var(--navy); }
         [data-theme="dark"] .feature-card h3 { color: var(--white); }
         .feature-card p { color: var(--text-muted); }
@@ -248,8 +245,8 @@
             transition: all 0.2s; 
         }
         [data-theme="dark"] .faq-question { color: var(--white); }
-        .faq-question:hover { background: rgba(255,138,0,0.05); }
-        .faq-question i { transition: transform 0.3s; color: var(--orange); }
+        .faq-question:hover { background: rgba(16,185,129,0.05); }
+        .faq-question i { transition: transform 0.3s; color: var(--green); }
         .faq-item.active .faq-question i { transform: rotate(180deg); }
         .faq-answer { 
             max-height: 0; overflow: hidden; 
@@ -269,12 +266,12 @@
             border-radius: var(--radius); display: flex; align-items: center; justify-content: center; 
             transition: all 0.2s; 
         }
-        .footer-social a:hover { background: var(--orange); transform: translateY(-3px); }
+        .footer-social a:hover { background: var(--green); transform: translateY(-3px); }
         .footer h4 { font-size: 1.1rem; margin-bottom: 20px; color: var(--white); }
         .footer-links { list-style: none; }
         .footer-links li { margin-bottom: 12px; }
         .footer-links a { color: rgba(255,255,255,0.7); }
-        .footer-links a:hover { color: var(--orange); padding-left: 5px; }
+        .footer-links a:hover { color: var(--green); padding-left: 5px; }
         .footer-bottom { 
             padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); 
             display: flex; justify-content: space-between; align-items: center; 
@@ -361,7 +358,7 @@
             <div class="hero-visual">
                 <div class="hero-card">
                     <div class="hero-stat">
-                        <div class="hero-stat-icon orange"><i class="fas fa-cubes"></i></div>
+                        <div class="hero-stat-icon green"><i class="fas fa-cubes"></i></div>
                         <div>
                             <div class="hero-stat-value">4,250</div>
                             <div class="hero-stat-label" data-i18n="hero_s1">Tofali Zinazohitajika</div>
@@ -375,7 +372,7 @@
                         </div>
                     </div>
                     <div class="hero-stat">
-                        <div class="hero-stat-icon green"><i class="fas fa-bullseye"></i></div>
+                        <div class="hero-stat-icon navy"><i class="fas fa-bullseye"></i></div>
                         <div>
                             <div class="hero-stat-value">99.2%</div>
                             <div class="hero-stat-label" data-i18n="hero_s3">Usahihi wa Makadirio</div>
@@ -396,7 +393,7 @@
             </div>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon orange"><i class="fas fa-calculator"></i></div>
+                    <div class="feature-icon green"><i class="fas fa-calculator"></i></div>
                     <h3 data-i18n="f1_title">Kikokotoo cha Kisasa</h3>
                     <p data-i18n="f1_desc">Kokotoa vifaa vyote vinavyohitajika kwa nyumba yako kwa usahihi wa 95.5% kwa kutumia kanuni za TBS.</p>
                 </div>
@@ -406,12 +403,12 @@
                     <p data-i18n="f2_desc">Hifadhi hesabu zako kwenye dashboard yako na uzirudie wakati wowote. Data zako ziko salama.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon green"><i class="fas fa-file-pdf"></i></div>
+                    <div class="feature-icon blue"><i class="fas fa-file-pdf"></i></div>
                     <h3 data-i18n="f3_title">Ripoti za BOQ</h3>
                     <p data-i18n="f3_desc">Pakua ripoti kamili za Bill of Quantities (BOQ) katika muundo wa PDF kwa ajili ya wataalamu.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon orange"><i class="fas fa-chart-line"></i></div>
+                    <div class="feature-icon green"><i class="fas fa-chart-line"></i></div>
                     <h3 data-i18n="f4_title">Analytics</h3>
                     <p data-i18n="f4_desc">Fuatilia miradi yako, gharama, na maendeleo kwa grafu za kisasa na takwimu za kina.</p>
                 </div>
@@ -421,7 +418,7 @@
                     <p data-i18n="f5_desc">Tovuti yetu inafanya kazi vizuri kwenye simu, tablet, na kompyuta. Hakuna app ya kupakua.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon green"><i class="fas fa-shield-alt"></i></div>
+                    <div class="feature-icon blue"><i class="fas fa-shield-alt"></i></div>
                     <h3 data-i18n="f6_title">Usalama wa Data</h3>
                     <p data-i18n="f6_desc">Tunatumia Firebase na Appwrite kuhakikisha data zako ziko salama na zinalindwa.</p>
                 </div>
