@@ -76,35 +76,80 @@
         <div class="loader-bar"></div>
         <div class="loader-text">SMART UJENZI TZ</div>
     </div>
-
-    <!-- NAVIGATION -->
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="index.html" class="nav-logo">
-                <div class="nav-logo-icon"><i class="fas fa-hard-hat"></i></div>
-                <span>Smart Ujenzi TZ</span>
+     <nav class="navbar" style="background: var(--surface, #fff); border-bottom: 1px solid var(--border, #e5e7eb); padding: 12px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+        <div class="container nav-container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <a href="index.html" class="nav-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--text-1, #111);">
+                <div style="width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #10b981, #059669); color: #fff; display: flex; align-items: center; justify-content: center;"><i class="fas fa-hard-hat"></i></div>
+                SmartUjenzi<span style="color: #10b981;">TZ</span>
             </a>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link active">Nyumbani</a></li>
-                <li><a href="kokotoa.html" class="nav-link">Kokotoa</a></li>
-                <li><a href="mwongozo.html" class="nav-link">Mwongozo</a></li>
-                <li><a href="kuhusu.html" class="nav-link">Kuhusu</a></li>
-                <li><a href="wasiliana.html" class="nav-link">Wasiliana</a></li>
+            
+            <ul class="nav-menu" style="display: flex; gap: 20px; list-style: none; margin: 0; padding: 0;">
+                <li><a href="index.html" class="nav-link" style="text-decoration: none; color: var(--text-2, #6b7280); font-weight: 500;">Nyumbani</a></li>
+                <li><a href="kokotoa.html" class="nav-link" style="text-decoration: none; color: var(--text-2, #6b7280); font-weight: 500;">Kokotoa</a></li>
+                <li><a href="dashboard.html" class="nav-link" style="text-decoration: none; color: var(--text-2, #6b7280); font-weight: 500;">Dashboard</a></li>
+                <li><a href="mwongozo.html" class="nav-link" style="text-decoration: none; color: var(--text-2, #6b7280); font-weight: 500;">Mwongozo</a></li>
             </ul>
-            <div class="nav-actions">
-                <button class="btn btn-icon btn-secondary" id="themeToggle" aria-label="Toggle Theme">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <a href="auth.html" class="btn btn-primary btn-sm hidden-mobile">Ingia</a>
-    <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
-</div>
-                <a href="kokotoa.html" class="btn btn-primary btn-sm hidden-mobile">Anza Sasa</a>
-                <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle" aria-label="Menu">
-                    <i class="fas fa-bars"></i>
-                </button>
+
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 15px;">
+                <!-- Hapa ndipo picha ya profile itaonekana (Google Style) -->
+                <div id="authContainer" style="display: flex; align-items: center; gap: 10px;">
+                    <a href="auth.html" class="btn btn-primary" style="padding: 8px 18px; border-radius: 8px; background: #10b981; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem;">Ingia</a>
+                </div>
             </div>
         </div>
     </nav>
+
+    <!-- Firebase Auth Script kwa Navbar -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4",
+            authDomain: "smart-ujenzi-tz.firebaseapp.com",
+            projectId: "smart-ujenzi-tz",
+            storageBucket: "smart-ujenzi-tz.firebasestorage.app",
+            messagingSenderId: "550445075208",
+            appId: "1:550445075208:web:3d4293749d6dd594b47abd"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        const appwriteClient = new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
+        const storage = new Appwrite.Storage(appwriteClient);
+        const db = new Appwrite.Databases(appwriteClient);
+
+        auth.onAuthStateChanged(async (user) => {
+            const container = document.getElementById('authContainer');
+            if (user) {
+                // User amelogin - Onyesha picha yake (Google style)
+                let avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email)}&background=10b981&color=fff`;
+                
+                // Tafuta picha halisi kwenye Appwrite
+                try {
+                    const doc = await db.getDocument('6b3410b2002cee747ee4', '6b368dd5001351e2ebdb', user.uid);
+                    if (doc.avatarFileId) avatarUrl = storage.getFileView('6b368d2a00380f09ae46', doc.avatarFileId);
+                } catch(e) {}
+
+                container.innerHTML = `
+                    <a href="profile.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <img src="${avatarUrl}" alt="Profile" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #e5e7eb; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-1, #111);">${user.displayName || 'Profaili'}</span>
+                    </a>
+                    <button onclick="logoutUser()" style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1.1rem;" title="Toka"><i class="fas fa-sign-out-alt"></i></button>
+                `;
+            } else {
+                // Hajalogin - Onyesha kitufe cha Ingia
+                container.innerHTML = `<a href="auth.html" class="btn btn-primary" style="padding: 8px 18px; border-radius: 8px; background: #10b981; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem;">Ingia</a>`;
+            }
+        });
+
+        async function logoutUser() { 
+            await auth.signOut(); 
+            localStorage.removeItem('smartUjenzi_auth'); 
+            window.location.reload(); 
+        }
+    </script>
 
     <!-- HERO SECTION -->
     <section class="hero">
