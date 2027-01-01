@@ -433,9 +433,9 @@
         charts.doughnut = new Chart(document.getElementById('doughnutChart'), {
             type: 'doughnut',
             data: {
-                labels: costEntries.length ? costEntries.map(([label]) => label) : ['Hakuna gharama zilizorekodiwa'],
+                labels: costEntries.map(([label]) => label),
                 datasets: [{
-                    data: costEntries.length ? costEntries.map(([, value]) => value) : [1],
+                    data: costEntries.map(([, value]) => value),
                     backgroundColor: ['#10b981', '#6366f1', '#3b82f6', '#f59e0b', '#94a3b8']
                 }]
             },
