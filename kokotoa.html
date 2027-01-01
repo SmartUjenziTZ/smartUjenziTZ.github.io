@@ -8,40 +8,102 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Firebase SDK -->
+    <!-- Firebase & Appwrite SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-    
-    <!-- Appwrite SDK -->
     <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
-    
-    <!-- PDF Generator -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     
     <link rel="stylesheet" href="style.css">
     
-    <!-- ✅ 2027 UPGRADE: Calculation Overlay Animations -->
     <style>
-        @keyframes gear-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        @keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* === CUSTOM STYLES FOR NEW FEATURES === */
+        /* Calculation Overlay */
         .calc-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; backdrop-filter: blur(8px); }
-        .calc-box { background: white; padding: 40px; border-radius: 24px; text-align: center; max-width: 420px; width: 90%; box-shadow: 0 25px 60px rgba(0,0,0,0.4); animation: fade-in 0.4s ease-out; }
-        .calc-icon { font-size: 3.5rem; margin-bottom: 20px; display: inline-block; animation: gear-spin 2s linear infinite; color: #10b981; }
-        .calc-progress-bg { width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; margin-top: 25px; overflow: hidden; }
-        .calc-progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #10b981, #059669); transition: width 0.4s ease; }
+        .calc-box { background: var(--bg-primary); padding: var(--space-xl); border-radius: var(--radius-xl); text-align: center; max-width: 420px; width: 90%; box-shadow: var(--shadow-2xl); animation: fade-in-up 0.4s ease-out; }
+        .calc-icon { font-size: 3.5rem; margin-bottom: var(--space-md); display: inline-block; animation: spin 2s linear infinite; color: var(--primary-500); }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .calc-progress-bg { width: 100%; height: 8px; background: var(--bg-tertiary); border-radius: var(--radius-full); margin-top: var(--space-lg); overflow: hidden; }
+        .calc-progress-bar { width: 0%; height: 100%; background: var(--gradient-primary); transition: width 0.4s ease; }
+
+        /* Shopping List */
+        .shopping-list { list-style: none; padding: 0; margin: 0; }
+        .shopping-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border-color); transition: background var(--transition-fast); }
+        .shopping-item:last-child { border-bottom: none; }
+        .shopping-item:hover { background: var(--bg-secondary); }
+        .shopping-item.completed { opacity: 0.6; background: var(--bg-tertiary); }
+        .shopping-item.completed .item-name { text-decoration: line-through; color: var(--text-tertiary); }
+        .item-details { display: flex; align-items: center; gap: 12px; flex: 1; }
+        .item-checkbox { width: 20px; height: 20px; accent-color: var(--primary-500); cursor: pointer; }
+        .item-name { font-weight: 600; color: var(--text-primary); cursor: pointer; }
+        .item-qty { font-size: 0.875rem; color: var(--text-secondary); background: var(--bg-tertiary); padding: 4px 10px; border-radius: var(--radius-full); font-weight: 500; }
+
+        /* Budget Tracker */
+        .budget-card { border-top: 4px solid var(--accent-500); }
+        .budget-status { margin-top: 15px; padding: 15px; border-radius: var(--radius-md); background: var(--bg-secondary); border: 1px solid var(--border-color); }
+        .budget-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: 600; font-size: 0.9375rem; }
+        .budget-bar-bg { width: 100%; height: 12px; background: var(--bg-tertiary); border-radius: var(--radius-full); overflow: hidden; margin-bottom: 10px; }
+        .budget-bar-fill { height: 100%; border-radius: var(--radius-full); transition: width 0.8s ease-in-out, background-color 0.3s ease; }
+        .budget-bar-fill.safe { background: var(--success-500); }
+        .budget-bar-fill.warning { background: var(--warning-500); }
+        .budget-bar-fill.danger { background: var(--danger-500); }
+        .budget-message { font-size: 0.875rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .budget-message.safe { color: var(--success-500); }
+        .budget-message.warning { color: var(--warning-500); }
+        .budget-message.danger { color: var(--danger-500); }
+
+        /* Project Tracker */
+        .tracker-container { margin-top: 20px; }
+        .tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .overall-progress { font-weight: 700; color: var(--primary-600); font-size: 1.1rem; }
+        .tracker-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .tracker-step { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 15px; cursor: pointer; transition: all var(--transition-fast); display: flex; align-items: center; gap: 12px; user-select: none; }
+        .tracker-step:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .step-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--bg-tertiary); color: var(--text-tertiary); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all var(--transition-fast); }
+        .step-info { flex: 1; }
+        .step-name { font-weight: 600; font-size: 0.9375rem; color: var(--text-primary); margin-bottom: 2px; }
+        .step-status { font-size: 0.75rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+        .tracker-step.completed { background: rgba(16, 185, 129, 0.05); border-color: var(--success-500); }
+        .tracker-step.completed .step-icon { background: var(--success-500); color: white; }
+        .tracker-step.completed .step-status { color: var(--success-500); }
+        .tracker-step.in-progress { background: rgba(59, 130, 246, 0.05); border-color: var(--accent-500); }
+        .tracker-step.in-progress .step-icon { background: var(--accent-500); color: white; }
+        .tracker-step.in-progress .step-status { color: var(--accent-500); }
+
+        /* Daily Reports */
+        .daily-report-form { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); }
+        .report-list { margin-top: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .report-item { background: var(--bg-secondary); border: 1px solid var(--border-color); border-left: 4px solid var(--primary-500); border-radius: var(--radius-md); padding: 15px; transition: all var(--transition-fast); }
+        .report-item:hover { box-shadow: var(--shadow-sm); transform: translateX(5px); }
+        .report-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .report-date { font-weight: 700; color: var(--text-primary); font-size: 0.9375rem; }
+        .report-cost { font-weight: 700; color: var(--primary-600); background: var(--primary-50); padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.875rem; }
+        .report-details { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 10px; }
+        .report-details strong { color: var(--text-primary); }
+        .report-actions { display: flex; justify-content: flex-end; }
+        .btn-delete { background: none; border: none; color: var(--danger-500); cursor: pointer; font-size: 0.875rem; font-weight: 600; transition: color var(--transition-fast); }
+        .btn-delete:hover { color: #b91c1c; text-decoration: underline; }
+        .total-daily-cost { margin-top: 20px; padding: 15px; background: var(--primary-50); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--primary-700); }
+
+        /* Document Vault */
+        .doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .doc-card { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: all var(--transition-fast); }
+        .doc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        .doc-icon { font-size: 2rem; color: var(--accent-500); margin-bottom: 10px; }
+        .doc-name { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; word-break: break-all; }
+        .doc-size { font-size: 0.75rem; color: var(--text-tertiary); margin-bottom: 10px; }
+        .doc-actions { display: flex; gap: 10px; width: 100%; justify-content: center; }
     </style>
 </head>
 <body>
 
-    <!-- ✅ 2027 UPGRADE: Calculation Overlay (Hakuna AI, ni Mfumo wa JS) -->
+    <!-- Calculation Overlay -->
     <div id="calc-overlay" class="calc-overlay">
         <div class="calc-box">
             <div class="calc-icon"><i class="fas fa-cog"></i></div>
-            <h3 style="color: #0f172a; margin-bottom: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem;">Mfumo Unakokotoa...</h3>
-            <p id="calc-status-text" style="color: #64748b; font-size: 1rem; min-height: 24px; transition: all 0.3s;">Inachambua vipimo vya kiwanja...</p>
-            <div class="calc-progress-bg">
-                <div id="calc-progress-bar" class="calc-progress-bar"></div>
-            </div>
+            <h3 style="color: var(--text-primary); margin-bottom: 10px; font-family: var(--font-display); font-size: 1.5rem;">Mfumo Unakokotoa...</h3>
+            <p id="calc-status-text" style="color: var(--text-secondary); font-size: 1rem; min-height: 24px; transition: all 0.3s;">Inachambua vipimo vya kiwanja...</p>
+            <div class="calc-progress-bg"><div id="calc-progress-bar" class="calc-progress-bar"></div></div>
         </div>
     </div>
 
@@ -77,6 +139,7 @@
             </div>
 
             <div style="max-width: 1000px; margin: 0 auto;">
+                <!-- 1. VIPIMO -->
                 <div class="card">
                     <h3 style="margin-bottom: 20px;"><i class="fas fa-ruler-combined" style="color: var(--primary-600);"></i> 1. Vipimo vya Nyumba</h3>
                     <div class="form-grid form-grid-2">
@@ -85,24 +148,18 @@
                         <div class="form-group"><label class="form-label">Upana (Mita)</label><input type="number" id="width" class="form-input" value="10" min="1"></div>
                         <div class="form-group"><label class="form-label">Vyumba vya Kulala</label><select id="rooms" class="form-select"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
                         <div class="form-group"><label class="form-label">Aina ya Udongo</label><select id="soilType" class="form-select"><option value="1.0">Kawaida (Sandy)</option><option value="1.2">Mfinyanzi (Clay)</option><option value="1.5">Miamba (Rocky)</option></select></div>
-                        <div class="form-group">
-                            <label class="form-label">Aina ya Paa</label>
-                            <select id="roofType" class="form-select">
-                                <option value="normal">Kawaida (Gable)</option>
-                                <option value="hip">Kisasa (Hip)</option>
-                                <option value="flat">Bapa (Flat)</option>
-                            </select>
-                        </div>
+                        <div class="form-group"><label class="form-label">Aina ya Paa</label><select id="roofType" class="form-select"><option value="normal">Kawaida (Gable)</option><option value="hip">Kisasa (Hip)</option><option value="flat">Bapa (Flat)</option></select></div>
                     </div>
-
-                    <!-- ✅ 2027 UPGRADE: Green Building Toggle -->
                     <div style="background: #f0fdf4; padding: 15px; border-radius: 8px; border: 1px solid #bbf7d0; margin-top: 20px; margin-bottom: 20px;">
                         <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; color: #166534;">
                             <input type="checkbox" id="greenBuildingToggle" style="width: 20px; height: 20px; accent-color: #16a34a;">
                             🌱 Washa "Ujenzi wa Kijani" (Matofali Bonye) - Inapunguza gharama za ukuta ~15%
                         </label>
                     </div>
+                </div>
 
+                <!-- 2. BEI -->
+                <div class="card" style="margin-top: 20px;">
                     <h3 style="margin: 30px 0 20px;"><i class="fas fa-tags" style="color: var(--accent-500);"></i> 2. Bei za Vifaa (TZS)</h3>
                     <div class="form-grid form-grid-3">
                         <div class="form-group"><label class="form-label">Tofali 1</label><input type="number" id="priceBrick" class="form-input" value="1200"></div>
@@ -114,37 +171,53 @@
                         <div class="form-group"><label class="form-label">Mbao 1</label><input type="number" id="priceTimber" class="form-input" value="6500"></div>
                         <div class="form-group"><label class="form-label">Upotevu (%)</label><input type="number" id="wastage" class="form-input" value="5"></div>
                     </div>
+                </div>
 
-                    <div style="margin-top: 30px; display: flex; gap: 15px;">
-                                            <!-- ✅ 2027 UPGRADE: Advanced BOQ & Client Info Section -->
-                    <div class="card" style="margin-top: 30px; border-top: 4px solid var(--accent-500);">
-                        <h3 style="margin-bottom: 20px;"><i class="fas fa-file-invoice-dollar" style="color: var(--accent-500);"></i> 3. Taarifa za BOQ na Gharama za Ziada</h3>
-                        <div class="form-grid form-grid-2">
-                            <div class="form-group">
-                                <label class="form-label">Jina la Mmiliki/Mteja</label>
-                                <input type="text" id="clientName" class="form-input" placeholder="Mfano: Juma Ali">
+                <!-- 3. BOQ & BAJETI -->
+                <div class="card" style="margin-top: 20px; border-top: 4px solid var(--accent-500);">
+                    <h3 style="margin-bottom: 20px;"><i class="fas fa-file-invoice-dollar" style="color: var(--accent-500);"></i> 3. Taarifa za BOQ na Bajeti</h3>
+                    <div class="form-grid form-grid-2">
+                        <div class="form-group"><label class="form-label">Jina la Mmiliki/Mteja</label><input type="text" id="clientName" class="form-input" placeholder="Mfano: Juma Ali"></div>
+                        <div class="form-group"><label class="form-label">Namba ya Simu ya Mteja</label><input type="text" id="clientPhone" class="form-input" placeholder="Mfano: 0712 345 678"></div>
+                        <div class="form-group"><label class="form-label">Gharama za Labour/Fundi (TZS)</label><input type="number" id="labourCost" class="form-input" value="0" min="0"></div>
+                        <div class="form-group"><label class="form-label">Gharama Nyingine (Usafiri, n.k)</label><input type="number" id="otherCosts" class="form-input" value="0" min="0"></div>
+                        <div class="form-group budget-input-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">💰 Bajeti Yangu ya Ujenzi (TZS)</label>
+                            <input type="number" id="myBudget" class="form-input" placeholder="Mfano: 10,000,000" min="0">
+                            <span class="form-hint">Weka kiasi unachopanga kutumia ili mfumo ukulinganishe na makadirio.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; gap: 15px;">
+                    <button class="btn btn-primary btn-lg" id="calculateBtn" style="flex: 1;"><i class="fas fa-calculator"></i> Kokotoa Sasa</button>
+                </div>
+
+                <!-- MATOKEO (Hidden initially) -->
+                <div id="resultsDashboard" class="hidden" style="margin-top: 30px;">
+                    <div class="card" style="border-top: 4px solid var(--primary-500);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
+                            <h2 style="margin: 0;"><i class="fas fa-chart-pie" style="color: var(--primary-600);"></i> Matokeo</h2>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button class="btn btn-secondary btn-sm" id="saveDbBtn"><i class="fas fa-save"></i> Hifadhi</button>
+                                <button class="btn btn-secondary btn-sm" onclick="downloadBOQ()"><i class="fas fa-file-download"></i> Pakua BOQ (Bure)</button>
+                                <button class="btn btn-primary btn-sm" onclick="openPaymentModal()"><i class="fas fa-file-pdf"></i> Nunua PDF (3,000)</button>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Namba ya Simu ya Mteja</label>
-                                <input type="text" id="clientPhone" class="form-input" placeholder="Mfano: 0712 345 678">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Gharama za Labour/Fundi (TZS)</label>
-                                <input type="number" id="labourCost" class="form-input" value="0" min="0">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Gharama Nyingine (Usafiri, n.k)</label>
-                                <input type="number" id="otherCosts" class="form-input" value="0" min="0">
-                                   <div class="form-group budget-input-group">
-       <label class="form-label">💰 Bajeti Yangu ya Ujenzi (TZS)</label>
-       <input type="number" id="myBudget" class="form-input" placeholder="Mfano: 10,000,000" min="0">
-       <span class="form-hint">Weka kiasi unachopanga kutumia ili mfumo ukulinganishe na makadirio.</span>
-   </div>
-                            </div>
+                        </div>
+                        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
+                            <div class="card" style="padding: 20px; text-align: center;"><div style="color: var(--text-tertiary); font-size: 0.875rem;">Jumla</div><div id="totalCostDisplay" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-600);">TZS 0</div></div>
+                            <div class="card" style="padding: 20px; text-align: center;"><div style="color: var(--text-tertiary); font-size: 0.875rem;">Eneo Sakafu</div><div id="floorAreaDisplay" style="font-size: 1.5rem; font-weight: 700;">0 m²</div></div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead><tr><th>Kifaa</th><th>Hatua</th><th>Idadi</th><th>Bei</th><th>Jumla</th></tr></thead>
+                                <tbody id="materialsBody"></tbody>
+                                <tfoot><tr class="table-total"><td colspan="4" style="text-align: right;">JUMLA KUU:</td><td id="grandTotalCell">TZS 0</td></tr></tfoot>
+                            </table>
                         </div>
                     </div>
 
-                    <!-- Hidden BOQ Template for PDF Generation -->
+                    <!-- BOQ PDF Template (Hidden) -->
                     <div id="boq-pdf-template" style="display: none; padding: 40px; font-family: Arial, sans-serif; color: #000; background: #fff;">
                         <div style="text-align: center; border-bottom: 2px solid #10b981; padding-bottom: 20px; margin-bottom: 30px;">
                             <h1 style="color: #10b981; margin: 0;">SMART UJENZI TZ</h1>
@@ -172,129 +245,79 @@
                             <h2 style="color: #047857; margin: 0;">TOTAL PROJECT COST</h2>
                             <h1 style="color: #10b981; margin: 10px 0 0 0;">TZS <span id="pdf-grand-total"></span></h1>
                         </div>
-                        <div style="margin-top: 50px; text-align: center; font-size: 10px; color: #999;">
-                            <p>This is an automated estimate generated by Smart Ujenzi TZ. Please consult a certified engineer before construction.</p>
-                        </div>
                     </div>
-                        <button class="btn btn-primary btn-lg" id="calculateBtn" style="flex: 1;"><i class="fas fa-calculator"></i> Kokotoa Sasa</button>
-                    </div>
-                </div>
 
-                <div id="resultsDashboard" class="hidden" style="margin-top: 30px;">
-                    <div class="card" style="border-top: 4px solid var(--primary-500);">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
-                            <h2 style="margin: 0;"><i class="fas fa-chart-pie" style="color: var(--primary-600);"></i> Matokeo</h2>
-                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                <button class="btn btn-secondary btn-sm" id="saveDbBtn"><i class="fas fa-save"></i> Hifadhi</button>
-                                <button class="btn btn-secondary btn-sm" onclick="downloadBOQ()"><i class="fas fa-file-download"></i> Pakua BOQ Kamili (Bure)</button>
-                                <button class="btn btn-primary btn-sm" onclick="openPaymentModal()"><i class="fas fa-file-pdf"></i> Nunua PDF (3,000)</button>
-                            </div>
-                        </div>
-                        <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px;">
-                            <div class="card" style="padding: 20px; text-align: center;"><div style="color: var(--text-tertiary); font-size: 0.875rem;">Jumla</div><div id="totalCostDisplay" style="font-size: 1.5rem; font-weight: 700; color: var(--primary-600);">TZS 0</div></div>
-                            <div class="card" style="padding: 20px; text-align: center;"><div style="color: var(--text-tertiary); font-size: 0.875rem;">Eneo Sakafu</div><div id="floorAreaDisplay" style="font-size: 1.5rem; font-weight: 700;">0 m²</div></div>
-                        </div>
-                        <div class="table-wrapper">
-                            <table class="table">
-                                <thead><tr><th>Kifaa</th><th>Hatua</th><th>Idadi</th><th>Bei</th><th>Jumla</th></tr></thead>
-                                <tbody id="materialsBody"></tbody>
-                                <tfoot><tr class="table-total"><td colspan="4" style="text-align: right;">JUMLA KUU:</td><td id="grandTotalCell">TZS 0</td></tr></tfoot>
-                            </table>
+                    <!-- Budget Tracker -->
+                    <div id="budgetTrackerCard" class="card budget-card hidden" style="margin-top: 20px;">
+                        <h3 style="margin-bottom: 10px;"><i class="fas fa-chart-pie" style="color: var(--accent-500);"></i> Hali ya Bajeti Yako</h3>
+                        <div class="budget-status">
+                            <div class="budget-header"><span>Makadirio: <strong id="budgetEstDisplay">TZS 0</strong></span><span>Bajeti: <strong id="budgetSetDisplay">TZS 0</strong></span></div>
+                            <div class="budget-bar-bg"><div id="budgetBarFill" class="budget-bar-fill safe" style="width: 0%;"></div></div>
+                            <div id="budgetMessage" class="budget-message safe"><i class="fas fa-info-circle"></i> Ingiza bajeti yako hapo juu ili kupata tathmini.</div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-           <!-- ✅ Smart Budget Tracker Results -->
-   <div id="budgetTrackerCard" class="card budget-card hidden" style="margin-top: 20px;">
-       <h3 style="margin-bottom: 10px;"><i class="fas fa-chart-pie" style="color: var(--accent-500);"></i> Hali ya Bajeti Yako</h3>
-       <div class="budget-status">
-           <div class="budget-header">
-               <span>Makadirio: <strong id="budgetEstDisplay">TZS 0</strong></span>
-               <span>Bajeti: <strong id="budgetSetDisplay">TZS 0</strong></span>
-           </div>
-           <div class="budget-bar-bg">
-               <div id="budgetBarFill" class="budget-bar-fill safe" style="width: 0%;"></div>
-           </div>
-           <div id="budgetMessage" class="budget-message safe">
-               <i class="fas fa-info-circle"></i> Ingiza bajeti yako hapo juu ili kupata tathmini.
-           </div>
-       </div>
-   </div>
-                            <!-- ✅ Daily Construction Site Reports -->
-                    <div class="card" style="margin-top: 20px; border-top: 4px solid var(--primary-600);">
-                        <h3 style="margin-bottom: 10px;"><i class="fas fa-calendar-day" style="color: var(--primary-600);"></i> Ripoti za Kila Siku (Site Reports)</h3>
-                        <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">Rekodi kazi zilizofanyika leo, vifaa vilivyotumika, na gharama za siku.</p>
-                        
-                        <form id="dailyReportForm" class="form-grid form-grid-2 daily-report-form">
-                            <div class="form-group">
-                                <label class="form-label">📅 Tarehe</label>
-                                <input type="date" id="reportDate" class="form-input" required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">💰 Gharama za Leo (TZS)</label>
-                                <input type="number" id="reportCost" class="form-input" placeholder="0" min="0" required>
-                            </div>
-                            <div class="form-group" style="grid-column: 1 / -1;">
-                                <label class="form-label">🔨 Kazi Zilizofanyika & Vifaa Vilivyotumika</label>
-                                <textarea id="reportWork" class="form-input" rows="3" placeholder="Mfano: Tumechimba mifereji ya msingi na kutumia mifuko 10 ya saruji..." required></textarea>
-                            </div>
-                            <div class="form-group" style="grid-column: 1 / -1;">
-                                <label class="form-label">⚠️ Changamoto au Maelezo (Hiari)</label>
-                                <input type="text" id="reportNotes" class="form-input" placeholder="Mfano: Mvua imesababisha uchelewesho mdogo...">
-                            </div>
-                            <div style="grid-column: 1 / -1;">
-                                <button type="button" onclick="addDailyReport()" class="btn btn-primary btn-block"><i class="fas fa-save"></i> Hifadhi Ripoti ya Leo</button>
-                            </div>
-                        </form>
 
-                        <div id="dailyReportsList" class="report-list">
-                            <!-- Ripoti zitaonekana hapa -->
-                        </div>
-                        <div id="totalDailyCostContainer" class="total-daily-cost hidden">
-                            <span>Jumla ya Matumizi ya Site:</span>
-                            <span id="totalDailyCostDisplay">TZS 0</span>
-                        </div>
-                    </div>
-                            <!-- ✅ Construction Project Tracker -->
-                    <div class="card tracker-container" style="border-top: 4px solid var(--primary-500);">
+                    <!-- Project Tracker -->
+                    <div class="card tracker-container" style="margin-top: 20px; border-top: 4px solid var(--primary-500);">
                         <div class="tracker-header">
                             <h3 style="margin: 0;"><i class="fas fa-tasks" style="color: var(--primary-500);"></i> Hatua za Ujenzi Wako</h3>
                             <span class="overall-progress">Maendeleo: <span id="overallProgressText">0%</span></span>
                         </div>
-                        <div class="budget-bar-bg" style="margin-bottom: 20px;">
-                            <div id="overallProgressBar" class="budget-bar-fill safe" style="width: 0%;"></div>
-                        </div>
+                        <div class="budget-bar-bg" style="margin-bottom: 20px;"><div id="overallProgressBar" class="budget-bar-fill safe" style="width: 0%;"></div></div>
                         <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 15px;">💡 Bofya kwenye kila hatua kubadilisha hali yake: Inasubiri ➔ Inaendelea ➔ Imekamilika</p>
-                        <div class="tracker-steps" id="projectTrackerSteps">
-                            <!-- Hatua zitaingizwa hapa na JavaScript -->
-                        </div>
+                        <div class="tracker-steps" id="projectTrackerSteps"></div>
                     </div>
-                            <!-- ✅ Orodha ya Ununuzi (Shopping List) -->
+
+                    <!-- Shopping List -->
                     <div class="card" style="margin-top: 20px; border-top: 4px solid var(--warning-500);">
                         <h3 style="margin-bottom: 10px;"><i class="fas fa-shopping-cart" style="color: var(--warning-500);"></i> Orodha ya Ununuzi</h3>
                         <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">Weka alama (✓) kwenye vifaa unavyoshanunua ili kufuatilia maendeleo yako.</p>
-                        <ul id="shoppingList" class="shopping-list">
-                            <!-- Vifaa vitaingizwa hapa na JavaScript -->
-                        </ul>
+                        <ul id="shoppingList" class="shopping-list"></ul>
                     </div>
+
+                    <!-- Daily Reports -->
+                    <div class="card" style="margin-top: 20px; border-top: 4px solid var(--primary-600);">
+                        <h3 style="margin-bottom: 10px;"><i class="fas fa-calendar-day" style="color: var(--primary-600);"></i> Ripoti za Kila Siku (Site Reports)</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">Rekodi kazi zilizofanyika leo, vifaa vilivyotumika, na gharama za siku.</p>
+                        <form id="dailyReportForm" class="form-grid form-grid-2 daily-report-form">
+                            <div class="form-group"><label class="form-label">📅 Tarehe</label><input type="date" id="reportDate" class="form-input" required></div>
+                            <div class="form-group"><label class="form-label">💰 Gharama za Leo (TZS)</label><input type="number" id="reportCost" class="form-input" placeholder="0" min="0" required></div>
+                            <div class="form-group" style="grid-column: 1 / -1;"><label class="form-label">🔨 Kazi Zilizofanyika & Vifaa Vilivyotumika</label><textarea id="reportWork" class="form-input" rows="3" placeholder="Mfano: Tumechimba mifereji..." required></textarea></div>
+                            <div class="form-group" style="grid-column: 1 / -1;"><label class="form-label">⚠️ Changamoto au Maelezo (Hiari)</label><input type="text" id="reportNotes" class="form-input" placeholder="Mfano: Mvua imesababisha uchelewesho..."></div>
+                            <div style="grid-column: 1 / -1;"><button type="button" onclick="addDailyReport()" class="btn btn-primary btn-block"><i class="fas fa-save"></i> Hifadhi Ripoti ya Leo</button></div>
+                        </form>
+                        <div id="dailyReportsList" class="report-list"></div>
+                        <div id="totalDailyCostContainer" class="total-daily-cost hidden"><span>Jumla ya Matumizi ya Site:</span><span id="totalDailyCostDisplay">TZS 0</span></div>
+                    </div>
+
+                    <!-- Document Vault (Cloud Links) -->
+                    <div class="card" style="margin-top: 20px; border-top: 4px solid var(--accent-600);">
+                        <h3 style="margin-bottom: 10px;"><i class="fas fa-folder-open" style="color: var(--accent-600);"></i> Hifadhi ya Nyaraka za Mradi (Document Vault)</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">Weka link za nyaraka zako (Google Drive, Dropbox) hapa. Zinahifadhiwa salama bila kutumia storage yako.</p>
+                        <div class="card" style="background: var(--bg-secondary); border-radius: var(--radius-md); padding: 20px; margin-bottom: 20px;">
+                            <h4 style="margin-bottom: 15px; color: var(--text-primary);"><i class="fas fa-link" style="color: var(--accent-500);"></i> Ongeza Nyaraka Mpya</h4>
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group"><label class="form-label">Jina la Nyaraka</label><input type="text" id="docTitle" class="form-input" placeholder="Mfano: BOQ ya Nyumba"></div>
+                                <div class="form-group"><label class="form-label">Aina ya Nyaraka</label><select id="docType" class="form-select"><option value="PDF">📄 PDF / Hati</option><option value="Picha">🖼️ Picha / Video</option><option value="Ripoti">📊 Ripoti / Excel</option><option value="Nyingine">📁 Nyingine</option></select></div>
+                                <div class="form-group" style="grid-column: 1 / -1;"><label class="form-label">Link ya Faili (Google Drive, Dropbox, n.k)</label><input type="url" id="docUrl" class="form-input" placeholder="https://drive.google.com/..."><span class="form-hint">💡 Hakikisha link iko "Public" kwenye Google Drive yako.</span></div>
+                                <div style="grid-column: 1 / -1;"><button type="button" onclick="addDocumentLink()" class="btn btn-primary btn-block"><i class="fas fa-plus-circle"></i> Hifadhi Link ya Nyaraka</button></div>
+                            </div>
+                        </div>
+                        <div id="documentVaultList" class="doc-grid"><p style="grid-column: 1/-1; text-align:center; color: var(--text-tertiary); padding: 20px;">Inapakia orodha ya nyaraka...</p></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
     </main>
 
+    <!-- Payment Modal -->
     <div id="paymentModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
         <div class="card" style="max-width: 450px; width: 100%; position: relative; margin: auto;">
             <button onclick="closePaymentModal()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
-            <div style="text-align: center; margin-bottom: 25px;">
-                <div class="feature-icon" style="margin: 0 auto 15px;"><i class="fas fa-mobile-alt"></i></div>
-                <h3>Lipa TZS 3,000 Kupakua PDF</h3>
-            </div>
-            <div style="background: var(--bg-tertiary); padding: 15px; border-radius: 12px; margin-bottom: 20px; text-align: center;">
-                <p style="font-size: 0.85rem; color: var(--text-tertiary); margin: 0;">Namba ya Kulipia</p>
-                <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-600); margin: 5px 0;">0671 441 699</p>
-            </div>
-            <div class="form-group">
-                <label class="form-label">Namba ya Muamala (Transaction ID)</label>
-                <input type="text" id="transactionId" class="form-input" placeholder="Mfano: RGH78K9P2M" style="text-transform: uppercase;">
-            </div>
+            <div style="text-align: center; margin-bottom: 25px;"><div class="feature-icon" style="margin: 0 auto 15px;"><i class="fas fa-mobile-alt"></i></div><h3>Lipa TZS 3,000 Kupakua PDF</h3></div>
+            <div style="background: var(--bg-tertiary); padding: 15px; border-radius: 12px; margin-bottom: 20px; text-align: center;"><p style="font-size: 0.85rem; color: var(--text-tertiary); margin: 0;">Namba ya Kulipia</p><p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-600); margin: 5px 0;">0671 441 699</p></div>
+            <div class="form-group"><label class="form-label">Namba ya Muamala (Transaction ID)</label><input type="text" id="transactionId" class="form-input" placeholder="Mfano: RGH78K9P2M" style="text-transform: uppercase;"></div>
             <div id="paymentStatusMsg" style="text-align: center; margin-bottom: 15px; font-size: 0.9rem;"></div>
             <button id="submitPaymentBtn" onclick="submitPayment()" class="btn btn-primary btn-block"><i class="fas fa-check-circle"></i> Thibitisha Malipo</button>
             <button id="downloadVerifiedPdfBtn" onclick="downloadFinalPDF()" class="btn btn-success btn-block hidden" style="margin-top: 10px; background: #10b981; color: white;"><i class="fas fa-file-pdf"></i> Pakua Ripoti Kamili</button>
@@ -303,506 +326,229 @@
 
     <footer class="footer"><div class="container"><div class="footer-bottom" style="border: none; padding: 0; justify-content: center;"><p>&copy; 2027 Smart Ujenzi TZ. Haki zote zimehifadhiwa.</p></div></div></footer>
     <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
-<script>
-    // ==========================================
-    // 1. PRELOADER & SERVICE WORKER
-    // ==========================================
-    document.addEventListener('DOMContentLoaded', () => {
-        const preloader = document.getElementById('preloader');
-        if (preloader) {
-            preloader.style.opacity = '0';
-            setTimeout(() => { preloader.style.display = 'none'; }, 400);
-        }
-    });
 
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/service-worker.js')
-                .then(reg => console.log('✅ Service Worker registered:', reg.scope))
-                .catch(err => console.log('❌ Service Worker registration failed:', err));
+    <script>
+        // 1. PRELOADER & SERVICE WORKER
+        document.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) { preloader.style.opacity = '0'; setTimeout(() => { preloader.style.display = 'none'; }, 400); }
         });
-    }
-
-    // ==========================================
-    // 2. FIREBASE & APPWRITE INIT
-    // ==========================================
-    const firebaseConfig = {
-        apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4",
-        authDomain: "smart-ujenzi-tz.firebaseapp.com",
-        projectId: "smart-ujenzi-tz",
-        storageBucket: "smart-ujenzi-tz.firebasestorage.app",
-        messagingSenderId: "550445075208",
-        appId: "1:550445075208:web:3d4293749d6dd594b47abd"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const firebaseAuth = firebase.auth();
-
-    const appwriteClient = new Appwrite.Client()
-        .setEndpoint('https://nyc.cloud.appwrite.io/v1')
-        .setProject('6b34109300049b0b8dc1');
-    const appwriteDatabases = new Appwrite.Databases(appwriteClient);
-    const DB_ID = '6b3410b2002cee747ee4';
-    const ESTIMATES_COL = '6b341455001c527556e2';
-    const PAYMENTS_COL = '6b3416a9001af02bda73';
-
-    // ==========================================
-    // 3. AUTH GATEKEEPER
-    // ==========================================
-    const isAuth = localStorage.getItem('smartUjenzi_auth');
-    if (isAuth !== 'true') { window.location.replace('auth.html'); }
-
-    firebaseAuth.onAuthStateChanged((user) => {
-        if (user) {
-            document.getElementById('userDisplay').innerText = 'Habari, ' + (user.displayName || user.email);
-            document.getElementById('userDisplay').style.display = 'inline-block';
-            document.getElementById('logoutBtn').style.display = 'inline-block';
-        } else {
-            localStorage.removeItem('smartUjenzi_auth');
-            window.location.replace('auth.html');
-        }
-    });
-
-    async function logoutUser() {
-        await firebaseAuth.signOut();
-        localStorage.removeItem('smartUjenzi_auth');
-        window.location.replace('auth.html');
-    }
-
-    // ==========================================
-    // 4. CALCULATOR LOGIC (BOQ & LABOUR INCLUDED)
-    // ==========================================
-    const CONSTANTS = { BRICKS_PER_M2: 52, CEMENT_MORTAR_PER_M2: 0.22, CEMENT_PLASTER_PER_M2: 0.15, SAND_PER_M3: 1.4, AGG_PER_M3: 1.1, STEEL_PER_M2: 0.012, TIMBER_PER_M2: 0.08, BATI_COV: 0.85, FOUND_D: 0.9, FOUND_W: 0.6, OPENING: 0.15 };
-    
-    const els = { 
-        projectName: document.getElementById('projectName'), length: document.getElementById('length'), 
-        width: document.getElementById('width'), rooms: document.getElementById('rooms'), 
-        soilType: document.getElementById('soilType'), roofType: document.getElementById('roofType'), 
-        wastage: document.getElementById('wastage'), priceBrick: document.getElementById('priceBrick'), 
-        priceCement: document.getElementById('priceCement'), priceBati: document.getElementById('priceBati'), 
-        priceSand: document.getElementById('priceSand'), priceAggregate: document.getElementById('priceAggregate'), 
-        priceSteel: document.getElementById('priceSteel'), priceTimber: document.getElementById('priceTimber'), 
-        calculateBtn: document.getElementById('calculateBtn'), saveDbBtn: document.getElementById('saveDbBtn'), 
-        resultsDashboard: document.getElementById('resultsDashboard'), materialsBody: document.getElementById('materialsBody'), 
-        totalCostDisplay: document.getElementById('totalCostDisplay'), floorAreaDisplay: document.getElementById('floorAreaDisplay'), 
-        grandTotalCell: document.getElementById('grandTotalCell') 
-    };
-    
-    let currentResults = null;
-
-    els.calculateBtn.addEventListener('click', async () => {
-        const L = parseFloat(els.length.value), W = parseFloat(els.width.value);
-        if(!L || !W) return alert('Ingiza urefu na upana!');
-
-        // Onyesha AI/Calculation Overlay
-        const overlay = document.getElementById('calc-overlay');
-        const statusText = document.getElementById('calc-status-text');
-        const progressBar = document.getElementById('calc-progress-bar');
-        overlay.style.display = 'flex';
-        progressBar.style.width = '0%';
-
-        const steps = [
-            { text: 'Inachambua vipimo vya kiwanja...', progress: '20%' },
-            { text: 'Inakokotoa vifaa kulingana na udongo...', progress: '45%' },
-            { text: 'Inaongeza gharama za labour na ziada...', progress: '70%' },
-            { text: 'Inatayarisha ripoti ya BOQ...', progress: '90%' },
-            { text: 'Imekamilika! Inaonyesha matokeo...', progress: '100%' }
-        ];
-
-        for (let i = 0; i < steps.length; i++) {
-            statusText.innerText = steps[i].text;
-            progressBar.style.width = steps[i].progress;
-            await new Promise(r => setTimeout(r, 500));
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js').then(reg => console.log('✅ SW registered')).catch(err => console.log('❌ SW failed'));
+            });
         }
 
-        // Hesabu za Vifaa
-        const H = 2.7, R = parseInt(els.rooms.value), SF = parseFloat(els.soilType.value), RT = els.roofType.value, WF = 1 + (parseFloat(els.wastage.value)/100);
-        const floorArea = L * W, perim = 2*(L+W), netWall = (perim * H * (1 + R*0.12)) * (1 - CONSTANTS.OPENING);
-        const roofArea = floorArea * (RT === 'hip' ? 1.5 : RT === 'flat' ? 1.05 : 1.3);
-        const foundVol = perim * CONSTANTS.FOUND_D * CONSTANTS.FOUND_W * SF;
+        // 2. FIREBASE & APPWRITE
+        const firebaseConfig = { apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4", authDomain: "smart-ujenzi-tz.firebaseapp.com", projectId: "smart-ujenzi-tz", storageBucket: "smart-ujenzi-tz.firebasestorage.app", messagingSenderId: "550445075208", appId: "1:550445075208:web:3d4293749d6dd594b47abd" };
+        firebase.initializeApp(firebaseConfig);
+        const firebaseAuth = firebase.auth();
+        const appwriteClient = new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
+        const appwriteDatabases = new Appwrite.Databases(appwriteClient);
+        const DB_ID = '6b3410b2002cee747ee4';
+        const ESTIMATES_COL = '6b341455001c527556e2';
+        const PAYMENTS_COL = '6b3416a9001af02bda73';
         
-        const isGreen = document.getElementById('greenBuildingToggle')?.checked || false;
-        const wallMultiplier = isGreen ? 0.85 : 1.0;
+        // ✅ ID SAHIHI YA DOCUMENT VAULT COLLECTION
+        const DOCS_COLLECTION_ID = '6b37914f0001448adb2d'; 
 
-        const mats = [
-            { n: isGreen ? 'Matofali Bonye (Interlocking)' : 'Tofali', s: 'Kuta', q: Math.ceil(netWall * CONSTANTS.BRICKS_PER_M2 * WF * wallMultiplier), u: 'vipande', p: parseFloat(els.priceBrick.value) },
-            { n: 'Saruji', s: 'Msingi/Kuta', q: Math.ceil((netWall * CONSTANTS.CEMENT_MORTAR_PER_M2 + netWall*2 * CONSTANTS.CEMENT_PLASTER_PER_M2) * WF), u: 'mifuko', p: parseFloat(els.priceCement.value) },
-            { n: 'Bati', s: 'Paa', q: Math.ceil((roofArea / CONSTANTS.BATI_COV) * WF), u: 'vipande', p: parseFloat(els.priceBati.value) },                        
-            { n: 'Mchanga', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.SAND_PER_M3 + floorArea*0.15)/5) * WF), u: 'matori', p: parseFloat(els.priceSand.value) },
-            { n: 'Kokoto', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.AGG_PER_M3 + floorArea*0.12)/5) * WF), u: 'matori', p: parseFloat(els.priceAggregate.value) },
-            { n: 'Nondo', s: 'Sakafu', q: Math.ceil((floorArea * CONSTANTS.STEEL_PER_M2 * WF * 1000)/74), u: 'nondo', p: parseFloat(els.priceSteel.value) },
-            { n: 'Mbao', s: 'Paa', q: Math.ceil(roofArea * CONSTANTS.TIMBER_PER_M2 * WF), u: 'vipande', p: parseFloat(els.priceTimber.value) }
-        ];
-
-        // Hesabu Mpya: Vifaa + Labour + Nyingine
-        let materialsTotal = 0; 
-        els.materialsBody.innerHTML = '';
-        
-        let pdfMaterialsHTML = '<table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;">';
-        pdfMaterialsHTML += '<tr style="background:#f1f5f9;"><th style="padding:8px; text-align:left; border:1px solid #ddd;">Kifaa</th><th style="padding:8px; border:1px solid #ddd;">Idadi</th><th style="padding:8px; text-align:right; border:1px solid #ddd;">Jumla (TZS)</th></tr>';
-
-        mats.forEach(m => { 
-            const t = m.q * m.p; 
-            materialsTotal += t; 
-            els.materialsBody.innerHTML += `<tr><td>${m.n}</td><td>${m.s}</td><td>${m.q} ${m.u}</td><td>${m.p.toLocaleString()}</td><td>${t.toLocaleString()}</td></tr>`; 
-            pdfMaterialsHTML += `<tr><td style="padding:8px; border:1px solid #ddd;">${m.n} (${m.s})</td><td style="padding:8px; border:1px solid #ddd; text-align:center;">${m.q} ${m.u}</td><td style="padding:8px; border:1px solid #ddd; text-align:right;">${t.toLocaleString()}</td></tr>`;
-        });
-        pdfMaterialsHTML += '</table>';
-
-        const labourCost = parseFloat(document.getElementById('labourCost').value) || 0;
-        const otherCosts = parseFloat(document.getElementById('otherCosts').value) || 0;
-        const grandTotal = materialsTotal + labourCost + otherCosts;
-
-        // Update UI
-        els.totalCostDisplay.innerText = 'TZS ' + grandTotal.toLocaleString(); 
-        els.floorAreaDisplay.innerText = floorArea.toFixed(1) + ' m²'; 
-        els.grandTotalCell.innerText = 'TZS ' + grandTotal.toLocaleString();
-        
-        // Jaza Data za PDF
-        document.getElementById('pdf-date').innerText = new Date().toLocaleDateString('sw-TZ');
-        document.getElementById('pdf-project').innerText = els.projectName.value;
-        document.getElementById('pdf-client').innerText = document.getElementById('clientName').value || 'Hajajazwa';
-        document.getElementById('pdf-phone').innerText = document.getElementById('clientPhone').value || 'Hajajazwa';
-        document.getElementById('pdf-dims').innerText = `${L}m x ${W}m, Vyumba ${R}`;
-        document.getElementById('pdf-materials-list').innerHTML = pdfMaterialsHTML;
-        document.getElementById('pdf-mat-total').innerText = materialsTotal.toLocaleString();
-        document.getElementById('pdf-labour').innerText = labourCost.toLocaleString();
-        document.getElementById('pdf-other').innerText = otherCosts.toLocaleString();
-        document.getElementById('pdf-grand-total').innerText = grandTotal.toLocaleString();
-
-        // Ficha Overlay na Onyesha Matokeo
-        overlay.style.display = 'none';
-        els.resultsDashboard.classList.remove('hidden'); 
-        els.resultsDashboard.scrollIntoView({behavior: 'smooth'});
-                // ✅ Smart Budget Tracker Logic
-        const myBudget = parseFloat(document.getElementById('myBudget').value) || 0;
-        const budgetCard = document.getElementById('budgetTrackerCard');
-        const budgetEstDisplay = document.getElementById('budgetEstDisplay');
-        const budgetSetDisplay = document.getElementById('budgetSetDisplay');
-        const budgetBarFill = document.getElementById('budgetBarFill');
-        const budgetMessage = document.getElementById('budgetMessage');
-
-        if (myBudget > 0) {
-            budgetCard.classList.remove('hidden');
-            budgetEstDisplay.innerText = 'TZS ' + grandTotal.toLocaleString();
-            budgetSetDisplay.innerText = 'TZS ' + myBudget.toLocaleString();
-            
-            const percentage = Math.min((grandTotal / myBudget) * 100, 100);
-            budgetBarFill.style.width = percentage + '%';
-            
-            // Reset classes
-            budgetBarFill.className = 'budget-bar-fill';
-            budgetMessage.className = 'budget-message';
-            
-            if (grandTotal <= myBudget * 0.8) {
-                budgetBarFill.classList.add('safe');
-                budgetMessage.classList.add('safe');
-                budgetMessage.innerHTML = `<i class="fas fa-check-circle"></i> Uko salama! Umetumia ${percentage.toFixed(1)}% tu ya bajeti yako.`;
-            } else if (grandTotal <= myBudget) {
-                budgetBarFill.classList.add('warning');
-                budgetMessage.classList.add('warning');
-                budgetMessage.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Uko karibu na kikomo! Umefikia ${percentage.toFixed(1)}% ya bajeti yako.`;
+        // 3. AUTH
+        const isAuth = localStorage.getItem('smartUjenzi_auth');
+        if (isAuth !== 'true') { window.location.replace('auth.html'); }
+        firebaseAuth.onAuthStateChanged((user) => {
+            if (user) {
+                document.getElementById('userDisplay').innerText = 'Habari, ' + (user.displayName || user.email);
+                document.getElementById('userDisplay').style.display = 'inline-block';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                loadDocuments(); // Load docs when logged in
             } else {
-                budgetBarFill.classList.add('danger');
-                budgetMessage.classList.add('danger');
-                const over = grandTotal - myBudget;
-                budgetMessage.innerHTML = `<i class="fas fa-times-circle"></i> Umepitisha bajeti kwa TZS ${over.toLocaleString()}! Tafadhali punguza vifaa au ongeza bajeti.`;
+                localStorage.removeItem('smartUjenzi_auth');
+                window.location.replace('auth.html');
             }
-        } else {
-            budgetCard.classList.add('hidden');
-        }
-                // ✅ Kuunda Orodha ya Ununuzi na Vitiki
-        const shoppingListEl = document.getElementById('shoppingList');
-        shoppingListEl.innerHTML = ''; // Safisha orodha ya zamani
-        
-        mats.forEach((m, index) => {
-            const li = document.createElement('li');
-            li.className = 'shopping-item';
-            li.innerHTML = `
-                <div class="item-details">
-                    <input type="checkbox" class="item-checkbox" id="item-${index}" onchange="toggleShoppingItem(this)">
-                    <label for="item-${index}" class="item-name">${m.n} (${m.s})</label>
-                </div>
-                <span class="item-qty">${m.q} ${m.u}</span>
-            `;
-            shoppingListEl.appendChild(li);
         });
-        
-        currentResults = { 
-            projectName: els.projectName.value, 
-            clientName: document.getElementById('clientName').value,
-            clientPhone: document.getElementById('clientPhone').value,
-            length: L, width: W, rooms: R, 
-            materialsCost: materialsTotal,
-            labourCost: labourCost,
-            otherCosts: otherCosts,
-            totalCost: grandTotal, 
-            date: new Date().toISOString() 
-        };
-    });
+        async function logoutUser() { await firebaseAuth.signOut(); localStorage.removeItem('smartUjenzi_auth'); window.location.replace('auth.html'); }
 
-    // Hifadhi kwenye Database
-    els.saveDbBtn.addEventListener('click', async () => {
-        if(!currentResults) return alert('Kokotoa kwanza!');
-        try {
-            const user = firebaseAuth.currentUser;
-            if(!user) return alert('Tafadhali login kwanza!');
-            await appwriteDatabases.createDocument(DB_ID, ESTIMATES_COL, Appwrite.ID.unique(), {
-                projectName: currentResults.projectName, clientName: currentResults.clientName, clientPhone: currentResults.clientPhone,
-                length: currentResults.length, width: currentResults.width, rooms: currentResults.rooms, 
-                materialsCost: currentResults.materialsCost, labourCost: currentResults.labourCost, otherCosts: currentResults.otherCosts,
-                totalCost: currentResults.totalCost, createdAt: currentResults.date, userId: user.uid
+        // 4. CALCULATOR LOGIC
+        const CONSTANTS = { BRICKS_PER_M2: 52, CEMENT_MORTAR_PER_M2: 0.22, CEMENT_PLASTER_PER_M2: 0.15, SAND_PER_M3: 1.4, AGG_PER_M3: 1.1, STEEL_PER_M2: 0.012, TIMBER_PER_M2: 0.08, BATI_COV: 0.85, FOUND_D: 0.9, FOUND_W: 0.6, OPENING: 0.15 };
+        const els = { projectName: document.getElementById('projectName'), length: document.getElementById('length'), width: document.getElementById('width'), rooms: document.getElementById('rooms'), soilType: document.getElementById('soilType'), roofType: document.getElementById('roofType'), wastage: document.getElementById('wastage'), priceBrick: document.getElementById('priceBrick'), priceCement: document.getElementById('priceCement'), priceBati: document.getElementById('priceBati'), priceSand: document.getElementById('priceSand'), priceAggregate: document.getElementById('priceAggregate'), priceSteel: document.getElementById('priceSteel'), priceTimber: document.getElementById('priceTimber'), calculateBtn: document.getElementById('calculateBtn'), saveDbBtn: document.getElementById('saveDbBtn'), resultsDashboard: document.getElementById('resultsDashboard'), materialsBody: document.getElementById('materialsBody'), totalCostDisplay: document.getElementById('totalCostDisplay'), floorAreaDisplay: document.getElementById('floorAreaDisplay'), grandTotalCell: document.getElementById('grandTotalCell') };
+        let currentResults = null;
+
+        els.calculateBtn.addEventListener('click', async () => {
+            const L = parseFloat(els.length.value), W = parseFloat(els.width.value);
+            if(!L || !W) return alert('Ingiza urefu na upana!');
+            const overlay = document.getElementById('calc-overlay'), statusText = document.getElementById('calc-status-text'), progressBar = document.getElementById('calc-progress-bar');
+            overlay.style.display = 'flex'; progressBar.style.width = '0%';
+            const steps = [{ text: 'Inachambua vipimo...', progress: '20%' }, { text: 'Inakokotoa vifaa...', progress: '45%' }, { text: 'Inaongeza labour...', progress: '70%' }, { text: 'Inatayarisha BOQ...', progress: '90%' }, { text: 'Imekamilika!', progress: '100%' }];
+            for (let i = 0; i < steps.length; i++) { statusText.innerText = steps[i].text; progressBar.style.width = steps[i].progress; await new Promise(r => setTimeout(r, 500)); }
+
+            const H = 2.7, R = parseInt(els.rooms.value), SF = parseFloat(els.soilType.value), RT = els.roofType.value, WF = 1 + (parseFloat(els.wastage.value)/100);
+            const floorArea = L * W, perim = 2*(L+W), netWall = (perim * H * (1 + R*0.12)) * (1 - CONSTANTS.OPENING);
+            const roofArea = floorArea * (RT === 'hip' ? 1.5 : RT === 'flat' ? 1.05 : 1.3);
+            const foundVol = perim * CONSTANTS.FOUND_D * CONSTANTS.FOUND_W * SF;
+            const isGreen = document.getElementById('greenBuildingToggle')?.checked || false;
+            const wallMultiplier = isGreen ? 0.85 : 1.0;
+            const mats = [
+                { n: isGreen ? 'Matofali Bonye' : 'Tofali', s: 'Kuta', q: Math.ceil(netWall * CONSTANTS.BRICKS_PER_M2 * WF * wallMultiplier), u: 'vipande', p: parseFloat(els.priceBrick.value) },
+                { n: 'Saruji', s: 'Msingi/Kuta', q: Math.ceil((netWall * CONSTANTS.CEMENT_MORTAR_PER_M2 + netWall*2 * CONSTANTS.CEMENT_PLASTER_PER_M2) * WF), u: 'mifuko', p: parseFloat(els.priceCement.value) },
+                { n: 'Bati', s: 'Paa', q: Math.ceil((roofArea / CONSTANTS.BATI_COV) * WF), u: 'vipande', p: parseFloat(els.priceBati.value) },                        
+                { n: 'Mchanga', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.SAND_PER_M3 + floorArea*0.15)/5) * WF), u: 'matori', p: parseFloat(els.priceSand.value) },
+                { n: 'Kokoto', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.AGG_PER_M3 + floorArea*0.12)/5) * WF), u: 'matori', p: parseFloat(els.priceAggregate.value) },
+                { n: 'Nondo', s: 'Sakafu', q: Math.ceil((floorArea * CONSTANTS.STEEL_PER_M2 * WF * 1000)/74), u: 'nondo', p: parseFloat(els.priceSteel.value) },
+                { n: 'Mbao', s: 'Paa', q: Math.ceil(roofArea * CONSTANTS.TIMBER_PER_M2 * WF), u: 'vipande', p: parseFloat(els.priceTimber.value) }
+            ];
+
+            let materialsTotal = 0; els.materialsBody.innerHTML = '';
+            let pdfMaterialsHTML = '<table style="width:100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;"><tr style="background:#f1f5f9;"><th style="padding:8px; text-align:left; border:1px solid #ddd;">Kifaa</th><th style="padding:8px; border:1px solid #ddd;">Idadi</th><th style="padding:8px; text-align:right; border:1px solid #ddd;">Jumla</th></tr>';
+            mats.forEach(m => { 
+                const t = m.q * m.p; materialsTotal += t; 
+                els.materialsBody.innerHTML += `<tr><td>${m.n}</td><td>${m.s}</td><td>${m.q} ${m.u}</td><td>${m.p.toLocaleString()}</td><td>${t.toLocaleString()}</td></tr>`; 
+                pdfMaterialsHTML += `<tr><td style="padding:8px; border:1px solid #ddd;">${m.n}</td><td style="padding:8px; border:1px solid #ddd; text-align:center;">${m.q} ${m.u}</td><td style="padding:8px; border:1px solid #ddd; text-align:right;">${t.toLocaleString()}</td></tr>`;
             });
-            alert('✅ Hesabu imehifadhiwa kwenye Dashboard yako!');
-        } catch (error) { alert('❌ Imeshindwa: ' + error.message); }
-    });
+            pdfMaterialsHTML += '</table>';
 
-    // ==========================================
-    // 5. PAYMENT LOGIC (Realtime)
-    // ==========================================
-    let unsubscribeRealtime = null;
+            const labourCost = parseFloat(document.getElementById('labourCost').value) || 0;
+            const otherCosts = parseFloat(document.getElementById('otherCosts').value) || 0;
+            const grandTotal = materialsTotal + labourCost + otherCosts;
 
-    function openPaymentModal() {
-        if(!currentResults) return alert('Kokotoa kwanza!');
-        document.getElementById('paymentModal').style.display = 'flex';
-        document.getElementById('paymentStatusMsg').innerText = '';
-        document.getElementById('downloadVerifiedPdfBtn').classList.add('hidden');
-        document.getElementById('submitPaymentBtn').classList.remove('hidden');
-        document.getElementById('transactionId').value = '';
-    }
-
-    function closePaymentModal() { 
-        document.getElementById('paymentModal').style.display = 'none'; 
-        if (unsubscribeRealtime) { unsubscribeRealtime(); unsubscribeRealtime = null; }
-    }
-
-    async function submitPayment() {
-        const txId = document.getElementById('transactionId').value.trim().toUpperCase();
-        const msgDiv = document.getElementById('paymentStatusMsg');
-        const btn = document.getElementById('submitPaymentBtn');
-        if(txId.length < 5) return msgDiv.innerText = 'Ingiza TX ID sahihi!';
-
-        btn.disabled = true; btn.innerHTML = 'Inasubiri...'; msgDiv.innerText = 'Tunasubiri uthibitisho...';
-        try {
-            const user = firebaseAuth.currentUser;
-            if(!user) return alert('Tafadhali login kwanza!');
-            await appwriteDatabases.createDocument(DB_ID, PAYMENTS_COL, Appwrite.ID.unique(), { 
-                order_id: 'ORD-'+Date.now(), expected_amount: 3000, transaction_id: txId, status: 'PENDING', userId: user.uid, created_at: new Date().toISOString() 
-            });
-            btn.classList.add('hidden');
+            els.totalCostDisplay.innerText = 'TZS ' + grandTotal.toLocaleString(); 
+            els.floorAreaDisplay.innerText = floorArea.toFixed(1) + ' m²'; 
+            els.grandTotalCell.innerText = 'TZS ' + grandTotal.toLocaleString();
             
-            msgDiv.innerText = '⏳ Tunasubiri uthibitisho wa malipo...';
-            msgDiv.style.color = '#d97706';
+            document.getElementById('pdf-date').innerText = new Date().toLocaleDateString('sw-TZ');
+            document.getElementById('pdf-project').innerText = els.projectName.value;
+            document.getElementById('pdf-client').innerText = document.getElementById('clientName').value || 'Hajajazwa';
+            document.getElementById('pdf-phone').innerText = document.getElementById('clientPhone').value || 'Hajajazwa';
+            document.getElementById('pdf-dims').innerText = `${L}m x ${W}m, Vyumba ${R}`;
+            document.getElementById('pdf-materials-list').innerHTML = pdfMaterialsHTML;
+            document.getElementById('pdf-mat-total').innerText = materialsTotal.toLocaleString();
+            document.getElementById('pdf-labour').innerText = labourCost.toLocaleString();
+            document.getElementById('pdf-other').innerText = otherCosts.toLocaleString();
+            document.getElementById('pdf-grand-total').innerText = grandTotal.toLocaleString();
 
-            unsubscribeRealtime = appwriteClient.subscribe(
-                `databases.${DB_ID}.collections.${PAYMENTS_COL}.documents`,
-                response => {
+            // Budget Tracker Logic
+            const myBudget = parseFloat(document.getElementById('myBudget').value) || 0;
+            const budgetCard = document.getElementById('budgetTrackerCard');
+            if (myBudget > 0) {
+                budgetCard.classList.remove('hidden');
+                document.getElementById('budgetEstDisplay').innerText = 'TZS ' + grandTotal.toLocaleString();
+                document.getElementById('budgetSetDisplay').innerText = 'TZS ' + myBudget.toLocaleString();
+                const percentage = Math.min((grandTotal / myBudget) * 100, 100);
+                const bar = document.getElementById('budgetBarFill'), msg = document.getElementById('budgetMessage');
+                bar.style.width = percentage + '%'; bar.className = 'budget-bar-fill'; msg.className = 'budget-message';
+                if (grandTotal <= myBudget * 0.8) { bar.classList.add('safe'); msg.classList.add('safe'); msg.innerHTML = `<i class="fas fa-check-circle"></i> Uko salama! Umetumia ${percentage.toFixed(1)}% tu.`; } 
+                else if (grandTotal <= myBudget) { bar.classList.add('warning'); msg.classList.add('warning'); msg.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Uko karibu na kikomo! Umefikia ${percentage.toFixed(1)}%.`; } 
+                else { bar.classList.add('danger'); msg.classList.add('danger'); msg.innerHTML = `<i class="fas fa-times-circle"></i> Umepitisha bajeti kwa TZS ${(grandTotal - myBudget).toLocaleString()}!`; }
+            } else { budgetCard.classList.add('hidden'); }
+
+            // Shopping List Logic
+            const shoppingListEl = document.getElementById('shoppingList');
+            shoppingListEl.innerHTML = '';
+            mats.forEach((m, index) => {
+                const li = document.createElement('li'); li.className = 'shopping-item';
+                li.innerHTML = `<div class="item-details"><input type="checkbox" class="item-checkbox" id="item-${index}" onchange="toggleShoppingItem(this)"><label for="item-${index}" class="item-name">${m.n} (${m.s})</label></div><span class="item-qty">${m.q} ${m.u}</span>`;
+                shoppingListEl.appendChild(li);
+            });
+
+            overlay.style.display = 'none';
+            els.resultsDashboard.classList.remove('hidden'); 
+            els.resultsDashboard.scrollIntoView({behavior: 'smooth'});
+            currentResults = { projectName: els.projectName.value, clientName: document.getElementById('clientName').value, clientPhone: document.getElementById('clientPhone').value, length: L, width: W, rooms: R, materialsCost: materialsTotal, labourCost: labourCost, otherCosts: otherCosts, totalCost: grandTotal, date: new Date().toISOString() };
+        });
+
+        els.saveDbBtn.addEventListener('click', async () => {
+            if(!currentResults) return alert('Kokotoa kwanza!');
+            try {
+                const user = firebaseAuth.currentUser;
+                if(!user) return alert('Tafadhali login kwanza!');
+                await appwriteDatabases.createDocument(DB_ID, ESTIMATES_COL, Appwrite.ID.unique(), {
+                    projectName: currentResults.projectName, clientName: currentResults.clientName, clientPhone: currentResults.clientPhone,
+                    length: currentResults.length, width: currentResults.width, rooms: currentResults.rooms, 
+                    materialsCost: currentResults.materialsCost, labourCost: currentResults.labourCost, otherCosts: currentResults.otherCosts,
+                    totalCost: currentResults.totalCost, createdAt: currentResults.date, userId: user.uid
+                });
+                alert('✅ Hesabu imehifadhiwa!');
+            } catch (error) { alert('❌ Imeshindwa: ' + error.message); }
+        });
+
+        // 5. PAYMENT LOGIC
+        let unsubscribeRealtime = null;
+        function openPaymentModal() { if(!currentResults) return alert('Kokotoa kwanza!'); document.getElementById('paymentModal').style.display = 'flex'; document.getElementById('paymentStatusMsg').innerText = ''; document.getElementById('downloadVerifiedPdfBtn').classList.add('hidden'); document.getElementById('submitPaymentBtn').classList.remove('hidden'); document.getElementById('transactionId').value = ''; }
+        function closePaymentModal() { document.getElementById('paymentModal').style.display = 'none'; if (unsubscribeRealtime) { unsubscribeRealtime(); unsubscribeRealtime = null; } }
+        async function submitPayment() {
+            const txId = document.getElementById('transactionId').value.trim().toUpperCase();
+            const msgDiv = document.getElementById('paymentStatusMsg'), btn = document.getElementById('submitPaymentBtn');
+            if(txId.length < 5) return msgDiv.innerText = 'Ingiza TX ID sahihi!';
+            btn.disabled = true; btn.innerHTML = 'Inasubiri...'; msgDiv.innerText = 'Tunasubiri...';
+            try {
+                const user = firebaseAuth.currentUser; if(!user) return alert('Login kwanza!');
+                await appwriteDatabases.createDocument(DB_ID, PAYMENTS_COL, Appwrite.ID.unique(), { order_id: 'ORD-'+Date.now(), expected_amount: 3000, transaction_id: txId, status: 'PENDING', userId: user.uid, created_at: new Date().toISOString() });
+                btn.classList.add('hidden'); msgDiv.innerText = '⏳ Tunasubiri uthibitisho...'; msgDiv.style.color = '#d97706';
+                unsubscribeRealtime = appwriteClient.subscribe(`databases.${DB_ID}.collections.${PAYMENTS_COL}.documents`, response => {
                     if (response.payload && response.payload.transaction_id === txId && response.payload.status === 'VERIFIED') {
-                        msgDiv.innerText = '🎉 Yamethibitishwa! Malipo yamepokelewa.';
-                        msgDiv.style.color = 'green';
-                        const pdfBtn = document.getElementById('downloadVerifiedPdfBtn');
-                        if(pdfBtn) pdfBtn.classList.remove('hidden');
-                        unsubscribeRealtime();
-                        unsubscribeRealtime = null;
+                        msgDiv.innerText = '🎉 Yamethibitishwa!'; msgDiv.style.color = 'green';
+                        document.getElementById('downloadVerifiedPdfBtn').classList.remove('hidden');
+                        unsubscribeRealtime(); unsubscribeRealtime = null;
                     }
-                }
-            );
-        } catch (error) { msgDiv.innerText = 'Imeshindwa!'; btn.disabled = false; btn.innerHTML = 'Thibitisha'; }
-    }
-
-    // ==========================================
-    // 6. PDF EXPORT FUNCTIONS
-    // ==========================================
-    function downloadFinalPDF() {
-        if(!currentResults) return;
-        const element = document.getElementById('resultsDashboard');
-        const opt = { margin: 10, filename: `Makadirio_${currentResults.projectName}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
-        html2pdf().set(opt).from(element).save();
-        closePaymentModal();
-    }
-
-    // ✅ 2027 UPGRADE: Professional BOQ PDF Export
-    function downloadBOQ() {
-        if(!currentResults) return alert('Kokotoa kwanza!');
-        const element = document.getElementById('boq-pdf-template');
-        element.style.display = 'block'; // Onyesha muda mfupi ili ikamatwe
-        
-        const opt = { 
-            margin: 10, 
-            filename: `BOQ_${currentResults.projectName.replace(/\s+/g, '_')}.pdf`, 
-            image: { type: 'jpeg', quality: 0.98 }, 
-            html2canvas: { scale: 2 }, 
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } 
-        };
-        
-        html2pdf().set(opt).from(element).save().then(() => {
-            element.style.display = 'none'; // Ficha tena
-            alert('✅ BOQ imepakuliwa kikamilifu!');
-        });
-    }
-
-    // ==========================================
-    // 7. THEME TOGGLE
-    // ==========================================
-    document.getElementById('themeToggle')?.addEventListener('click', () => {
-        const isDark = document.body.getAttribute('data-theme') === 'dark';
-        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-    });
-        // ✅ Kushughulikia Vitiki vya Ununuzi
-    function toggleShoppingItem(checkbox) {
-        const item = checkbox.closest('.shopping-item');
-        if (checkbox.checked) {
-            item.classList.add('completed');
-        } else {
-            item.classList.remove('completed');
+                });
+            } catch (error) { msgDiv.innerText = 'Imeshindwa!'; btn.disabled = false; btn.innerHTML = 'Thibitisha'; }
         }
-    }
-        // ✅ Construction Project Tracker Logic
-    const constructionSteps = [
-        { id: 'planning', name: 'Mipango & Ruhusa', icon: 'fa-clipboard-list' },
-        { id: 'foundation', name: 'Msingi (Foundation)', icon: 'fa-dungeon' },
-        { id: 'walling', name: 'Ujenzi wa Kuta', icon: 'fa-border-all' },
-        { id: 'roofing', name: 'Paa (Roofing)', icon: 'fa-home' },
-        { id: 'plumbing', name: 'Maji na Maji Taka', icon: 'fa-faucet' },
-        { id: 'electrical', name: 'Umeme (Electrical)', icon: 'fa-bolt' },
-        { id: 'plastering', name: 'Plasta na Saruji', icon: 'fa-trowel' },
-        { id: 'flooring', name: 'Sakafu (Tiles)', icon: 'fa-th-large' },
-        { id: 'painting', name: 'Rangi (Painting)', icon: 'fa-paint-roller' },
-        { id: 'finishing', name: 'Kumalizia (Finishing)', icon: 'fa-check-double' }
-    ];
 
-    let projectStatus = {}; 
+        // 6. PDF EXPORTS
+        function downloadFinalPDF() { if(!currentResults) return; const element = document.getElementById('resultsDashboard'); html2pdf().set({ margin: 10, filename: `Makadirio_${currentResults.projectName}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4' } }).from(element).save(); closePaymentModal(); }
+        function downloadBOQ() { if(!currentResults) return alert('Kokotoa kwanza!'); const element = document.getElementById('boq-pdf-template'); element.style.display = 'block'; html2pdf().set({ margin: 10, filename: `BOQ_${currentResults.projectName.replace(/\s+/g, '_')}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4' } }).from(element).save().then(() => { element.style.display = 'none'; alert('✅ BOQ imepakuliwa!'); }); }
 
-    function initProjectTracker() {
-        const container = document.getElementById('projectTrackerSteps');
-        if (!container) return;
-        container.innerHTML = '';
-        
-        constructionSteps.forEach(step => {
-            if (!projectStatus[step.id]) projectStatus[step.id] = 'pending';
-            const status = projectStatus[step.id];
-            const statusText = status === 'completed' ? 'Imekamilika' : status === 'in-progress' ? 'Inaendelea' : 'Inasubiri';
+        // 7. THEME
+        document.getElementById('themeToggle')?.addEventListener('click', () => { const isDark = document.body.getAttribute('data-theme') === 'dark'; document.body.setAttribute('data-theme', isDark ? 'light' : 'dark'); document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>'; });
 
-            const div = document.createElement('div');
-            div.className = `tracker-step ${status}`;
-            div.onclick = () => cycleStepStatus(step.id);
-            div.innerHTML = `
-                <div class="step-icon"><i class="fas ${step.icon}"></i></div>
-                <div class="step-info">
-                    <div class="step-name">${step.name}</div>
-                    <div class="step-status">${statusText}</div>
-                </div>
-            `;
-            container.appendChild(div);
-        });
-        updateOverallProgress();
-    }
-
-    function cycleStepStatus(stepId) {
-        const current = projectStatus[stepId] || 'pending';
-        if (current === 'pending') projectStatus[stepId] = 'in-progress';
-        else if (current === 'in-progress') projectStatus[stepId] = 'completed';
-        else projectStatus[stepId] = 'pending';
+        // 8. PROJECT TRACKER
+        const constructionSteps = [{ id: 'planning', name: 'Mipango & Ruhusa', icon: 'fa-clipboard-list' }, { id: 'foundation', name: 'Msingi', icon: 'fa-dungeon' }, { id: 'walling', name: 'Kuta', icon: 'fa-border-all' }, { id: 'roofing', name: 'Paa', icon: 'fa-home' }, { id: 'plumbing', name: 'Maji', icon: 'fa-faucet' }, { id: 'electrical', name: 'Umeme', icon: 'fa-bolt' }, { id: 'plastering', name: 'Plasta', icon: 'fa-trowel' }, { id: 'flooring', name: 'Sakafu', icon: 'fa-th-large' }, { id: 'painting', name: 'Rangi', icon: 'fa-paint-roller' }, { id: 'finishing', name: 'Kumalizia', icon: 'fa-check-double' }];
+        let projectStatus = {}; 
+        function initProjectTracker() { const container = document.getElementById('projectTrackerSteps'); if (!container) return; container.innerHTML = ''; constructionSteps.forEach(step => { if (!projectStatus[step.id]) projectStatus[step.id] = 'pending'; const status = projectStatus[step.id]; const statusText = status === 'completed' ? 'Imekamilika' : status === 'in-progress' ? 'Inaendelea' : 'Inasubiri'; const div = document.createElement('div'); div.className = `tracker-step ${status}`; div.onclick = () => cycleStepStatus(step.id); div.innerHTML = `<div class="step-icon"><i class="fas ${step.icon}"></i></div><div class="step-info"><div class="step-name">${step.name}</div><div class="step-status">${statusText}</div></div>`; container.appendChild(div); }); updateOverallProgress(); }
+        function cycleStepStatus(stepId) { const current = projectStatus[stepId] || 'pending'; if (current === 'pending') projectStatus[stepId] = 'in-progress'; else if (current === 'in-progress') projectStatus[stepId] = 'completed'; else projectStatus[stepId] = 'pending'; initProjectTracker(); }
+        function updateOverallProgress() { const total = constructionSteps.length; const completed = Object.values(projectStatus).filter(s => s === 'completed').length; const percentage = Math.round((completed / total) * 100); document.getElementById('overallProgressText').innerText = percentage + '%'; document.getElementById('overallProgressBar').style.width = percentage + '%'; }
         initProjectTracker();
-    }
 
-    function updateOverallProgress() {
-        const total = constructionSteps.length;
-        const completed = Object.values(projectStatus).filter(s => s === 'completed').length;
-        const percentage = Math.round((completed / total) * 100);
-        document.getElementById('overallProgressText').innerText = percentage + '%';
-        document.getElementById('overallProgressBar').style.width = percentage + '%';
-    }
+        // 9. SHOPPING LIST
+        function toggleShoppingItem(checkbox) { const item = checkbox.closest('.shopping-item'); if (checkbox.checked) item.classList.add('completed'); else item.classList.remove('completed'); }
 
-    // Anzisha Tracker ukurasa unapofunguka
-    initProjectTracker();
-        // ✅ Daily Construction Site Reports Logic
-    let dailyReports = JSON.parse(localStorage.getItem('smartUjenzi_dailyReports')) || [];
-
-    // Set today's date automatically
-    document.getElementById('reportDate').valueAsDate = new Date();
-
-    function addDailyReport() {
-        const date = document.getElementById('reportDate').value;
-        const cost = parseFloat(document.getElementById('reportCost').value) || 0;
-        const work = document.getElementById('reportWork').value.trim();
-        const notes = document.getElementById('reportNotes').value.trim();
-
-        if (!date || !work) {
-            alert('Tafadhali jaza tarehe na kazi zilizofanyika!');
-            return;
-        }
-
-        const newReport = {
-            id: Date.now(),
-            date: date,
-            cost: cost,
-            work: work,
-            notes: notes
-        };
-
-        dailyReports.unshift(newReport); // Ongeza mwanzoni mwa orodha
-        localStorage.setItem('smartUjenzi_dailyReports', JSON.stringify(dailyReports));
-        
-        // Safisha fomu
-        document.getElementById('reportCost').value = '';
-        document.getElementById('reportWork').value = '';
-        document.getElementById('reportNotes').value = '';
-        
+        // 10. DAILY REPORTS
+        let dailyReports = JSON.parse(localStorage.getItem('smartUjenzi_dailyReports')) || [];
+        document.getElementById('reportDate').valueAsDate = new Date();
+        function addDailyReport() { const date = document.getElementById('reportDate').value, cost = parseFloat(document.getElementById('reportCost').value) || 0, work = document.getElementById('reportWork').value.trim(), notes = document.getElementById('reportNotes').value.trim(); if (!date || !work) return alert('Jaza tarehe na kazi!'); dailyReports.unshift({ id: Date.now(), date, cost, work, notes }); localStorage.setItem('smartUjenzi_dailyReports', JSON.stringify(dailyReports)); document.getElementById('reportCost').value = ''; document.getElementById('reportWork').value = ''; document.getElementById('reportNotes').value = ''; renderDailyReports(); alert('✅ Ripoti imehifadhiwa!'); }
+        function deleteDailyReport(id) { if(confirm('Futa ripoti?')) { dailyReports = dailyReports.filter(r => r.id !== id); localStorage.setItem('smartUjenzi_dailyReports', JSON.stringify(dailyReports)); renderDailyReports(); } }
+        function renderDailyReports() { const listContainer = document.getElementById('dailyReportsList'), totalContainer = document.getElementById('totalDailyCostContainer'), totalDisplay = document.getElementById('totalDailyCostDisplay'); listContainer.innerHTML = ''; let totalCost = 0; if (dailyReports.length === 0) { listContainer.innerHTML = '<p style="text-align: center; color: var(--text-tertiary); padding: 20px;">Hakuna ripoti bado.</p>'; totalContainer.classList.add('hidden'); return; } dailyReports.forEach(report => { totalCost += report.cost; const formattedDate = new Date(report.date).toLocaleDateString('sw-TZ', { year: 'numeric', month: 'long', day: 'numeric' }); const div = document.createElement('div'); div.className = 'report-item'; div.innerHTML = `<div class="report-header"><span class="report-date"><i class="far fa-calendar-alt"></i> ${formattedDate}</span><span class="report-cost">TZS ${report.cost.toLocaleString()}</span></div><div class="report-details"><strong>🔨 Kazi:</strong> ${report.work}${report.notes ? `<br><strong>⚠️ Maelezo:</strong> ${report.notes}` : ''}</div><div class="report-actions"><button class="btn-delete" onclick="deleteDailyReport(${report.id})"><i class="fas fa-trash"></i> Futa</button></div>`; listContainer.appendChild(div); }); totalDisplay.innerText = 'TZS ' + totalCost.toLocaleString(); totalContainer.classList.remove('hidden'); }
         renderDailyReports();
-        alert('✅ Ripoti ya leo imehifadhiwa!');
-    }
 
-    function deleteDailyReport(id) {
-        if(confirm('Je, una uhakika unataka kufuta ripoti hii?')) {
-            dailyReports = dailyReports.filter(report => report.id !== id);
-            localStorage.setItem('smartUjenzi_dailyReports', JSON.stringify(dailyReports));
-            renderDailyReports();
+        // 11. DOCUMENT VAULT (CLOUD LINKS) - ID IMEWEKWA TAYARI
+        async function addDocumentLink() {
+            const title = document.getElementById('docTitle').value.trim(), url = document.getElementById('docUrl').value.trim(), type = document.getElementById('docType').value;
+            const user = firebaseAuth.currentUser;
+            if (!title || !url) return alert('❌ Jaza jina na link!');
+            if (!user) return alert('Login kwanza!');
+            if (!url.startsWith('http')) return alert('❌ Link si sahihi.');
+            try {
+                await appwriteDatabases.createDocument(DB_ID, DOCS_COLLECTION_ID, Appwrite.ID.unique(), { docTitle: title, docUrl: url, docType: type, userId: user.uid });
+                alert('✅ Link imehifadhiwa!');
+                document.getElementById('docTitle').value = ''; document.getElementById('docUrl').value = '';
+                loadDocuments();
+            } catch (error) { alert('❌ Imeshindwa: ' + error.message); }
         }
-    }
-
-    function renderDailyReports() {
-        const listContainer = document.getElementById('dailyReportsList');
-        const totalContainer = document.getElementById('totalDailyCostContainer');
-        const totalDisplay = document.getElementById('totalDailyCostDisplay');
-        
-        listContainer.innerHTML = '';
-        let totalCost = 0;
-
-        if (dailyReports.length === 0) {
-            listContainer.innerHTML = '<p style="text-align: center; color: var(--text-tertiary); padding: 20px;">Hakuna ripoti zilizohifadhiwa bado. Anza kuandika ripoti ya leo!</p>';
-            totalContainer.classList.add('hidden');
-            return;
+        async function loadDocuments() {
+            const user = firebaseAuth.currentUser; if (!user) return;
+            const listContainer = document.getElementById('documentVaultList');
+            try {
+                const response = await appwriteDatabases.listDocuments(DB_ID, DOCS_COLLECTION_ID, [Appwrite.Query.equal('userId', user.uid), Appwrite.Query.orderDesc('$createdAt')]);
+                listContainer.innerHTML = '';
+                if (response.documents.length === 0) { listContainer.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color: var(--text-tertiary); padding: 20px;">Hakuna nyaraka. Weka link hapo juu!</p>'; return; }
+                response.documents.forEach(doc => {
+                    let icon = 'fa-file-alt'; if (doc.docType === 'PDF') icon = 'fa-file-pdf'; else if (doc.docType === 'Picha') icon = 'fa-file-image'; else if (doc.docType === 'Ripoti') icon = 'fa-file-excel';
+                    const div = document.createElement('div'); div.className = 'doc-card';
+                    div.innerHTML = `<i class="fas ${icon} doc-icon"></i><div class="doc-name">${doc.docTitle}</div><div class="doc-size">${doc.docType}</div><div class="doc-actions"><a href="${doc.docUrl}" target="_blank" class="btn btn-sm btn-primary"><i class="fas fa-external-link-alt"></i> Fungua</a><button class="btn btn-sm btn-ghost" style="color: var(--danger-500);" onclick="deleteDocument('${doc.$id}')"><i class="fas fa-trash"></i></button></div>`;
+                    listContainer.appendChild(div);
+                });
+            } catch (error) { console.error(error); listContainer.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color: var(--danger-500);">Imeshindwa kupakia. Angalia Collection ID.</p>'; }
         }
-
-        dailyReports.forEach(report => {
-            totalCost += report.cost;
-            const formattedDate = new Date(report.date).toLocaleDateString('sw-TZ', { year: 'numeric', month: 'long', day: 'numeric' });
-            
-            const div = document.createElement('div');
-            div.className = 'report-item';
-            div.innerHTML = `
-                <div class="report-header">
-                    <span class="report-date"><i class="far fa-calendar-alt"></i> ${formattedDate}</span>
-                    <span class="report-cost">TZS ${report.cost.toLocaleString()}</span>
-                </div>
-                <div class="report-details">
-                    <strong>🔨 Kazi:</strong> ${report.work}
-                    ${report.notes ? `<br><strong>⚠️ Maelezo:</strong> ${report.notes}` : ''}
-                </div>
-                <div class="report-actions">
-                    <button class="btn-delete" onclick="deleteDailyReport(${report.id})"><i class="fas fa-trash"></i> Futa</button>
-                </div>
-            `;
-            listContainer.appendChild(div);
-        });
-
-        totalDisplay.innerText = 'TZS ' + totalCost.toLocaleString();
-        totalContainer.classList.remove('hidden');
-    }
-
-    // Load reports on page load
-    renderDailyReports();
-</script>
+        async function deleteDocument(docId) { if (!confirm('Futa nyaraka?')) return; try { await appwriteDatabases.deleteDocument(DB_ID, DOCS_COLLECTION_ID, docId); alert('✅ Imefutwa!'); loadDocuments(); } catch (error) { alert('❌ Imeshindwa.'); } }
+    </script>
 </body>
 </html>
