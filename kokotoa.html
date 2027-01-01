@@ -403,6 +403,22 @@
         overlay.style.display = 'none';
         els.resultsDashboard.classList.remove('hidden'); 
         els.resultsDashboard.scrollIntoView({behavior: 'smooth'});
+                // ✅ Kuunda Orodha ya Ununuzi na Vitiki
+        const shoppingListEl = document.getElementById('shoppingList');
+        shoppingListEl.innerHTML = ''; // Safisha orodha ya zamani
+        
+        mats.forEach((m, index) => {
+            const li = document.createElement('li');
+            li.className = 'shopping-item';
+            li.innerHTML = `
+                <div class="item-details">
+                    <input type="checkbox" class="item-checkbox" id="item-${index}" onchange="toggleShoppingItem(this)">
+                    <label for="item-${index}" class="item-name">${m.n} (${m.s})</label>
+                </div>
+                <span class="item-qty">${m.q} ${m.u}</span>
+            `;
+            shoppingListEl.appendChild(li);
+        });
         
         currentResults = { 
             projectName: els.projectName.value, 
@@ -525,6 +541,15 @@
         document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
         document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
     });
+        // ✅ Kushughulikia Vitiki vya Ununuzi
+    function toggleShoppingItem(checkbox) {
+        const item = checkbox.closest('.shopping-item');
+        if (checkbox.checked) {
+            item.classList.add('completed');
+        } else {
+            item.classList.remove('completed');
+        }
+    }
 </script>
 </body>
 </html>
