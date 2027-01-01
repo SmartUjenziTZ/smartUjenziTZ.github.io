@@ -1458,6 +1458,37 @@ button {
         color: black;
     }
 }
+/* === DAILY REPORTS STYLES === */
+.daily-report-form { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); }
+.report-list { margin-top: 20px; display: flex; flex-direction: column; gap: 15px; }
+
+.report-item {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-500);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    transition: all var(--transition-fast);
+}
+
+.report-item:hover { box-shadow: var(--shadow-sm); transform: translateX(5px); }
+
+.report-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.report-date { font-weight: 700; color: var(--text-primary); font-size: 0.9375rem; }
+.report-cost { font-weight: 700; color: var(--primary-600); background: var(--primary-50); padding: 4px 10px; border-radius: var(--radius-full); font-size: 0.875rem; }
+
+.report-details { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 10px; }
+.report-details strong { color: var(--text-primary); }
+
+.report-actions { display: flex; justify-content: flex-end; }
+.btn-delete { background: none; border: none; color: var(--danger-500); cursor: pointer; font-size: 0.875rem; font-weight: 600; transition: color var(--transition-fast); }
+.btn-delete:hover { color: #b91c1c; text-decoration: underline; }
+
+.total-daily-cost {
+    margin-top: 20px; padding: 15px; background: var(--primary-50); border-radius: var(--radius-md);
+    display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--primary-700);
+}
+[data-theme="dark"] .total-daily-cost { background: rgba(16, 185, 129, 0.1); color: var(--primary-400); }
 /* === BUDGET TRACKER STYLES === */
 .budget-card { 
     border-top: 4px solid var(--accent-500); 
