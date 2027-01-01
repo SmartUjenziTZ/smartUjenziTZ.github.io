@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Ujenzi TZ - Kikokotoo cha Kisasa cha Ujenzi Tanzania</title>
-    <meta name="description" content="Kikokotoo cha kisasa zaidi cha kukadiria vifaa na gharama za ujenzi nchini Tanzania. Usahihi wa 95.5%. Jenga kwa ujasiri.">
-    <meta name="keywords" content="ujenzi Tanzania, BOQ, gharama za ujenzi, kikokotoo, Smart Ujenzi, makadirio ya ujenzi">
-        <!-- SEO & Social Sharing -->
+    <title>Smart Ujenzi TZ - Kikokotoo cha Kisasa cha Ujenzi Tanzania 2027</title>
+    <meta name="description" content="Kikokotoo cha kisasa zaidi cha kukadiria vifaa na gharama za ujenzi nchini Tanzania. Usahihi wa 95.5%. Inafanya kazi offline. Ujenzi wa Kijani. Jenga kwa ujasiri.">
+    <meta name="keywords" content="ujenzi Tanzania, BOQ, gharama za ujenzi, kikokotoo, Smart Ujenzi, makadirio ya ujenzi, ujenzi wa kijani, offline calculator">
     <meta name="author" content="Smart Ujenzi TZ">
-    <meta property="og:title" content="Smart Ujenzi TZ - Kikokotoo cha Ujenzi">
-    <meta property="og:description" content="Pata makadirio sahihi ya vifaa na gharama za ujenzi kwa sekunde 30. Usahihi wa 95.5%.">
-    <meta property="og:image" content="https://via.placeholder.com/1200x630/10b981/ffffff?text=Smart+Ujenzi+TZ">
+    
+    <!-- SEO & Social Sharing -->
+    <meta property="og:title" content="Smart Ujenzi TZ - Kikokotoo cha Ujenzi 2027">
+    <meta property="og:description" content="Pata makadirio sahihi ya vifaa na gharama za ujenzi kwa sekunde 30. Usahihi wa 95.5%. Inafanya kazi hata bila internet!">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/10b981/ffffff?text=Smart+Ujenzi+TZ+2027">
     <meta property="og:url" content="https://smartujenzitz.github.io/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -18,6 +19,9 @@
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Smart Ujenzi">
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,14 +29,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Appwrite SDK (For future dashboard integration) -->
+    <!-- Appwrite SDK -->
     <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
     
     <!-- CSS & JS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-        <!-- ========================================== -->
+    <!-- ========================================== -->
     <!-- 🍪 COOKIE CONSENT BANNER -->
     <!-- ========================================== -->
     <div id="cookie-banner" style="position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 600px; margin: 0 auto; background: var(--bg-primary, #ffffff); border: 1px solid var(--border-color, #e2e8f0); border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); z-index: 9999; display: none; align-items: center; gap: 15px; flex-wrap: wrap; font-family: 'Inter', sans-serif;">
@@ -52,7 +56,6 @@
             const acceptBtn = document.getElementById('accept-cookies');
             const declineBtn = document.getElementById('decline-cookies');
 
-            // Angalia kama mtumiaji tayari amechagua
             if (!localStorage.getItem('cookieConsent')) {
                 banner.style.display = 'flex';
             }
@@ -68,7 +71,6 @@
             });
         });
     </script>
-    <!-- ========================================== -->
 
     <!-- PRELOADER -->
     <div id="preloader">
@@ -76,7 +78,9 @@
         <div class="loader-bar"></div>
         <div class="loader-text">SMART UJENZI TZ</div>
     </div>
-     <nav class="navbar" style="background: var(--surface, #fff); border-bottom: 1px solid var(--border, #e5e7eb); padding: 12px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+
+    <!-- NAVBAR -->
+    <nav class="navbar" style="background: var(--surface, #fff); border-bottom: 1px solid var(--border, #e5e7eb); padding: 12px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
         <div class="container nav-container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
             <a href="index.html" class="nav-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--text-1, #111);">
                 <div style="width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #10b981, #059669); color: #fff; display: flex; align-items: center; justify-content: center;"><i class="fas fa-hard-hat"></i></div>
@@ -91,7 +95,6 @@
             </ul>
 
             <div class="nav-actions" style="display: flex; align-items: center; gap: 15px;">
-                <!-- Hapa ndipo picha ya profile itaonekana (Google Style) -->
                 <div id="authContainer" style="display: flex; align-items: center; gap: 10px;">
                     <a href="auth.html" class="btn btn-primary" style="padding: 8px 18px; border-radius: 8px; background: #10b981; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem;">Ingia</a>
                 </div>
@@ -122,10 +125,8 @@
         auth.onAuthStateChanged(async (user) => {
             const container = document.getElementById('authContainer');
             if (user) {
-                // User amelogin - Onyesha picha yake (Google style)
                 let avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email)}&background=10b981&color=fff`;
                 
-                // Tafuta picha halisi kwenye Appwrite
                 try {
                     const doc = await db.getDocument('6b3410b2002cee747ee4', '6b368dd5001351e2ebdb', user.uid);
                     if (doc.avatarFileId) avatarUrl = storage.getFileView('6b368d2a00380f09ae46', doc.avatarFileId);
@@ -139,7 +140,6 @@
                     <button onclick="logoutUser()" style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1.1rem;" title="Toka"><i class="fas fa-sign-out-alt"></i></button>
                 `;
             } else {
-                // Hajalogin - Onyesha kitufe cha Ingia
                 container.innerHTML = `<a href="auth.html" class="btn btn-primary" style="padding: 8px 18px; border-radius: 8px; background: #10b981; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem;">Ingia</a>`;
             }
         });
@@ -192,6 +192,44 @@
                 <div class="hero-stat">
                     <div class="hero-stat-value">24/7</div>
                     <div class="hero-stat-label">Inapatikana Siku Zote</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ 2027 UPGRADE: Bango la Vipengele Vipya -->
+    <section class="section" style="padding: 40px 0;">
+        <div class="container">
+            <div style="background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); padding: 40px 30px; border-radius: 20px; border: 2px solid #bbf7d0; box-shadow: 0 10px 40px rgba(16, 185, 129, 0.1);">
+                <h2 style="text-align: center; font-size: 2rem; color: #0f172a; margin-bottom: 30px; font-family: 'Space Grotesk', sans-serif;">
+                    🚀 Maboresho Mapya ya 2027
+                </h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+                    
+                    <div style="background: white; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">⚡</div>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: #0f172a; font-weight: 700;">Malipo ya Papo Hapo</h3>
+                        <p style="color: #64748b; font-size: 0.95rem; margin: 0; line-height: 1.6;">Thibitisha malipo yako mara moja kwa Realtime. Ripoti ya PDF inapatikana haraka bila kusubiri!</p>
+                    </div>
+
+                    <div style="background: white; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">🌱</div>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: #0f172a; font-weight: 700;">Ujenzi wa Kijani</h3>
+                        <p style="color: #64748b; font-size: 0.95rem; margin: 0; line-height: 1.6;">Chaguo jipya la matofali bonye (interlocking) linalopunguza gharama za ukuta hadi 15%.</p>
+                    </div>
+
+                    <div style="background: white; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">📴</div>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: #0f172a; font-weight: 700;">Hata Bila Internet</h3>
+                        <p style="color: #64748b; font-size: 0.95rem; margin: 0; line-height: 1.6;">Tovuti inafanya kazi offline. Kokotoa popote ulipo bila kutumia data ya simu baada ya kufungua mara ya kwanza!</p>
+                    </div>
+
+                    <div style="background: white; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">📲</div>
+                        <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: #0f172a; font-weight: 700;">Install kama App</h3>
+                        <p style="color: #64748b; font-size: 0.95rem; margin: 0; line-height: 1.6;">Weka Smart Ujenzi TZ kwenye skrini ya simu yako kama programu halisi. Bonyeza "Install App"!</p>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -345,10 +383,7 @@
         </div>
     </section>
 
-  
-                <!-- ========================================== -->
-    <!-- 🦶 PREMIUM FOOTER (TZelimuHub Style) -->
-    <!-- ========================================== -->
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
@@ -402,7 +437,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Smart Ujenzi TZ. Haki zote zimehifadhiwa. Imetengenezwa kwa ❤️ Tanzania.</p>
+                <p>&copy; 2027 Smart Ujenzi TZ. Haki zote zimehifadhiwa. Imetengenezwa kwa ❤️ Tanzania.</p>
                 <div class="footer-legal">
                     <a href="faragha.html">Faragha</a>
                     <a href="masharti.html">Masharti</a>
@@ -411,12 +446,22 @@
             </div>
         </div>
     </footer>
-    <!-- ========================================== -->
 
     <!-- FLOATING WHATSAPP -->
     <a href="https://wa.me/255671441699?text=Habari%2C%20ninahitaji%20msaada%20kuhusu%20Smart%20Ujenzi%20TZ." target="_blank" class="floating-whatsapp" aria-label="WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
+
+    <!-- ✅ 2027 UPGRADE: Service Worker Registration (Offline Mode) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('✅ Service Worker registered:', reg.scope))
+                    .catch(err => console.log('❌ Service Worker registration failed:', err));
+            });
+        }
+    </script>
 
     <!-- JS -->
     <script src="script.js"></script>
