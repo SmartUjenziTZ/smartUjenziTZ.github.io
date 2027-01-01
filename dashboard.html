@@ -403,7 +403,7 @@
         const appwriteClient = new Appwrite.Client()
             .setEndpoint('https://nyc.cloud.appwrite.io/v1')
             .setProject('6b34109300049b0b8dc1');
-        const databases = new Appwrite.Databases(appwriteClient);
+        const dashboardDatabases = new Appwrite.Databases(appwriteClient);
         const DB_ID = '6b3410b2002cee747ee4';
         const COLLECTION_ESTIMATES = '6b341455001c527556e2';
 
@@ -472,7 +472,7 @@
 
             try {
                 // ✅ 2027 UPGRADE: Filter by userId - kila mtu anaona miradi yake tu!
-                const response = await databases.listDocuments(DB_ID, COLLECTION_ESTIMATES, [
+                const response = await dashboardDatabases.listDocuments(DB_ID, COLLECTION_ESTIMATES, [
                     Appwrite.Query.equal('userId', userId),
                     Appwrite.Query.orderDesc('createdAt')
                 ]);
