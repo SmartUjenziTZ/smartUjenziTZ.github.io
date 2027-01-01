@@ -458,6 +458,10 @@
             window.location.replace('auth.html'); 
         }
 
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>\"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[char]));
+        }
+
         // ==========================================
         // 5. LOAD PROJECTS (Imefilter kwa userId)
         // ==========================================
@@ -508,7 +512,7 @@
                         <div>
                             <div class="project-header">
                                 <div>
-                                    <div class="project-title">${project.projectName || 'Mradi Bila Jina'}</div>
+                                    <div class="project-title">${escapeHtml(project.projectName || 'Mradi Bila Jina')}</div>
                                     <div class="project-date"><i class="far fa-calendar-alt"></i> ${date}</div>
                                 </div>
                                 <span class="project-status">Imehifadhiwa</span>
@@ -522,13 +526,13 @@
                             <div class="project-cost">TZS ${(project.totalCost || 0).toLocaleString()}</div>
                         </div>
                         <div class="project-actions">
-                            <button class="btn btn-secondary btn-sm" onclick="viewProject('${project.projectName || 'Mradi'}', ${(project.totalCost || 0)})">
+                            <button class="btn btn-secondary btn-sm" onclick="viewProject('Mradi', ${(project.totalCost || 0)})">
                                 <i class="fas fa-eye"></i> Angalia
                             </button>
-                            <button class="btn btn-primary btn-sm" onclick="downloadProjectPDF('${project.projectName || 'Mradi'}', ${(project.totalCost || 0)})">
+                            <button class="btn btn-primary btn-sm" onclick="downloadProjectPDF('Mradi', ${(project.totalCost || 0)})">
                                 <i class="fas fa-file-pdf"></i> PDF
                             </button>
-                            <button class="btn btn-ghost btn-sm" style="color: var(--danger-500, #ef4444);" onclick="deleteProject('${project.$id}', '${project.projectName || 'Mradi'}')">
+                            <button class="btn btn-ghost btn-sm" style="color: var(--danger-500, #ef4444);" onclick="deleteProject('${escapeHtml(project.$id)}', 'mradi huu')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
