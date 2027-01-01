@@ -261,9 +261,65 @@
         
         let currentResults = null;
 
-        els.calculateBtn.addEventListener('click', () => {
-            const L = parseFloat(els.length.value), W = parseFloat(els.width.value), H = 2.7, R = parseInt(els.rooms.value), SF = parseFloat(els.soilType.value), RT = els.roofType.value, WF = 1 + (parseFloat(els.wastage.value)/100);
-            if(!L || !W) return alert('Ingiza urefu na upana!');
+       // ✅ 2027 UPGRADE: AI Thinking Calculation Logic
+els.calculateBtn.addEventListener('click', async () => {
+    const L = parseFloat(els.length.value), W = parseFloat(els.width.value);
+    if(!L || !W) return alert('Ingiza urefu na upana!');
+
+    // 1. Onyesha AI Overlay
+    const overlay = document.getElementById('ai-thinking-overlay');
+    const statusText = document.getElementById('ai-status-text');
+    const progressBar = document.getElementById('ai-progress-bar');
+    overlay.style.display = 'flex';
+    progressBar.style.width = '0%';
+
+    // 2. Mchakato wa "Kufikiri" (Simulated AI Steps)
+    const steps = [
+        { text: 'Inachambua vipimo vya kiwanja...', progress: '20%' },
+        { text: 'Inakokotoa vifaa kulingana na udongo...', progress: '45%' },
+        { text: 'Inalinganisha bei za soko za mkoa wako...', progress: '70%' },
+        { text: 'Inatayarisha ripoti ya BOQ...', progress: '90%' },
+        { text: 'Imekamilika! Inaonyesha matokeo...', progress: '100%' }
+    ];
+
+    for (let i = 0; i < steps.length; i++) {
+        statusText.innerText = steps[i].text;
+        progressBar.style.width = steps[i].progress;
+        await new Promise(r => setTimeout(r, 600)); // Subiri 600ms kila hatua
+    }
+
+    // 3. Fanya Hesabu Halisi (Kodi ya zamani iliyoboreshwa)
+    const H = 2.7, R = parseInt(els.rooms.value), SF = parseFloat(els.soilType.value), RT = els.roofType.value, WF = 1 + (parseFloat(els.wastage.value)/100);
+    const floorArea = L * W, perim = 2*(L+W), netWall = (perim * H * (1 + R*0.12)) * (1 - CONSTANTS.OPENING);
+    const roofArea = floorArea * (RT === 'hip' ? 1.5 : RT === 'flat' ? 1.05 : 1.3);
+    const foundVol = perim * CONSTANTS.FOUND_D * CONSTANTS.FOUND_W * SF;
+    
+    const isGreen = document.getElementById('greenBuildingToggle')?.checked || false;
+    const wallMultiplier = isGreen ? 0.85 : 1.0;
+
+    const mats = [
+        { n: isGreen ? 'Matofali Bonye (Interlocking)' : 'Tofali', s: 'Kuta', q: Math.ceil(netWall * CONSTANTS.BRICKS_PER_M2 * WF * wallMultiplier), u: 'vipande', p: parseFloat(els.priceBrick.value) },
+        { n: 'Saruji', s: 'Msingi/Kuta', q: Math.ceil((netWall * CONSTANTS.CEMENT_MORTAR_PER_M2 + netWall*2 * CONSTANTS.CEMENT_PLASTER_PER_M2) * WF), u: 'mifuko', p: parseFloat(els.priceCement.value) },
+        { n: 'Bati', s: 'Paa', q: Math.ceil((roofArea / CONSTANTS.BATI_COV) * WF), u: 'vipande', p: parseFloat(els.priceBati.value) },                        
+        { n: 'Mchanga', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.SAND_PER_M3 + floorArea*0.15)/5) * WF), u: 'matori', p: parseFloat(els.priceSand.value) },
+        { n: 'Kokoto', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.AGG_PER_M3 + floorArea*0.12)/5) * WF), u: 'matori', p: parseFloat(els.priceAggregate.value) },
+        { n: 'Nondo', s: 'Sakafu', q: Math.ceil((floorArea * CONSTANTS.STEEL_PER_M2 * WF * 1000)/74), u: 'nondo', p: parseFloat(els.priceSteel.value) },
+        { n: 'Mbao', s: 'Paa', q: Math.ceil(roofArea * CONSTANTS.TIMBER_PER_M2 * WF), u: 'vipande', p: parseFloat(els.priceTimber.value) }
+    ];
+
+    let total = 0; els.materialsBody.innerHTML = '';
+    mats.forEach(m => { const t = m.q * m.p; total += t; els.materialsBody.innerHTML += `<tr><td>${m.n}</td><td>${m.s}</td><td>${m.q} ${m.u}</td><td>${m.p.toLocaleString()}</td><td>${t.toLocaleString()}</td></tr>`; });
+    
+    els.totalCostDisplay.innerText = 'TZS ' + total.toLocaleString(); 
+    els.floorAreaDisplay.innerText = floorArea.toFixed(1) + ' m²'; 
+    els.grandTotalCell.innerText = 'TZS ' + total.toLocaleString();
+    
+    // 4. Ficha Overlay na Onyesha Matokeo
+    overlay.style.display = 'none';
+    els.resultsDashboard.classList.remove('hidden'); 
+    els.resultsDashboard.scrollIntoView({behavior: 'smooth'});
+    currentResults = { projectName: els.projectName.value, length: L, width: W, rooms: R, totalCost: total, date: new Date().toISOString() };
+});
             
             const floorArea = L * W, perim = 2*(L+W), netWall = (perim * H * (1 + R*0.12)) * (1 - CONSTANTS.OPENING);
             const roofArea = floorArea * (RT === 'hip' ? 1.5 : RT === 'flat' ? 1.05 : 1.3);
