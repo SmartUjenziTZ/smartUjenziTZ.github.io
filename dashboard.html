@@ -477,11 +477,20 @@
 
             try {
                 // ✅ 2027 UPGRADE: Filter by userId - kila mtu anaona miradi yake tu!
-                const response = await dashboardDatabases.listDocuments(DB_ID, COLLECTION_ESTIMATES, [
-                    Appwrite.Query.equal('userId', userId),
-                    Appwrite.Query.orderDesc('createdAt')
-                ]);
-                const projects = response.documents;
+                const projects = [];
+                const pageSize = 100;
+                let offset = 0;
+                let page;
+                do {
+                    page = await dashboardDatabases.listDocuments(DB_ID, COLLECTION_ESTIMATES, [
+                        Appwrite.Query.equal('userId', userId),
+                        Appwrite.Query.orderDesc('createdAt'),
+                        Appwrite.Query.limit(pageSize),
+                        Appwrite.Query.offset(offset)
+                    ]);
+                    projects.push(...page.documents);
+                    offset += page.documents.length;
+                } while (page.documents.length === pageSize);
 
                 // Update Stats
                 document.getElementById('statTotalProjects').innerText = projects.length;
