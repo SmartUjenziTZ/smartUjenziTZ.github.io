@@ -1418,3 +1418,58 @@ button {
         color: black;
     }
 }
+/* === BUDGET TRACKER STYLES === */
+.budget-card { 
+    border-top: 4px solid var(--accent-500); 
+}
+
+.budget-input-group {
+    position: relative;
+}
+
+.budget-status {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.budget-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+.budget-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.budget-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.8s ease-in-out, background-color 0.3s ease;
+}
+
+.budget-bar-fill.safe { background: var(--success-500); }
+.budget-bar-fill.warning { background: var(--warning-500); }
+.budget-bar-fill.danger { background: var(--danger-500); }
+
+.budget-message {
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.budget-message.safe { color: var(--success-500); }
+.budget-message.warning { color: var(--warning-500); }
+.budget-message.danger { color: var(--danger-500); }
