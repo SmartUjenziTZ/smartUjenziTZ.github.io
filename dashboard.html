@@ -546,7 +546,7 @@
                     <div class="empty-state" style="grid-column: 1 / -1; border-color: var(--danger-500, #ef4444);">
                         <i class="fas fa-exclamation-triangle" style="color: var(--danger-500, #ef4444);"></i>
                         <h3>Imeshindwa Kupakia Data</h3>
-                        <p>${error.message || 'Hakuna ruhusa ya kusoma data. Tafadhali angalia console ya browser.'}</p>
+                        <p>${escapeHtml(error.message || 'Hakuna ruhusa ya kusoma data. Tafadhali angalia console ya browser.')}</p>
                         <button class="btn btn-secondary" onclick="location.reload()"><i class="fas fa-redo"></i> Jaribu Tena</button>
                     </div>
                 `;
