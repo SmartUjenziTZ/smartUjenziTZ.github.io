@@ -306,7 +306,7 @@
         try {
             const fileRes = await storage.createFile(BUCKET_ID, currentUser.uid, file, [
                 Appwrite.Permission.read(Appwrite.Role.any()),
-                Appwrite.Permission.update(Appwrite.Role.any())
+                Appwrite.Permission.update(Appwrite.Role.user(currentUser.uid))
             ]);
             const url = storage.getFileView(BUCKET_ID, fileRes.$id);
             preview.src = url;
