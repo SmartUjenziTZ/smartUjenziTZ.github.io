@@ -7,18 +7,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Firebase & Appwrite SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    
     <link rel="stylesheet" href="style.css">
     
     <style>
-        /* === CUSTOM STYLES FOR NEW FEATURES === */
-        /* Calculation Overlay */
+        /* === CUSTOM STYLES FOR ALL FEATURES === */
         .calc-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; backdrop-filter: blur(8px); }
         .calc-box { background: var(--bg-primary); padding: var(--space-xl); border-radius: var(--radius-xl); text-align: center; max-width: 420px; width: 90%; box-shadow: var(--shadow-2xl); animation: fade-in-up 0.4s ease-out; }
         .calc-icon { font-size: 3.5rem; margin-bottom: var(--space-md); display: inline-block; animation: spin 2s linear infinite; color: var(--primary-500); }
@@ -26,7 +22,6 @@
         .calc-progress-bg { width: 100%; height: 8px; background: var(--bg-tertiary); border-radius: var(--radius-full); margin-top: var(--space-lg); overflow: hidden; }
         .calc-progress-bar { width: 0%; height: 100%; background: var(--gradient-primary); transition: width 0.4s ease; }
 
-        /* Shopping List */
         .shopping-list { list-style: none; padding: 0; margin: 0; }
         .shopping-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border-color); transition: background var(--transition-fast); }
         .shopping-item:last-child { border-bottom: none; }
@@ -38,7 +33,6 @@
         .item-name { font-weight: 600; color: var(--text-primary); cursor: pointer; }
         .item-qty { font-size: 0.875rem; color: var(--text-secondary); background: var(--bg-tertiary); padding: 4px 10px; border-radius: var(--radius-full); font-weight: 500; }
 
-        /* Budget Tracker */
         .budget-card { border-top: 4px solid var(--accent-500); }
         .budget-status { margin-top: 15px; padding: 15px; border-radius: var(--radius-md); background: var(--bg-secondary); border: 1px solid var(--border-color); }
         .budget-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: 600; font-size: 0.9375rem; }
@@ -52,7 +46,6 @@
         .budget-message.warning { color: var(--warning-500); }
         .budget-message.danger { color: var(--danger-500); }
 
-        /* Project Tracker */
         .tracker-container { margin-top: 20px; }
         .tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
         .overall-progress { font-weight: 700; color: var(--primary-600); font-size: 1.1rem; }
@@ -70,7 +63,6 @@
         .tracker-step.in-progress .step-icon { background: var(--accent-500); color: white; }
         .tracker-step.in-progress .step-status { color: var(--accent-500); }
 
-        /* Daily Reports */
         .daily-report-form { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color); }
         .report-list { margin-top: 20px; display: flex; flex-direction: column; gap: 15px; }
         .report-item { background: var(--bg-secondary); border: 1px solid var(--border-color); border-left: 4px solid var(--primary-500); border-radius: var(--radius-md); padding: 15px; transition: all var(--transition-fast); }
@@ -85,7 +77,6 @@
         .btn-delete:hover { color: #b91c1c; text-decoration: underline; }
         .total-daily-cost { margin-top: 20px; padding: 15px; background: var(--primary-50); border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--primary-700); }
 
-        /* Document Vault */
         .doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
         .doc-card { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: all var(--transition-fast); }
         .doc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
@@ -93,6 +84,29 @@
         .doc-name { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; word-break: break-all; }
         .doc-size { font-size: 0.75rem; color: var(--text-tertiary); margin-bottom: 10px; }
         .doc-actions { display: flex; gap: 10px; width: 100%; justify-content: center; }
+
+        /* === NOTIFICATION STYLES (PHASE 10) === */
+        .notif-wrapper { position: relative; }
+        .notif-badge { position: absolute; top: -5px; right: -5px; background: var(--danger-500); color: white; font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg-primary); }
+        .notif-dropdown { position: absolute; top: 120%; right: 0; width: 320px; max-width: 90vw; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); z-index: 1000; display: none; flex-direction: column; max-height: 400px; overflow: hidden; }
+        .notif-dropdown.active { display: flex; animation: fade-in-up 0.2s ease-out; }
+        .notif-header { padding: 15px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--text-primary); }
+        .notif-list { overflow-y: auto; flex: 1; }
+        .notif-item { padding: 12px 15px; border-bottom: 1px solid var(--border-color); display: flex; gap: 12px; transition: background var(--transition-fast); position: relative; }
+        .notif-item:hover { background: var(--bg-secondary); }
+        .notif-item.unread { background: rgba(16, 185, 129, 0.03); }
+        .notif-item.unread::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--primary-500); }
+        .notif-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; }
+        .notif-icon.success { background: rgba(16, 185, 129, 0.1); color: var(--success-500); }
+        .notif-icon.warning { background: rgba(245, 158, 11, 0.1); color: var(--warning-500); }
+        .notif-icon.info { background: rgba(59, 130, 246, 0.1); color: var(--accent-500); }
+        .notif-content { flex: 1; min-width: 0; }
+        .notif-title { font-weight: 600; font-size: 0.875rem; color: var(--text-primary); margin-bottom: 2px; }
+        .notif-msg { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
+        .notif-time { font-size: 0.7rem; color: var(--text-tertiary); margin-top: 4px; }
+        .notif-delete { background: none; border: none; color: var(--text-tertiary); cursor: pointer; font-size: 0.8rem; padding: 4px; transition: color var(--transition-fast); }
+        .notif-delete:hover { color: var(--danger-500); }
+        .notif-empty { padding: 30px; text-align: center; color: var(--text-tertiary); font-size: 0.9rem; }
     </style>
 </head>
 <body>
@@ -124,6 +138,24 @@
             </ul>
             <div class="nav-actions">
                 <span id="userDisplay" style="font-weight: 600; color: var(--primary-600); margin-right: 10px; display: none;"></span>
+                
+                <!-- ✅ PHASE 10: Notification Bell -->
+                <div class="notif-wrapper">
+                    <button id="notifBtn" class="btn btn-icon btn-secondary" style="position: relative;">
+                        <i class="fas fa-bell"></i>
+                        <span id="notifBadge" class="notif-badge" style="display: none;">0</span>
+                    </button>
+                    <div id="notifDropdown" class="notif-dropdown">
+                        <div class="notif-header">
+                            <span>Arifa Zako</span>
+                            <button id="clearAllNotifs" style="background:none; border:none; color:var(--primary-500); cursor:pointer; font-size:0.8rem; font-weight:600;">Futa Zote</button>
+                        </div>
+                        <div id="notifList" class="notif-list">
+                            <div class="notif-empty">Inapakia arifa...</div>
+                        </div>
+                    </div>
+                </div>
+
                 <button id="logoutBtn" class="btn btn-ghost btn-sm" style="display: none;" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Toka</button>
                 <button class="btn btn-icon btn-secondary" id="themeToggle"><i class="fas fa-moon"></i></button>
                 <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
@@ -193,7 +225,7 @@
                     <button class="btn btn-primary btn-lg" id="calculateBtn" style="flex: 1;"><i class="fas fa-calculator"></i> Kokotoa Sasa</button>
                 </div>
 
-                <!-- MATOKEO (Hidden initially) -->
+                <!-- MATOKEO -->
                 <div id="resultsDashboard" class="hidden" style="margin-top: 30px;">
                     <div class="card" style="border-top: 4px solid var(--primary-500);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
@@ -217,7 +249,7 @@
                         </div>
                     </div>
 
-                    <!-- BOQ PDF Template (Hidden) -->
+                    <!-- BOQ PDF Template -->
                     <div id="boq-pdf-template" style="display: none; padding: 40px; font-family: Arial, sans-serif; color: #000; background: #fff;">
                         <div style="text-align: center; border-bottom: 2px solid #10b981; padding-bottom: 20px; margin-bottom: 30px;">
                             <h1 style="color: #10b981; margin: 0;">SMART UJENZI TZ</h1>
@@ -290,7 +322,7 @@
                         <div id="totalDailyCostContainer" class="total-daily-cost hidden"><span>Jumla ya Matumizi ya Site:</span><span id="totalDailyCostDisplay">TZS 0</span></div>
                     </div>
 
-                    <!-- Document Vault (Cloud Links) -->
+                    <!-- Document Vault -->
                     <div class="card" style="margin-top: 20px; border-top: 4px solid var(--accent-600);">
                         <h3 style="margin-bottom: 10px;"><i class="fas fa-folder-open" style="color: var(--accent-600);"></i> Hifadhi ya Nyaraka za Mradi (Document Vault)</h3>
                         <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">Weka link za nyaraka zako (Google Drive, Dropbox) hapa. Zinahifadhiwa salama bila kutumia storage yako.</p>
@@ -305,7 +337,6 @@
                         </div>
                         <div id="documentVaultList" class="doc-grid"><p style="grid-column: 1/-1; text-align:center; color: var(--text-tertiary); padding: 20px;">Inapakia orodha ya nyaraka...</p></div>
                     </div>
-
                 </div>
             </div>
         </div>
@@ -339,18 +370,19 @@
             });
         }
 
-        // 2. FIREBASE & APPWRITE
+        // 2. FIREBASE & APPWRITE (IDs Zote Ziko Hapa)
         const firebaseConfig = { apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4", authDomain: "smart-ujenzi-tz.firebaseapp.com", projectId: "smart-ujenzi-tz", storageBucket: "smart-ujenzi-tz.firebasestorage.app", messagingSenderId: "550445075208", appId: "1:550445075208:web:3d4293749d6dd594b47abd" };
         firebase.initializeApp(firebaseConfig);
         const firebaseAuth = firebase.auth();
         const appwriteClient = new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
         const appwriteDatabases = new Appwrite.Databases(appwriteClient);
+        
+        // ✅ ID ZOTE SAHIHI ZIMEWEKWA HAPA
         const DB_ID = '6b3410b2002cee747ee4';
         const ESTIMATES_COL = '6b341455001c527556e2';
         const PAYMENTS_COL = '6b3416a9001af02bda73';
-        
-        // ✅ ID SAHIHI YA DOCUMENT VAULT COLLECTION
         const DOCS_COLLECTION_ID = '6b37914f0001448adb2d'; 
+        const NOTIFICATIONS_COL = '6b379c6c00194d2f9526'; 
 
         // 3. AUTH
         const isAuth = localStorage.getItem('smartUjenzi_auth');
@@ -360,7 +392,8 @@
                 document.getElementById('userDisplay').innerText = 'Habari, ' + (user.displayName || user.email);
                 document.getElementById('userDisplay').style.display = 'inline-block';
                 document.getElementById('logoutBtn').style.display = 'inline-block';
-                loadDocuments(); // Load docs when logged in
+                loadDocuments();
+                loadNotifications();
             } else {
                 localStorage.removeItem('smartUjenzi_auth');
                 window.location.replace('auth.html');
@@ -425,7 +458,7 @@
             document.getElementById('pdf-other').innerText = otherCosts.toLocaleString();
             document.getElementById('pdf-grand-total').innerText = grandTotal.toLocaleString();
 
-            // Budget Tracker Logic
+            // Budget Tracker Logic & NOTIFICATION TRIGGER
             const myBudget = parseFloat(document.getElementById('myBudget').value) || 0;
             const budgetCard = document.getElementById('budgetTrackerCard');
             if (myBudget > 0) {
@@ -437,7 +470,10 @@
                 bar.style.width = percentage + '%'; bar.className = 'budget-bar-fill'; msg.className = 'budget-message';
                 if (grandTotal <= myBudget * 0.8) { bar.classList.add('safe'); msg.classList.add('safe'); msg.innerHTML = `<i class="fas fa-check-circle"></i> Uko salama! Umetumia ${percentage.toFixed(1)}% tu.`; } 
                 else if (grandTotal <= myBudget) { bar.classList.add('warning'); msg.classList.add('warning'); msg.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Uko karibu na kikomo! Umefikia ${percentage.toFixed(1)}%.`; } 
-                else { bar.classList.add('danger'); msg.classList.add('danger'); msg.innerHTML = `<i class="fas fa-times-circle"></i> Umepitisha bajeti kwa TZS ${(grandTotal - myBudget).toLocaleString()}!`; }
+                else { 
+                    bar.classList.add('danger'); msg.classList.add('danger'); msg.innerHTML = `<i class="fas fa-times-circle"></i> Umepitisha bajeti kwa TZS ${(grandTotal - myBudget).toLocaleString()}!`; 
+                    addNotification('⚠️ Onyo la Bajeti', `Makadirio yamepita bajeti yako kwa TZS ${(grandTotal - myBudget).toLocaleString()}.`, 'warning');
+                }
             } else { budgetCard.classList.add('hidden'); }
 
             // Shopping List Logic
@@ -466,6 +502,7 @@
                     materialsCost: currentResults.materialsCost, labourCost: currentResults.labourCost, otherCosts: currentResults.otherCosts,
                     totalCost: currentResults.totalCost, createdAt: currentResults.date, userId: user.uid
                 });
+                addNotification('✅ Hesabu Imehifadhiwa', `Mradi "${currentResults.projectName}" umehifadhiwa kwenye dashboard yako.`, 'success');
                 alert('✅ Hesabu imehifadhiwa!');
             } catch (error) { alert('❌ Imeshindwa: ' + error.message); }
         });
@@ -487,6 +524,7 @@
                     if (response.payload && response.payload.transaction_id === txId && response.payload.status === 'VERIFIED') {
                         msgDiv.innerText = '🎉 Yamethibitishwa!'; msgDiv.style.color = 'green';
                         document.getElementById('downloadVerifiedPdfBtn').classList.remove('hidden');
+                        addNotification('🎉 Malipo Yamethibitishwa', 'Ripoti yako kamili ya PDF sasa inapatikana kupakuliwa.', 'success');
                         unsubscribeRealtime(); unsubscribeRealtime = null;
                     }
                 });
@@ -495,31 +533,49 @@
 
         // 6. PDF EXPORTS
         function downloadFinalPDF() { if(!currentResults) return; const element = document.getElementById('resultsDashboard'); html2pdf().set({ margin: 10, filename: `Makadirio_${currentResults.projectName}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4' } }).from(element).save(); closePaymentModal(); }
-        function downloadBOQ() { if(!currentResults) return alert('Kokotoa kwanza!'); const element = document.getElementById('boq-pdf-template'); element.style.display = 'block'; html2pdf().set({ margin: 10, filename: `BOQ_${currentResults.projectName.replace(/\s+/g, '_')}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4' } }).from(element).save().then(() => { element.style.display = 'none'; alert('✅ BOQ imepakuliwa!'); }); }
+        function downloadBOQ() { if(!currentResults) return alert('Kokotoa kwanza!'); const element = document.getElementById('boq-pdf-template'); element.style.display = 'block'; html2pdf().set({ margin: 10, filename: `BOQ_${currentResults.projectName.replace(/\s+/g, '_')}.pdf`, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4' } }).from(element).save().then(() => { element.style.display = 'none'; addNotification('📄 BOQ Imepakuliwa', 'Ripoti ya BOQ imehifadhiwa kwenye simu yako.', 'info'); }); }
 
         // 7. THEME
         document.getElementById('themeToggle')?.addEventListener('click', () => { const isDark = document.body.getAttribute('data-theme') === 'dark'; document.body.setAttribute('data-theme', isDark ? 'light' : 'dark'); document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>'; });
 
-        // 8. PROJECT TRACKER
+        // 8. PROJECT TRACKER & NOTIFICATION TRIGGER
         const constructionSteps = [{ id: 'planning', name: 'Mipango & Ruhusa', icon: 'fa-clipboard-list' }, { id: 'foundation', name: 'Msingi', icon: 'fa-dungeon' }, { id: 'walling', name: 'Kuta', icon: 'fa-border-all' }, { id: 'roofing', name: 'Paa', icon: 'fa-home' }, { id: 'plumbing', name: 'Maji', icon: 'fa-faucet' }, { id: 'electrical', name: 'Umeme', icon: 'fa-bolt' }, { id: 'plastering', name: 'Plasta', icon: 'fa-trowel' }, { id: 'flooring', name: 'Sakafu', icon: 'fa-th-large' }, { id: 'painting', name: 'Rangi', icon: 'fa-paint-roller' }, { id: 'finishing', name: 'Kumalizia', icon: 'fa-check-double' }];
         let projectStatus = {}; 
         function initProjectTracker() { const container = document.getElementById('projectTrackerSteps'); if (!container) return; container.innerHTML = ''; constructionSteps.forEach(step => { if (!projectStatus[step.id]) projectStatus[step.id] = 'pending'; const status = projectStatus[step.id]; const statusText = status === 'completed' ? 'Imekamilika' : status === 'in-progress' ? 'Inaendelea' : 'Inasubiri'; const div = document.createElement('div'); div.className = `tracker-step ${status}`; div.onclick = () => cycleStepStatus(step.id); div.innerHTML = `<div class="step-icon"><i class="fas ${step.icon}"></i></div><div class="step-info"><div class="step-name">${step.name}</div><div class="step-status">${statusText}</div></div>`; container.appendChild(div); }); updateOverallProgress(); }
-        function cycleStepStatus(stepId) { const current = projectStatus[stepId] || 'pending'; if (current === 'pending') projectStatus[stepId] = 'in-progress'; else if (current === 'in-progress') projectStatus[stepId] = 'completed'; else projectStatus[stepId] = 'pending'; initProjectTracker(); }
+        function cycleStepStatus(stepId) { 
+            const current = projectStatus[stepId] || 'pending'; 
+            if (current === 'pending') projectStatus[stepId] = 'in-progress'; 
+            else if (current === 'in-progress') { 
+                projectStatus[stepId] = 'completed'; 
+                const stepName = constructionSteps.find(s => s.id === stepId).name;
+                addNotification('✅ Hatua Imekamilika', `Hongera! Umekamilisha hatua ya "${stepName}".`, 'success');
+            } 
+            else projectStatus[stepId] = 'pending'; 
+            initProjectTracker(); 
+        }
         function updateOverallProgress() { const total = constructionSteps.length; const completed = Object.values(projectStatus).filter(s => s === 'completed').length; const percentage = Math.round((completed / total) * 100); document.getElementById('overallProgressText').innerText = percentage + '%'; document.getElementById('overallProgressBar').style.width = percentage + '%'; }
         initProjectTracker();
 
         // 9. SHOPPING LIST
         function toggleShoppingItem(checkbox) { const item = checkbox.closest('.shopping-item'); if (checkbox.checked) item.classList.add('completed'); else item.classList.remove('completed'); }
 
-        // 10. DAILY REPORTS
+        // 10. DAILY REPORTS & NOTIFICATION TRIGGER
         let dailyReports = JSON.parse(localStorage.getItem('smartUjenzi_dailyReports')) || [];
         document.getElementById('reportDate').valueAsDate = new Date();
-        function addDailyReport() { const date = document.getElementById('reportDate').value, cost = parseFloat(document.getElementById('reportCost').value) || 0, work = document.getElementById('reportWork').value.trim(), notes = document.getElementById('reportNotes').value.trim(); if (!date || !work) return alert('Jaza tarehe na kazi!'); dailyReports.unshift({ id: Date.now(), date, cost, work, notes }); localStorage.setItem('smartUjenzi_dailyReports', JSON.stringify(dailyReports)); document.getElementById('reportCost').value = ''; document.getElementById('reportWork').value = ''; document.getElementById('reportNotes').value = ''; renderDailyReports(); alert('✅ Ripoti imehifadhiwa!'); }
+        function addDailyReport() { 
+            const date = document.getElementById('reportDate').value, cost = parseFloat(document.getElementById('reportCost').value) || 0, work = document.getElementById('reportWork').value.trim(), notes = document.getElementById('reportNotes').value.trim(); 
+            if (!date || !work) return alert('Jaza tarehe na kazi!'); 
+            dailyReports.unshift({ id: Date.now(), date, cost, work, notes }); 
+            localStorage.setItem('smartUjenzi_dailyReports', JSON.stringify(dailyReports)); 
+            document.getElementById('reportCost').value = ''; document.getElementById('reportWork').value = ''; document.getElementById('reportNotes').value = ''; 
+            renderDailyReports(); 
+            addNotification('📅 Ripoti Imehifadhiwa', `Ripoti ya ${new Date(date).toLocaleDateString('sw-TZ')} imehifadhiwa.`, 'info');
+        }
         function deleteDailyReport(id) { if(confirm('Futa ripoti?')) { dailyReports = dailyReports.filter(r => r.id !== id); localStorage.setItem('smartUjenzi_dailyReports', JSON.stringify(dailyReports)); renderDailyReports(); } }
         function renderDailyReports() { const listContainer = document.getElementById('dailyReportsList'), totalContainer = document.getElementById('totalDailyCostContainer'), totalDisplay = document.getElementById('totalDailyCostDisplay'); listContainer.innerHTML = ''; let totalCost = 0; if (dailyReports.length === 0) { listContainer.innerHTML = '<p style="text-align: center; color: var(--text-tertiary); padding: 20px;">Hakuna ripoti bado.</p>'; totalContainer.classList.add('hidden'); return; } dailyReports.forEach(report => { totalCost += report.cost; const formattedDate = new Date(report.date).toLocaleDateString('sw-TZ', { year: 'numeric', month: 'long', day: 'numeric' }); const div = document.createElement('div'); div.className = 'report-item'; div.innerHTML = `<div class="report-header"><span class="report-date"><i class="far fa-calendar-alt"></i> ${formattedDate}</span><span class="report-cost">TZS ${report.cost.toLocaleString()}</span></div><div class="report-details"><strong>🔨 Kazi:</strong> ${report.work}${report.notes ? `<br><strong>⚠️ Maelezo:</strong> ${report.notes}` : ''}</div><div class="report-actions"><button class="btn-delete" onclick="deleteDailyReport(${report.id})"><i class="fas fa-trash"></i> Futa</button></div>`; listContainer.appendChild(div); }); totalDisplay.innerText = 'TZS ' + totalCost.toLocaleString(); totalContainer.classList.remove('hidden'); }
         renderDailyReports();
 
-        // 11. DOCUMENT VAULT (CLOUD LINKS) - ID IMEWEKWA TAYARI
+        // 11. DOCUMENT VAULT & NOTIFICATION TRIGGER
         async function addDocumentLink() {
             const title = document.getElementById('docTitle').value.trim(), url = document.getElementById('docUrl').value.trim(), type = document.getElementById('docType').value;
             const user = firebaseAuth.currentUser;
@@ -528,7 +584,7 @@
             if (!url.startsWith('http')) return alert('❌ Link si sahihi.');
             try {
                 await appwriteDatabases.createDocument(DB_ID, DOCS_COLLECTION_ID, Appwrite.ID.unique(), { docTitle: title, docUrl: url, docType: type, userId: user.uid });
-                alert('✅ Link imehifadhiwa!');
+                addNotification('📁 Nyaraka Mpya', `Link ya "${title}" imehifadhiwa kwenye vault.`, 'info');
                 document.getElementById('docTitle').value = ''; document.getElementById('docUrl').value = '';
                 loadDocuments();
             } catch (error) { alert('❌ Imeshindwa: ' + error.message); }
@@ -548,7 +604,100 @@
                 });
             } catch (error) { console.error(error); listContainer.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color: var(--danger-500);">Imeshindwa kupakia. Angalia Collection ID.</p>'; }
         }
-        async function deleteDocument(docId) { if (!confirm('Futa nyaraka?')) return; try { await appwriteDatabases.deleteDocument(DB_ID, DOCS_COLLECTION_ID, docId); alert('✅ Imefutwa!'); loadDocuments(); } catch (error) { alert('❌ Imeshindwa.'); } }
+        async function deleteDocument(docId) { if (!confirm('Futa nyaraka?')) return; try { await appwriteDatabases.deleteDocument(DB_ID, DOCS_COLLECTION_ID, docId); loadDocuments(); } catch (error) { alert('❌ Imeshindwa.'); } }
+
+        // ==========================================
+        // 12. ✅ PHASE 10: SMART NOTIFICATIONS SYSTEM
+        // ==========================================
+        let allNotifications = [];
+
+        async function addNotification(title, message, type) {
+            const user = firebaseAuth.currentUser;
+            if (!user) return;
+            try {
+                await appwriteDatabases.createDocument(DB_ID, NOTIFICATIONS_COL, Appwrite.ID.unique(), {
+                    userId: user.uid, title: title, message: message, type: type, isRead: false, createdAt: new Date().toISOString()
+                });
+                loadNotifications();
+            } catch (error) { console.error('Notification error:', error); }
+        }
+
+        async function loadNotifications() {
+            const user = firebaseAuth.currentUser;
+            if (!user) return;
+            try {
+                const response = await appwriteDatabases.listDocuments(DB_ID, NOTIFICATIONS_COL, [
+                    Appwrite.Query.equal('userId', user.uid),
+                    Appwrite.Query.orderDesc('$createdAt'),
+                    Appwrite.Query.limit(20)
+                ]);
+                allNotifications = response.documents;
+                renderNotifications();
+            } catch (error) { console.error('Load notif error:', error); }
+        }
+
+        function renderNotifications() {
+            const list = document.getElementById('notifList');
+            const badge = document.getElementById('notifBadge');
+            const unreadCount = allNotifications.filter(n => !n.isRead).length;
+
+            if (unreadCount > 0) {
+                badge.innerText = unreadCount > 9 ? '9+' : unreadCount;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+
+            if (allNotifications.length === 0) {
+                list.innerHTML = '<div class="notif-empty">Hakuna arifa mpya. Endelea na ujenzi! 🏗️</div>';
+                return;
+            }
+
+            list.innerHTML = allNotifications.map(notif => {
+                const time = new Date(notif.createdAt).toLocaleTimeString('sw-TZ', { hour: '2-digit', minute: '2-digit' });
+                const iconClass = notif.type === 'warning' ? 'warning' : notif.type === 'success' ? 'success' : 'info';
+                const icon = notif.type === 'warning' ? 'fa-exclamation-triangle' : notif.type === 'success' ? 'fa-check-circle' : 'fa-info-circle';
+                
+                return `
+                    <div class="notif-item ${!notif.isRead ? 'unread' : ''}">
+                        <div class="notif-icon ${iconClass}"><i class="fas ${icon}"></i></div>
+                        <div class="notif-content">
+                            <div class="notif-title">${notif.title}</div>
+                            <div class="notif-msg">${notif.message}</div>
+                            <div class="notif-time">${time}</div>
+                        </div>
+                        <button class="notif-delete" onclick="deleteNotification('${notif.$id}')"><i class="fas fa-times"></i></button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function deleteNotification(id) {
+            try {
+                await appwriteDatabases.deleteDocument(DB_ID, NOTIFICATIONS_COL, id);
+                loadNotifications();
+            } catch (error) { console.error(error); }
+        }
+
+        document.getElementById('clearAllNotifs').addEventListener('click', async () => {
+            if(!confirm('Futa arifa zote?')) return;
+            for (const notif of allNotifications) {
+                await appwriteDatabases.deleteDocument(DB_ID, NOTIFICATIONS_COL, notif.$id);
+            }
+            loadNotifications();
+        });
+
+        document.getElementById('notifBtn').addEventListener('click', () => {
+            const dropdown = document.getElementById('notifDropdown');
+            dropdown.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.querySelector('.notif-wrapper');
+            if (!wrapper.contains(e.target)) {
+                document.getElementById('notifDropdown').classList.remove('active');
+            }
+        });
     </script>
 </body>
 </html>
