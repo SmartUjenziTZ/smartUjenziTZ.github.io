@@ -233,15 +233,27 @@
             const roofArea = floorArea * (RT === 'hip' ? 1.5 : RT === 'flat' ? 1.05 : 1.3);
             const foundVol = perim * CONSTANTS.FOUND_D * CONSTANTS.FOUND_W * SF;
             
-            const mats = [
-                { n: 'Tofali', s: 'Kuta', q: Math.ceil(netWall * CONSTANTS.BRICKS_PER_M2 * WF), u: 'vipande', p: parseFloat(els.priceBrick.value) },
-                { n: 'Saruji', s: 'Msingi/Kuta', q: Math.ceil((netWall * CONSTANTS.CEMENT_MORTAR_PER_M2 + netWall*2 * CONSTANTS.CEMENT_PLASTER_PER_M2) * WF), u: 'mifuko', p: parseFloat(els.priceCement.value) },
-                { n: 'Bati', s: 'Paa', q: Math.ceil((roofArea / CONSTANTS.BATI_COV) * WF), u: 'vipande', p: parseFloat(els.priceBati.value) },
-                { n: 'Mchanga', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.SAND_PER_M3 + floorArea*0.15)/5) * WF), u: 'matori', p: parseFloat(els.priceSand.value) },
-                { n: 'Kokoto', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.AGG_PER_M3 + floorArea*0.12)/5) * WF), u: 'matori', p: parseFloat(els.priceAggregate.value) },
-                { n: 'Nondo', s: 'Sakafu', q: Math.ceil((floorArea * CONSTANTS.STEEL_PER_M2 * WF * 1000)/74), u: 'nondo', p: parseFloat(els.priceSteel.value) },
-                { n: 'Mbao', s: 'Paa', q: Math.ceil(roofArea * CONSTANTS.TIMBER_PER_M2 * WF), u: 'vipande', p: parseFloat(els.priceTimber.value) }
-            ];
+           // ✅ 2027 UPGRADE: Angalia kama mtumiaji amewasha "Ujenzi wa Kijani"
+const isGreen = document.getElementById('greenBuildingToggle')?.checked || false;
+
+// Ikiwa Ujenzi wa Kijani umewashwa, punguza idadi ya matofali kwa 15%
+const wallMultiplier = isGreen ? 0.85 : 1.0;
+
+const mats = [
+    { 
+        n: isGreen ? 'Matofali Bonye (Interlocking)' : 'Tofali', 
+        s: 'Kuta', 
+        q: Math.ceil(netWall * CONSTANTS.BRICKS_PER_M2 * WF * wallMultiplier), 
+        u: 'vipande', 
+        p: parseFloat(els.priceBrick.value) 
+    },
+    { n: 'Saruji', s: 'Msingi/Kuta', q: Math.ceil((netWall * CONSTANTS.CEMENT_MORTAR_PER_M2 + netWall*2 * CONSTANTS.CEMENT_PLASTER_PER_M2) * WF), u: 'mifuko', p: parseFloat(els.priceCement.value) },
+    { n: 'Bati', s: 'Paa', q: Math.ceil((roofArea / CONSTANTS.BATI_COV) * WF), u: 'vipande', p: parseFloat(els.priceBati.value) },                        
+    { n: 'Mchanga', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.SAND_PER_M3 + floorArea*0.15)/5) * WF), u: 'matori', p: parseFloat(els.priceSand.value) },
+    { n: 'Kokoto', s: 'Msingi', q: Math.ceil(((foundVol * CONSTANTS.AGG_PER_M3 + floorArea*0.12)/5) * WF), u: 'matori', p: parseFloat(els.priceAggregate.value) },
+    { n: 'Nondo', s: 'Sakafu', q: Math.ceil((floorArea * CONSTANTS.STEEL_PER_M2 * WF * 1000)/74), u: 'nondo', p: parseFloat(els.priceSteel.value) },
+    { n: 'Mbao', s: 'Paa', q: Math.ceil(roofArea * CONSTANTS.TIMBER_PER_M2 * WF), u: 'vipande', p: parseFloat(els.priceTimber.value) }
+];
 
             let total = 0; els.materialsBody.innerHTML = '';
             mats.forEach(m => { const t = m.q * m.p; total += t; els.materialsBody.innerHTML += `<tr><td>${m.n}</td><td>${m.s}</td><td>${m.q} ${m.u}</td><td>${m.p.toLocaleString()}</td><td>${t.toLocaleString()}</td></tr>`; });
@@ -288,14 +300,22 @@
                 });
                 msgDiv.innerText = '✅ Imesajiliwa! Subiri admin...'; btn.classList.add('hidden');
                 
-                pollingInterval = setInterval(async () => {
-                    try {
-                        const res = await appwriteDatabases.listDocuments(DB_ID, PAYMENTS_COL, [Appwrite.Query.equal('transaction_id', txId)]);
-                        if(res.documents[0]?.status === 'VERIFIED') {
-                            clearInterval(pollingInterval); msgDiv.innerText = '🎉 Yamethibitishwa!'; document.getElementById('downloadVerifiedPdfBtn').classList.remove('hidden');
-                        }
-                    } catch(e) {}
-                }, 5000);
+               // ✅ 2027 UPGRADE: Appwrite Realtime Subscription (Badala ya polling)
+msgDiv.innerText = '⏳ Tunasubiri uthibitisho wa malipo...';
+msgDiv.style.color = '#d97706';
+
+const unsubscribe = appwriteClient.subscribe(
+    `databases.${DB_ID}.collections.${PAYMENTS_COL}.documents`,
+    response => {
+        if (response.payload.transaction_id === txId && response.payload.status === 'VERIFIED') {
+            msgDiv.innerText = '🎉 Yamethibitishwa! Malipo yamepokelewa.';
+            msgDiv.style.color = 'green';
+            const pdfBtn = document.getElementById('downloadVerifiedPdfBtn');
+            if(pdfBtn) pdfBtn.classList.remove('hidden');
+            unsubscribe(); // Simamisha kusikiliza baada ya kufanikiwa
+        }
+    }
+);
             } catch (error) { msgDiv.innerText = 'Imeshindwa!'; btn.disabled = false; btn.innerHTML = 'Thibitisha'; }
         }
 
