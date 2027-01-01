@@ -214,3 +214,39 @@ function loadFromLocal(key) {
 console.log('%c🏗️ Smart Ujenzi TZ', 'font-size: 24px; font-weight: bold; color: #10b981;');
 console.log('%cPremium Construction Calculator Platform (2027 Edition)', 'font-size: 14px; color: #64748b;');
 console.log('%cImetengenezwa kwa ❤️ kwa ajili ya Watanzania wanaojienga.', 'font-size: 12px; color: #94a3b8;');
+// ==========================================
+// ✅ 2027 UPGRADE: Modular Calculation Engine
+// ==========================================
+function calculateConstructionCost(inputs) {
+    const { length, width, rooms, soilFactor, roofType, wastage, isGreen, prices } = inputs;
+    
+    const H = 2.7; // Urefu wa kawaida wa ukuta
+    const floorArea = length * width;
+    const perim = 2 * (length + width);
+    const netWall = (perim * H * (1 + rooms * 0.12)) * 0.85; // 0.85 ni kwa ajili ya milango na madirisha
+    
+    const roofArea = floorArea * (roofType === 'hip' ? 1.5 : roofType === 'flat' ? 1.05 : 1.3);
+    const foundVol = perim * 0.9 * 0.6 * soilFactor;
+    
+    // Green building inapunguza gharama za ukuta ~15%
+    const wallMultiplier = isGreen ? 0.85 : 1.0; 
+    const wf = 1 + (wastage / 100);
+
+    return [
+        { name: isGreen ? 'Matofali Bonye (Interlocking)' : 'Tofali la Kawaida', section: 'Kuta', qty: Math.ceil(netWall * 52 * wf * wallMultiplier), unit: 'vipande', price: prices.brick },
+        { name: 'Saruji', section: 'Msingi/Kuta', qty: Math.ceil((netWall * 0.22 + netWall * 2 * 0.15) * wf), unit: 'mifuko', price: prices.cement },
+        { name: 'Mchanga', section: 'Msingi/Kuta', qty: Math.ceil((foundVol * 1.4 + netWall * 0.015) * wf), unit: 'm³', price: prices.sand },
+        { name: 'Chuma', section: 'Msingi/Kuta', qty: Math.ceil(floorArea * 0.012 * wf), unit: 'kg', price: prices.steel }
+    ];
+}
+
+// ==========================================
+// ✅ 2027 UPGRADE: Register Service Worker
+// ==========================================
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+            .then(reg => console.log('✅ Service Worker registered:', reg.scope))
+            .catch(err => console.log('❌ Service Worker registration failed:', err));
+    });
+}
