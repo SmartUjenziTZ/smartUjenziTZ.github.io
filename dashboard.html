@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Ujenzi TZ</title>
+    <meta name="description" content="Simamia miradi yako ya ujenzi, angalia history ya makadirio, na kupakua ripoti.">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Appwrite SDK & PDF -->
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    
+    <!-- CSS & JS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Dashboard Specific Styles */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all var(--transition-base);
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-300);
+        }
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .stat-icon.blue { background: rgba(59,130,246,0.1); color: var(--accent-500); }
+        .stat-icon.green { background: rgba(16,185,129,0.1); color: var(--primary-600); }
+        .stat-icon.orange { background: rgba(245,158,11,0.1); color: var(--warning-500); }
+        
+        .stat-info h4 { font-size: 0.875rem; color: var(--text-tertiary); font-weight: 500; margin-bottom: 4px; }
+        .stat-info p { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); }
+
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .project-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all var(--transition-base);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-300);
+        }
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        .project-title { font-size: 1.125rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+        .project-date { font-size: 0.8125rem; color: var(--text-tertiary); }
+        .project-status {
+            padding: 4px 10px;
+            background: var(--primary-50);
+            color: var(--primary-700);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        [data-theme="dark"] .project-status { background: rgba(16,185,129,0.1); color: var(--primary-400); }
+        
+        .project-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .detail-item span { display: block; font-size: 0.75rem; color: var(--text-tertiary); margin-bottom: 2px; }
+        .detail-item strong { font-size: 0.9375rem; color: var(--text-primary); }
+        
+        .project-cost {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-600);
+            margin-bottom: 20px;
+            font-family: var(--font-display);
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .project-actions .btn { flex: 1; padding: 8px 12px; font-size: 0.8125rem; }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            border: 2px dashed var(--border-color);
+        }
+        .empty-state i { font-size: 4rem; color: var(--text-tertiary); margin-bottom: 20px; opacity: 0.5; }
+        .empty-state h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--text-primary); }
+        .empty-state p { color: var(--text-secondary); margin-bottom: 25px; max-width: 400px; margin-left: auto; margin-right: auto; }
+
+        /* Loading Skeleton */
+        .skeleton-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            height: 280px;
+        }
+        .skeleton-line { height: 16px; background: var(--bg-tertiary); border-radius: 4px; margin-bottom: 12px; }
+        .skeleton-line.short { width: 40%; }
+        .skeleton-line.medium { width: 70%; }
+    </style>
+</head>
+<body>
+        <!-- ========================================== -->
+    <!-- 🍪 COOKIE CONSENT BANNER -->
+    <!-- ========================================== -->
+    <div id="cookie-banner" style="position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 600px; margin: 0 auto; background: var(--bg-primary, #ffffff); border: 1px solid var(--border-color, #e2e8f0); border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); z-index: 9999; display: none; align-items: center; gap: 15px; flex-wrap: wrap; font-family: 'Inter', sans-serif;">
+        <div style="flex: 1; min-width: 250px;">
+            <h4 style="margin: 0 0 5px 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; color: var(--text-primary, #0f172a);"><i class="fas fa-cookie-bite" style="color: #f59e0b;"></i> Tunatumia Cookies</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary, #64748b); margin: 0; line-height: 1.5;">Tunatumia cookies ili kuboresha uzoefu wako na kukumbuka mapendeleo yako (kama Dark Mode). Kwa kubofya "Kubali", unakubali <a href="cookies.html" style="color: #059669; text-decoration: underline;">Sera yetu ya Cookies</a>.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button id="decline-cookies" style="padding: 8px 16px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f1f5f9; color: #475569; font-weight: 600; cursor: pointer; font-size: 0.875rem;">Kataa</button>
+            <button id="accept-cookies" style="padding: 8px 16px; border-radius: 8px; border: none; background: #10b981; color: white; font-weight: 600; cursor: pointer; font-size: 0.875rem;">Kubali</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const banner = document.getElementById('cookie-banner');
+            const acceptBtn = document.getElementById('accept-cookies');
+            const declineBtn = document.getElementById('decline-cookies');
+
+            // Angalia kama mtumiaji tayari amechagua
+            if (!localStorage.getItem('cookieConsent')) {
+                banner.style.display = 'flex';
+            }
+
+            acceptBtn.addEventListener('click', function() {
+                localStorage.setItem('cookieConsent', 'accepted');
+                banner.style.display = 'none';
+            });
+
+            declineBtn.addEventListener('click', function() {
+                localStorage.setItem('cookieConsent', 'declined');
+                banner.style.display = 'none';
+            });
+        });
+    </script>
+    <!-- ========================================== -->
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-logo"><i class="fas fa-hard-hat"></i></div>
+        <div class="loader-bar"></div>
+        <div class="loader-text">INAPAKIA DASHBOARD...</div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon"><i class="fas fa-hard-hat"></i></div>
+                <span>Smart Ujenzi TZ</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Nyumbani</a></li>
+                <li><a href="kokotoa.html" class="nav-link">Kokotoa</a></li>
+                <li><a href="dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="mwongozo.html" class="nav-link">Mwongozo</a></li>
+                <li><a href="kuhusu.html" class="nav-link">Kuhusu</a></li>
+                <li><a href="wasiliana.html" class="nav-link">Wasiliana</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-icon btn-secondary" id="themeToggle" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                <a href="auth.html" class="btn btn-primary btn-sm hidden-mobile">Ingia</a>
+    <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN DASHBOARD -->
+    <main class="section">
+        <div class="container">
+            
+            <!-- Page Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h1 style="font-size: 2rem; margin-bottom: 5px;">Dashboard Yangu <span style="font-size: 1.5rem;">👋</span></h1>
+                    <p style="color: var(--text-secondary);">Simamia miradi yako ya ujenzi na makadirio yote hapa.</p>
+                </div>
+                <a href="kokotoa.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Mradi Mpya
+                </a>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-folder-open"></i></div>
+                    <div class="stat-info">
+                        <h4>Jumla ya Miradi</h4>
+                        <p id="statTotalProjects">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-coins"></i></div>
+                    <div class="stat-info">
+                        <h4>Thamani ya Makadirio</h4>
+                        <p id="statTotalValue">TZS 0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-info">
+                        <h4>Wastani wa Gharama</h4>
+                        <p id="statAvgCost">TZS 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="projects-header">
+                <h2 style="font-size: 1.5rem;">Miradi Yangu Iliyohifadhiwa</h2>
+                <button class="btn btn-ghost btn-sm" id="refreshBtn"><i class="fas fa-sync-alt"></i> Refresh</button>
+            </div>
+
+            <div class="features-grid" id="projectsContainer" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+                <!-- Skeleton Loading (Will be replaced by JS) -->
+                <div class="skeleton-card"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div><div class="skeleton-line" style="margin-top: 30px;"></div><div class="skeleton-line"></div></div>
+                <div class="skeleton-card"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div><div class="skeleton-line" style="margin-top: 30px;"></div><div class="skeleton-line"></div></div>
+                <div class="skeleton-card"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div><div class="skeleton-line" style="margin-top: 30px;"></div><div class="skeleton-line"></div></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+        <!-- ========================================== -->
+    <!-- 🦶 PREMIUM FOOTER (TZelimuHub Style) -->
+    <!-- ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-hard-hat" style="color: var(--primary-500);"></i> Smart Ujenzi TZ</h3>
+                    <p>Tunawasaidia Watanzania kujenga nyumba zao kwa ujasiri, bajeti sahihi, na vifaa bora. Zana ya kisasa kwa mjenzi wa leo.</p>
+                    <div class="footer-social">
+                        <a href="https://wa.me/255671441699" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="index.html">Nyumbani</a></li>
+                        <li><a href="kokotoa.html">Kokotoa</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="mwongozo.html">Mwongozo</a></li>
+                        <li><a href="kuhusu.html">Kuhusu Sisi</a></li>
+                        <li><a href="wasiliana.html">Wasiliana Nasi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Rasilimali</h4>
+                    <ul>
+                        <li><a href="msaada.html">Msaada (Help)</a></li>
+                        <li><a href="bei.html">Bei za Vifaa</a></li>
+                        <li><a href="faq.html">Maswali (FAQ)</a></li>
+                        <li><a href="mwongozo.html">Makala za Ujenzi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Kisheria</h4>
+                    <ul>
+                        <li><a href="faragha.html">Sera ya Faragha</a></li>
+                        <li><a href="masharti.html">Masharti ya Matumizi</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="cookies.html">Sera ya Cookies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Wasiliana</h4>
+                    <ul>
+                        <li><i class="fas fa-phone" style="color: var(--primary-500); margin-right: 8px;"></i> +255 671 441 699</li>
+                        <li><i class="fas fa-envelope" style="color: var(--primary-500); margin-right: 8px;"></i> info@smartujenzitz.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="color: var(--primary-500); margin-right: 8px;"></i> Dar es Salaam, Tanzania</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Ujenzi TZ. Haki zote zimehifadhiwa. Imetengenezwa kwa ❤️ Tanzania.</p>
+                <div class="footer-legal">
+                    <a href="faragha.html">Faragha</a>
+                    <a href="masharti.html">Masharti</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ========================================== -->
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- DASHBOARD LOGIC -->
+    <script src="script.js"></script>
+    <script>
+        // Dashboard Configuration
+        const DB_ID = '6b3410b2002cee747ee4';
+        const COLLECTION_ESTIMATES = '6b341455001c527556e2';
+
+        // Load Projects from Appwrite
+        async function loadProjects() {
+            const container = document.getElementById('projectsContainer');
+            
+            // Show skeletons
+            container.innerHTML = `
+                <div class="skeleton-card"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div><div class="skeleton-line" style="margin-top: 30px;"></div><div class="skeleton-line"></div></div>
+                <div class="skeleton-card"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div><div class="skeleton-line" style="margin-top: 30px;"></div><div class="skeleton-line"></div></div>
+                <div class="skeleton-card"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div><div class="skeleton-line" style="margin-top: 30px;"></div><div class="skeleton-line"></div></div>
+            `;
+
+            try {
+                // Check if Appwrite is initialized
+                if (typeof databases === 'undefined') {
+                    throw new Error('Appwrite haijaunganishwa');
+                }
+
+                // Fetch documents
+                const response = await databases.listDocuments(DB_ID, COLLECTION_ESTIMATES);
+                const projects = response.documents;
+
+                // Update Stats
+                document.getElementById('statTotalProjects').innerText = projects.length;
+                const totalValue = projects.reduce((sum, p) => sum + (p.totalCost || 0), 0);
+                document.getElementById('statTotalValue').innerText = 'TZS ' + totalValue.toLocaleString();
+                const avgCost = projects.length > 0 ? Math.round(totalValue / projects.length) : 0;
+                document.getElementById('statAvgCost').innerText = 'TZS ' + avgCost.toLocaleString();
+
+                // Render Projects
+                if (projects.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <i class="fas fa-folder-open"></i>
+                            <h3>Hakuna Miradi Iliyohifadhiwa</h3>
+                            <p>Bonyeza kitufe cha "Mradi Mpya" hapa juu kuanza kukokotoa na kuhifadhi makadirio yako ya kwanza ya ujenzi.</p>
+                            <a href="kokotoa.html" class="btn btn-primary"><i class="fas fa-calculator"></i> Anza Kukokotoa</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = '';
+                projects.forEach(project => {
+                    const date = new Date(project.createdAt).toLocaleDateString('sw-TZ', { year: 'numeric', month: 'short', day: 'numeric' });
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+                    card.innerHTML = `
+                        <div>
+                            <div class="project-header">
+                                <div>
+                                    <div class="project-title">${project.projectName || 'Mradi Bila Jina'}</div>
+                                    <div class="project-date"><i class="far fa-calendar-alt"></i> ${date}</div>
+                                </div>
+                                <span class="project-status">Imehifadhiwa</span>
+                            </div>
+                            <div class="project-details">
+                                <div class="detail-item"><span>Urefu</span><strong>${project.length || 0}m</strong></div>
+                                <div class="detail-item"><span>Upana</span><strong>${project.width || 0}m</strong></div>
+                                <div class="detail-item"><span>Vyumba</span><strong>${project.rooms || 0}</strong></div>
+                                <div class="detail-item"><span>Eneo</span><strong>${((project.length || 0) * (project.width || 0)).toFixed(1)}m²</strong></div>
+                            </div>
+                            <div class="project-cost">TZS ${(project.totalCost || 0).toLocaleString()}</div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="viewProject('${project.projectName || 'Mradi'}', ${(project.totalCost || 0)})">
+                                <i class="fas fa-eye"></i> Angalia
+                            </button>
+                            <button class="btn btn-primary btn-sm" onclick="downloadProjectPDF('${project.projectName || 'Mradi'}', ${(project.totalCost || 0)})">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-ghost btn-sm" style="color: var(--danger-500);" onclick="deleteProject('${project.$id}', '${project.projectName || 'Mradi'}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Error loading projects:', error);
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1; border-color: var(--danger-500);">
+                        <i class="fas fa-exclamation-triangle" style="color: var(--danger-500);"></i>
+                        <h3>Imeshindwa Kupakia Data</h3>
+                        <p>Hakuna ruhusa ya kusoma data au Appwrite haijaunganishwa vizuri. Tafadhali angalia console ya browser kwa maelezo zaidi.</p>
+                        <button class="btn btn-secondary" onclick="loadProjects()"><i class="fas fa-redo"></i> Jaribu Tena</button>
+                    </div>
+                `;
+            }
+        }
+
+        // Action Functions
+        function viewProject(name, cost) {
+            showToast(`Unatazama: ${name} (TZS ${cost.toLocaleString()})`, 'info');
+            // In future: Open a detailed modal or page
+        }
+
+        function downloadProjectPDF(name, cost) {
+            showToast(`Inapakua PDF ya ${name}...`, 'info');
+            // Simple PDF generation for demo
+            const element = document.createElement('div');
+            element.style.padding = '40px';
+            element.style.fontFamily = 'Arial, sans-serif';
+            element.innerHTML = `
+                <h1 style="color: #10b981;">Smart Ujenzi TZ</h1>
+                <h2>Ripoti ya Mradi: ${name}</h2>
+                <hr>
+                <p><strong>Tarehe:</strong> ${new Date().toLocaleDateString('sw-TZ')}</p>
+                <p><strong>Jumla ya Makadirio:</strong> TZS ${cost.toLocaleString()}</p>
+                <p style="margin-top: 30px; font-size: 12px; color: #666;">Hii ni ripoti ya mwongozo. Tafadhali thibitisha na mhandisi mtaalamu.</p>
+            `;
+            document.body.appendChild(element);
+            html2pdf().from(element).save(`${name}_Ripoti.pdf`).then(() => {
+                document.body.removeChild(element);
+                showToast('PDF imepakuliwa!', 'success');
+            });
+        }
+
+        async function deleteProject(id, name) {
+            if (!confirm(`Je, una uhakika unataka kufuta mradi "${name}"? Hatua hii haiwezi kutenduliwa.`)) return;
+            
+            try {
+                if (typeof databases !== 'undefined') {
+                    await databases.deleteDocument(DB_ID, COLLECTION_ESTIMATES, id);
+                    showToast('Mradi umefutwa!', 'success');
+                    loadProjects(); // Reload list
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                showToast('Imeshindwa kufuta mradi. Angalia ruhusa za Appwrite.', 'error');
+            }
+        }
+
+        // Initialize
+        document.getElementById('refreshBtn').addEventListener('click', loadProjects);
+        window.addEventListener('load', () => {
+            // Wait for preloader to finish slightly before fetching
+            setTimeout(loadProjects, 1000);
+        });
+    </script>
+</body>
+</html>

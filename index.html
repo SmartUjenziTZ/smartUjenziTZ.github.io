@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Ujenzi TZ - Kikokotoo cha Kisasa cha Ujenzi Tanzania</title>
+    <meta name="description" content="Kikokotoo cha kisasa zaidi cha kukadiria vifaa na gharama za ujenzi nchini Tanzania. Usahihi wa 95.5%. Jenga kwa ujasiri.">
+    <meta name="keywords" content="ujenzi Tanzania, BOQ, gharama za ujenzi, kikokotoo, Smart Ujenzi, makadirio ya ujenzi">
+        <!-- SEO & Social Sharing -->
+    <meta name="author" content="Smart Ujenzi TZ">
+    <meta property="og:title" content="Smart Ujenzi TZ - Kikokotoo cha Ujenzi">
+    <meta property="og:description" content="Pata makadirio sahihi ya vifaa na gharama za ujenzi kwa sekunde 30. Usahihi wa 95.5%.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/10b981/ffffff?text=Smart+Ujenzi+TZ">
+    <meta property="og:url" content="https://smartujenzitz.github.io/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#10b981">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Appwrite SDK (For future dashboard integration) -->
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    
+    <!-- CSS & JS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <!-- ========================================== -->
+    <!-- 🍪 COOKIE CONSENT BANNER -->
+    <!-- ========================================== -->
+    <div id="cookie-banner" style="position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 600px; margin: 0 auto; background: var(--bg-primary, #ffffff); border: 1px solid var(--border-color, #e2e8f0); border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); z-index: 9999; display: none; align-items: center; gap: 15px; flex-wrap: wrap; font-family: 'Inter', sans-serif;">
+        <div style="flex: 1; min-width: 250px;">
+            <h4 style="margin: 0 0 5px 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; color: var(--text-primary, #0f172a);"><i class="fas fa-cookie-bite" style="color: #f59e0b;"></i> Tunatumia Cookies</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary, #64748b); margin: 0; line-height: 1.5;">Tunatumia cookies ili kuboresha uzoefu wako na kukumbuka mapendeleo yako (kama Dark Mode). Kwa kubofya "Kubali", unakubali <a href="cookies.html" style="color: #059669; text-decoration: underline;">Sera yetu ya Cookies</a>.</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button id="decline-cookies" style="padding: 8px 16px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f1f5f9; color: #475569; font-weight: 600; cursor: pointer; font-size: 0.875rem;">Kataa</button>
+            <button id="accept-cookies" style="padding: 8px 16px; border-radius: 8px; border: none; background: #10b981; color: white; font-weight: 600; cursor: pointer; font-size: 0.875rem;">Kubali</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const banner = document.getElementById('cookie-banner');
+            const acceptBtn = document.getElementById('accept-cookies');
+            const declineBtn = document.getElementById('decline-cookies');
+
+            // Angalia kama mtumiaji tayari amechagua
+            if (!localStorage.getItem('cookieConsent')) {
+                banner.style.display = 'flex';
+            }
+
+            acceptBtn.addEventListener('click', function() {
+                localStorage.setItem('cookieConsent', 'accepted');
+                banner.style.display = 'none';
+            });
+
+            declineBtn.addEventListener('click', function() {
+                localStorage.setItem('cookieConsent', 'declined');
+                banner.style.display = 'none';
+            });
+        });
+    </script>
+    <!-- ========================================== -->
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-logo"><i class="fas fa-hard-hat"></i></div>
+        <div class="loader-bar"></div>
+        <div class="loader-text">SMART UJENZI TZ</div>
+    </div>
+     <nav class="navbar" style="background: var(--surface, #fff); border-bottom: 1px solid var(--border, #e5e7eb); padding: 12px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+        <div class="container nav-container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <a href="index.html" class="nav-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--text-1, #111);">
+                <div style="width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #10b981, #059669); color: #fff; display: flex; align-items: center; justify-content: center;"><i class="fas fa-hard-hat"></i></div>
+                SmartUjenzi<span style="color: #10b981;">TZ</span>
+            </a>
+            
+            <ul class="nav-menu" style="display: flex; gap: 20px; list-style: none; margin: 0; padding: 0;">
+                <li><a href="index.html" class="nav-link" style="text-decoration: none; color: var(--text-2, #6b7280); font-weight: 500;">Nyumbani</a></li>
+                <li><a href="kokotoa.html" class="nav-link" style="text-decoration: none; color: var(--text-2, #6b7280); font-weight: 500;">Kokotoa</a></li>
+                <li><a href="dashboard.html" class="nav-link" style="text-decoration: none; color: var(--text-2, #6b7280); font-weight: 500;">Dashboard</a></li>
+                <li><a href="mwongozo.html" class="nav-link" style="text-decoration: none; color: var(--text-2, #6b7280); font-weight: 500;">Mwongozo</a></li>
+            </ul>
+
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 15px;">
+                <!-- Hapa ndipo picha ya profile itaonekana (Google Style) -->
+                <div id="authContainer" style="display: flex; align-items: center; gap: 10px;">
+                    <a href="auth.html" class="btn btn-primary" style="padding: 8px 18px; border-radius: 8px; background: #10b981; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem;">Ingia</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Firebase Auth Script kwa Navbar -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4",
+            authDomain: "smart-ujenzi-tz.firebaseapp.com",
+            projectId: "smart-ujenzi-tz",
+            storageBucket: "smart-ujenzi-tz.firebasestorage.app",
+            messagingSenderId: "550445075208",
+            appId: "1:550445075208:web:3d4293749d6dd594b47abd"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        const appwriteClient = new Appwrite.Client().setEndpoint('https://nyc.cloud.appwrite.io/v1').setProject('6b34109300049b0b8dc1');
+        const storage = new Appwrite.Storage(appwriteClient);
+        const db = new Appwrite.Databases(appwriteClient);
+
+        auth.onAuthStateChanged(async (user) => {
+            const container = document.getElementById('authContainer');
+            if (user) {
+                // User amelogin - Onyesha picha yake (Google style)
+                let avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email)}&background=10b981&color=fff`;
+                
+                // Tafuta picha halisi kwenye Appwrite
+                try {
+                    const doc = await db.getDocument('6b3410b2002cee747ee4', '6b368dd5001351e2ebdb', user.uid);
+                    if (doc.avatarFileId) avatarUrl = storage.getFileView('6b368d2a00380f09ae46', doc.avatarFileId);
+                } catch(e) {}
+
+                container.innerHTML = `
+                    <a href="profile.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <img src="${avatarUrl}" alt="Profile" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #e5e7eb; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-1, #111);">${user.displayName || 'Profaili'}</span>
+                    </a>
+                    <button onclick="logoutUser()" style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1.1rem;" title="Toka"><i class="fas fa-sign-out-alt"></i></button>
+                `;
+            } else {
+                // Hajalogin - Onyesha kitufe cha Ingia
+                container.innerHTML = `<a href="auth.html" class="btn btn-primary" style="padding: 8px 18px; border-radius: 8px; background: #10b981; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem;">Ingia</a>`;
+            }
+        });
+
+        async function logoutUser() { 
+            await auth.signOut(); 
+            localStorage.removeItem('smartUjenzi_auth'); 
+            window.location.reload(); 
+        }
+    </script>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                <span>🇹🇿 Imetengenezwa kwa Watanzania</span>
+            </div>
+            
+            <h1>Jenga Kwa <span class="gradient-text">Ujasiri</span> na Hesabu Sahihi 95.5%</h1>
+            
+            <p class="hero-description">
+                Kikokotoo cha kisasa zaidi kinachokupa makadirio ya vifaa na gharama za ujenzi 
+                kwa usahihi wa hali ya juu. Sahau kukisia - pata hesabu za kitaalamu kwa sekunde 30.
+            </p>
+            
+            <div class="hero-cta">
+                <a href="kokotoa.html" class="btn btn-primary btn-lg">
+                    <i class="fas fa-calculator"></i> Anza Kukokotoa Bure
+                </a>
+                <a href="mwongozo.html" class="btn btn-outline btn-lg">
+                    <i class="fas fa-book-open"></i> Soma Mwongozo
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">500+</div>
+                    <div class="hero-stat-label">Nyumba Zilizokokotolewa</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">95.5%</div>
+                    <div class="hero-stat-label">Usahihi wa Hesabu</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">30s</div>
+                    <div class="hero-stat-label">Muda wa Kukokotoa</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">24/7</div>
+                    <div class="hero-stat-label">Inapatikana Siku Zote</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Vipengele Vikuu</span>
+                <h2 class="section-title">Kwa Nini <span class="text-gradient">Smart Ujenzi TZ?</span></h2>
+                <p class="section-description">Tumejenga zana bora zaidi kwa ajili ya mjenzi wa kisasa wa Tanzania.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Usahihi wa 95.5%</h3>
+                    <p>Tunatumia kanuni za TBS na kuzingatia aina ya udongo na mkoa wako kwa makadirio sahihi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>Ripoti za BOQ</h3>
+                    <p>Pata ripoti kamili ya PDF unayoweza kutoa kwa benki, mkandarasi, au duka la vifaa.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Salama & Faragha</h3>
+                    <p>Data yako inalindwa na sheria za faragha za kimataifa. Hatuuzi taarifa zako kwa mtu yeyote.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Msaada wa Fundi</h3>
+                    <p>Tunakuunganisha moja kwa moja na mafundi na wahandisi waaminifu wa ujenzi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-tags"></i></div>
+                    <h3>Bei za Soko</h3>
+                    <p>Tunakupa bei za wastani za vifaa vya ujenzi kulingana na mkoa wako nchini Tanzania.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Inafanya Kazi Popote</h3>
+                    <p>Tumia kwenye simu, tablet, au kompyuta. Inafanya kazi hata bila internet baada ya kuitazama.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Jinsi Inavyofanya Kazi</span>
+                <h2 class="section-title">Hatua <span class="text-gradient">3 Rahisi</span> Tu</h2>
+                <p class="section-description">Mchakato rahisi wa kupata makadirio yako ya ujenzi.</p>
+            </div>
+
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="feature-card" style="text-align: center;">
+                    <div class="feature-icon" style="margin: 0 auto 20px;"><i class="fas fa-ruler-combined"></i></div>
+                    <h3>1. Ingiza Vipimo</h3>
+                    <p>Jaza urefu, upana, idadi ya vyumba, na aina ya udongo wa kiwanja chako.</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <div class="feature-icon" style="margin: 0 auto 20px;"><i class="fas fa-calculator"></i></div>
+                    <h3>2. Pata Hesabu</h3>
+                    <p>Mfumo utakuhesabia vifaa vyote na gharama kwa usahihi wa 95.5%.</p>
+                </div>
+                <div class="feature-card" style="text-align: center;">
+                    <div class="feature-icon" style="margin: 0 auto 20px;"><i class="fas fa-download"></i></div>
+                    <h3>3. Pakua Ripoti</h3>
+                    <p>Pakua ripoti ya PDF au uwasiliane na fundi wetu wa ujenzi moja kwa moja.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ushuhuda</span>
+                <h2 class="section-title">Watu <span class="text-gradient">Wanasema Nini</span></h2>
+                <p class="section-description">Maoni ya watumiaji wetu wa Smart Ujenzi TZ.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div style="color: #f59e0b; margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"Nimeokoa milioni 2 kwa sababu ya makadirio sahihi ya Smart Ujenzi TZ. Sasa najua ni vifaa vingapi ninahitaji kabla ya kuanza!"</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 45px; height: 45px; background: var(--primary-100); color: var(--primary-700); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">JM</div>
+                        <div>
+                            <strong style="display: block;">John Mwalimu</strong>
+                            <span style="font-size: 0.875rem; color: var(--text-tertiary);">Mjenzi, Dar es Salaam</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div style="color: #f59e0b; margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"Rahisi sana kutumia! Nilipata makadirio yangu kwa sekunde 30. Sasa ninaweza kupanga bajeti yangu vizuri sana."</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 45px; height: 45px; background: var(--accent-500); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">MK</div>
+                        <div>
+                            <strong style="display: block;">Mary Kimaro</strong>
+                            <span style="font-size: 0.875rem; color: var(--text-tertiary);">Mwananchi, Arusha</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div style="color: #f59e0b; margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; margin-bottom: 20px;">"Kama mhandisi, ninapenda usahihi wa hesabu hizi. Ni zana nzuri sana kwa Watanzania wanaojienga nyumba."</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 45px; height: 45px; background: var(--neutral-700); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">AJ</div>
+                        <div>
+                            <strong style="display: block;">Ali Juma</strong>
+                            <span style="font-size: 0.875rem; color: var(--text-tertiary);">Mhandisi, Dodoma</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="card" style="background: var(--gradient-hero); color: white; text-align: center; padding: 60px 40px; position: relative; overflow: hidden;">
+                <div style="position: relative; z-index: 2;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Tayari Kupata Makadirio Yako?</h2>
+                    <p style="font-size: 1.125rem; opacity: 0.9; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">Anza kukokotoa sasa - ni bure kabisa na inachukua sekunde 30 tu! Jenga nyumba yako kwa ujasiri na bajeti sahihi.</p>
+                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <a href="kokotoa.html" class="btn btn-primary btn-lg" style="background: white; color: var(--primary-700);">
+                            <i class="fas fa-rocket"></i> Anza Kukokotoa Sasa
+                        </a>
+                        <a href="https://wa.me/255671441699" target="_blank" class="btn btn-outline btn-lg" style="color: white; border-color: rgba(255,255,255,0.4);">
+                            <i class="fab fa-whatsapp"></i> Wasiliana Nasi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+                <!-- ========================================== -->
+    <!-- 🦶 PREMIUM FOOTER (TZelimuHub Style) -->
+    <!-- ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-hard-hat" style="color: var(--primary-500);"></i> Smart Ujenzi TZ</h3>
+                    <p>Tunawasaidia Watanzania kujenga nyumba zao kwa ujasiri, bajeti sahihi, na vifaa bora. Zana ya kisasa kwa mjenzi wa leo.</p>
+                    <div class="footer-social">
+                        <a href="https://wa.me/255671441699" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="index.html">Nyumbani</a></li>
+                        <li><a href="kokotoa.html">Kokotoa</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="mwongozo.html">Mwongozo</a></li>
+                        <li><a href="kuhusu.html">Kuhusu Sisi</a></li>
+                        <li><a href="wasiliana.html">Wasiliana Nasi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Rasilimali</h4>
+                    <ul>
+                        <li><a href="msaada.html">Msaada (Help)</a></li>
+                        <li><a href="bei.html">Bei za Vifaa</a></li>
+                        <li><a href="faq.html">Maswali (FAQ)</a></li>
+                        <li><a href="mwongozo.html">Makala za Ujenzi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Kisheria</h4>
+                    <ul>
+                        <li><a href="faragha.html">Sera ya Faragha</a></li>
+                        <li><a href="masharti.html">Masharti ya Matumizi</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="cookies.html">Sera ya Cookies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Wasiliana</h4>
+                    <ul>
+                        <li><i class="fas fa-phone" style="color: var(--primary-500); margin-right: 8px;"></i> +255 671 441 699</li>
+                        <li><i class="fas fa-envelope" style="color: var(--primary-500); margin-right: 8px;"></i> info@smartujenzitz.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="color: var(--primary-500); margin-right: 8px;"></i> Dar es Salaam, Tanzania</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Smart Ujenzi TZ. Haki zote zimehifadhiwa. Imetengenezwa kwa ❤️ Tanzania.</p>
+                <div class="footer-legal">
+                    <a href="faragha.html">Faragha</a>
+                    <a href="masharti.html">Masharti</a>
+                    <a href="disclaimer.html">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- ========================================== -->
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/255671441699?text=Habari%2C%20ninahitaji%20msaada%20kuhusu%20Smart%20Ujenzi%20TZ." target="_blank" class="floating-whatsapp" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
