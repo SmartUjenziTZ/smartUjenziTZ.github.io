@@ -3,13 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Smart Ujenzi TZ</title>
+    <title>Dashboard - Smart Ujenzi TZ 2027</title>
     <meta name="description" content="Simamia miradi yako ya ujenzi, angalia history ya makadirio, na kupakua ripoti.">
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     
     <!-- Appwrite SDK & PDF -->
     <script src="https://cdn.jsdelivr.net/npm/appwrite@13.0.0"></script>
@@ -147,16 +151,49 @@
         .skeleton-line { height: 16px; background: var(--bg-tertiary); border-radius: 4px; margin-bottom: 12px; }
         .skeleton-line.short { width: 40%; }
         .skeleton-line.medium { width: 70%; }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            padding: 14px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toast.success { background: #10b981; }
+        .toast.error { background: #ef4444; }
+        .toast.info { background: #3b82f6; }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
     </style>
 </head>
 <body>
-        <!-- ========================================== -->
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ========================================== -->
     <!-- 🍪 COOKIE CONSENT BANNER -->
     <!-- ========================================== -->
     <div id="cookie-banner" style="position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 600px; margin: 0 auto; background: var(--bg-primary, #ffffff); border: 1px solid var(--border-color, #e2e8f0); border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); z-index: 9999; display: none; align-items: center; gap: 15px; flex-wrap: wrap; font-family: 'Inter', sans-serif;">
         <div style="flex: 1; min-width: 250px;">
             <h4 style="margin: 0 0 5px 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; color: var(--text-primary, #0f172a);"><i class="fas fa-cookie-bite" style="color: #f59e0b;"></i> Tunatumia Cookies</h4>
-            <p style="font-size: 0.85rem; color: var(--text-secondary, #64748b); margin: 0; line-height: 1.5;">Tunatumia cookies ili kuboresha uzoefu wako na kukumbuka mapendeleo yako (kama Dark Mode). Kwa kubofya "Kubali", unakubali <a href="cookies.html" style="color: #059669; text-decoration: underline;">Sera yetu ya Cookies</a>.</p>
+            <p style="font-size: 0.85rem; color: var(--text-secondary, #64748b); margin: 0; line-height: 1.5;">Tunatumia cookies ili kuboresha uzoefu wako. Kwa kubofya "Kubali", unakubali <a href="cookies.html" style="color: #059669; text-decoration: underline;">Sera yetu ya Cookies</a>.</p>
         </div>
         <div style="display: flex; gap: 10px;">
             <button id="decline-cookies" style="padding: 8px 16px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f1f5f9; color: #475569; font-weight: 600; cursor: pointer; font-size: 0.875rem;">Kataa</button>
@@ -170,7 +207,6 @@
             const acceptBtn = document.getElementById('accept-cookies');
             const declineBtn = document.getElementById('decline-cookies');
 
-            // Angalia kama mtumiaji tayari amechagua
             if (!localStorage.getItem('cookieConsent')) {
                 banner.style.display = 'flex';
             }
@@ -186,7 +222,6 @@
             });
         });
     </script>
-    <!-- ========================================== -->
 
     <!-- PRELOADER -->
     <div id="preloader">
@@ -195,7 +230,7 @@
         <div class="loader-text">INAPAKIA DASHBOARD...</div>
     </div>
 
-    <!-- NAVIGATION -->
+    <!-- ✅ 2027 UPGRADE: NAVIGATION (Imerekebishwa - Hakuna mobileToggle mara 2) -->
     <nav class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="nav-logo">
@@ -211,11 +246,12 @@
                 <li><a href="wasiliana.html" class="nav-link">Wasiliana</a></li>
             </ul>
             <div class="nav-actions">
+                <!-- ✅ 2027 UPGRADE: Auth Container (User Profile + Logout) -->
+                <div id="authContainer" style="display: flex; align-items: center; gap: 10px;">
+                    <a href="auth.html" class="btn btn-primary btn-sm">Ingia</a>
+                </div>
                 <button class="btn btn-icon btn-secondary" id="themeToggle" aria-label="Toggle Theme"><i class="fas fa-moon"></i></button>
                 <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
-                <a href="auth.html" class="btn btn-primary btn-sm hidden-mobile">Ingia</a>
-    <button class="btn btn-icon btn-secondary nav-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
-</div>
             </div>
         </div>
     </nav>
@@ -267,7 +303,7 @@
             </div>
 
             <div class="features-grid" id="projectsContainer" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
-                <!-- Skeleton Loading (Will be replaced by JS) -->
+                <!-- Skeleton Loading -->
                 <div class="skeleton-card"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div><div class="skeleton-line" style="margin-top: 30px;"></div><div class="skeleton-line"></div></div>
                 <div class="skeleton-card"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div><div class="skeleton-line" style="margin-top: 30px;"></div><div class="skeleton-line"></div></div>
                 <div class="skeleton-card"><div class="skeleton-line medium"></div><div class="skeleton-line short"></div><div class="skeleton-line" style="margin-top: 30px;"></div><div class="skeleton-line"></div></div>
@@ -277,9 +313,6 @@
     </main>
 
     <!-- FOOTER -->
-        <!-- ========================================== -->
-    <!-- 🦶 PREMIUM FOOTER (TZelimuHub Style) -->
-    <!-- ========================================== -->
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
@@ -333,7 +366,8 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Smart Ujenzi TZ. Haki zote zimehifadhiwa. Imetengenezwa kwa ❤️ Tanzania.</p>
+                <!-- ✅ 2027 UPGRADE: Copyright Updated -->
+                <p>&copy; 2027 Smart Ujenzi TZ. Haki zote zimehifadhiwa. Imetengenezwa kwa ❤️ Tanzania.</p>
                 <div class="footer-legal">
                     <a href="faragha.html">Faragha</a>
                     <a href="masharti.html">Masharti</a>
@@ -342,20 +376,91 @@
             </div>
         </div>
     </footer>
-    <!-- ========================================== -->
 
     <!-- FLOATING WHATSAPP -->
     <a href="https://wa.me/255671441699" target="_blank" class="floating-whatsapp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
-    <!-- DASHBOARD LOGIC -->
+    <!-- ✅ 2027 UPGRADE: DASHBOARD LOGIC (Firebase Auth + User Filtering + Toast) -->
     <script src="script.js"></script>
     <script>
-        // Dashboard Configuration
+        // ==========================================
+        // 1. FIREBASE INIT
+        // ==========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4",
+            authDomain: "smart-ujenzi-tz.firebaseapp.com",
+            projectId: "smart-ujenzi-tz",
+            storageBucket: "smart-ujenzi-tz.firebasestorage.app",
+            messagingSenderId: "550445075208",
+            appId: "1:550445075208:web:3d4293749d6dd594b47abd"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const firebaseAuth = firebase.auth();
+
+        // ==========================================
+        // 2. APPWRITE INIT
+        // ==========================================
+        const appwriteClient = new Appwrite.Client()
+            .setEndpoint('https://nyc.cloud.appwrite.io/v1')
+            .setProject('6b34109300049b0b8dc1');
+        const databases = new Appwrite.Databases(appwriteClient);
         const DB_ID = '6b3410b2002cee747ee4';
         const COLLECTION_ESTIMATES = '6b341455001c527556e2';
 
-        // Load Projects from Appwrite
-        async function loadProjects() {
+        // ==========================================
+        // 3. TOAST NOTIFICATION SYSTEM
+        // ==========================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+            toast.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i> ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==========================================
+        // 4. AUTH CHECK - Lazima user alog-in kwanza!
+        // ==========================================
+        firebaseAuth.onAuthStateChanged((user) => {
+            const authContainer = document.getElementById('authContainer');
+            if (user) {
+                // User amelogin - onyesha picha na jina
+                const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email)}&background=10b981&color=fff`;
+                authContainer.innerHTML = `
+                    <a href="profile.html" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <img src="${avatarUrl}" alt="Profile" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #e5e7eb;">
+                        <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-primary);">${user.displayName || 'Profaili'}</span>
+                    </a>
+                    <button onclick="logoutUser()" style="background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1rem;" title="Toka"><i class="fas fa-sign-out-alt"></i></button>
+                `;
+                // Pakia miradi ya user huyu tu
+                loadProjects(user.uid);
+            } else {
+                // Hajalogin - rudisha kwenye login
+                authContainer.innerHTML = `<a href="auth.html" class="btn btn-primary btn-sm">Ingia</a>`;
+                showToast('Tafadhali ingia kwanza ili kuona dashboard yako.', 'info');
+                setTimeout(() => {
+                    window.location.replace('auth.html');
+                }, 1500);
+            }
+        });
+
+        async function logoutUser() { 
+            await firebaseAuth.signOut(); 
+            localStorage.removeItem('smartUjenzi_auth'); 
+            window.location.replace('auth.html'); 
+        }
+
+        // ==========================================
+        // 5. LOAD PROJECTS (Imefilter kwa userId)
+        // ==========================================
+        async function loadProjects(userId) {
             const container = document.getElementById('projectsContainer');
             
             // Show skeletons
@@ -366,13 +471,11 @@
             `;
 
             try {
-                // Check if Appwrite is initialized
-                if (typeof databases === 'undefined') {
-                    throw new Error('Appwrite haijaunganishwa');
-                }
-
-                // Fetch documents
-                const response = await databases.listDocuments(DB_ID, COLLECTION_ESTIMATES);
+                // ✅ 2027 UPGRADE: Filter by userId - kila mtu anaona miradi yake tu!
+                const response = await databases.listDocuments(DB_ID, COLLECTION_ESTIMATES, [
+                    Appwrite.Query.equal('userId', userId),
+                    Appwrite.Query.orderDesc('createdAt')
+                ]);
                 const projects = response.documents;
 
                 // Update Stats
@@ -424,7 +527,7 @@
                             <button class="btn btn-primary btn-sm" onclick="downloadProjectPDF('${project.projectName || 'Mradi'}', ${(project.totalCost || 0)})">
                                 <i class="fas fa-file-pdf"></i> PDF
                             </button>
-                            <button class="btn btn-ghost btn-sm" style="color: var(--danger-500);" onclick="deleteProject('${project.$id}', '${project.projectName || 'Mradi'}')">
+                            <button class="btn btn-ghost btn-sm" style="color: var(--danger-500, #ef4444);" onclick="deleteProject('${project.$id}', '${project.projectName || 'Mradi'}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -435,30 +538,30 @@
             } catch (error) {
                 console.error('Error loading projects:', error);
                 container.innerHTML = `
-                    <div class="empty-state" style="grid-column: 1 / -1; border-color: var(--danger-500);">
-                        <i class="fas fa-exclamation-triangle" style="color: var(--danger-500);"></i>
+                    <div class="empty-state" style="grid-column: 1 / -1; border-color: var(--danger-500, #ef4444);">
+                        <i class="fas fa-exclamation-triangle" style="color: var(--danger-500, #ef4444);"></i>
                         <h3>Imeshindwa Kupakia Data</h3>
-                        <p>Hakuna ruhusa ya kusoma data au Appwrite haijaunganishwa vizuri. Tafadhali angalia console ya browser kwa maelezo zaidi.</p>
-                        <button class="btn btn-secondary" onclick="loadProjects()"><i class="fas fa-redo"></i> Jaribu Tena</button>
+                        <p>${error.message || 'Hakuna ruhusa ya kusoma data. Tafadhali angalia console ya browser.'}</p>
+                        <button class="btn btn-secondary" onclick="location.reload()"><i class="fas fa-redo"></i> Jaribu Tena</button>
                     </div>
                 `;
             }
         }
 
-        // Action Functions
+        // ==========================================
+        // 6. ACTION FUNCTIONS
+        // ==========================================
         function viewProject(name, cost) {
             showToast(`Unatazama: ${name} (TZS ${cost.toLocaleString()})`, 'info');
-            // In future: Open a detailed modal or page
         }
 
         function downloadProjectPDF(name, cost) {
             showToast(`Inapakua PDF ya ${name}...`, 'info');
-            // Simple PDF generation for demo
             const element = document.createElement('div');
             element.style.padding = '40px';
             element.style.fontFamily = 'Arial, sans-serif';
             element.innerHTML = `
-                <h1 style="color: #10b981;">Smart Ujenzi TZ</h1>
+                <h1 style="color: #10b981;">Smart Ujenzi TZ 2027</h1>
                 <h2>Ripoti ya Mradi: ${name}</h2>
                 <hr>
                 <p><strong>Tarehe:</strong> ${new Date().toLocaleDateString('sw-TZ')}</p>
@@ -476,22 +579,50 @@
             if (!confirm(`Je, una uhakika unataka kufuta mradi "${name}"? Hatua hii haiwezi kutenduliwa.`)) return;
             
             try {
-                if (typeof databases !== 'undefined') {
-                    await databases.deleteDocument(DB_ID, COLLECTION_ESTIMATES, id);
-                    showToast('Mradi umefutwa!', 'success');
-                    loadProjects(); // Reload list
-                }
+                await databases.deleteDocument(DB_ID, COLLECTION_ESTIMATES, id);
+                showToast('Mradi umefutwa!', 'success');
+                // Reload - tutahitaji userId, tutatumia firebase currentUser
+                const user = firebaseAuth.currentUser;
+                if (user) loadProjects(user.uid);
             } catch (error) {
                 console.error('Delete error:', error);
-                showToast('Imeshindwa kufuta mradi. Angalia ruhusa za Appwrite.', 'error');
+                showToast('Imeshindwa kufuta mradi.', 'error');
             }
         }
 
-        // Initialize
-        document.getElementById('refreshBtn').addEventListener('click', loadProjects);
+        // ==========================================
+        // 7. EVENT LISTENERS
+        // ==========================================
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            const user = firebaseAuth.currentUser;
+            if (user) {
+                showToast('Inasasisha data...', 'info');
+                loadProjects(user.uid);
+            }
+        });
+
+        // Theme Toggle
+        document.getElementById('themeToggle')?.addEventListener('click', () => {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('themeToggle').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.body.setAttribute('data-theme', savedTheme);
+            document.getElementById('themeToggle').innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        }
+
+        // Preloader
         window.addEventListener('load', () => {
-            // Wait for preloader to finish slightly before fetching
-            setTimeout(loadProjects, 1000);
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.display = 'none'; }, 400);
+            }
         });
     </script>
 </body>
