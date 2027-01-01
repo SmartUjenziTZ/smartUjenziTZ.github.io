@@ -6,7 +6,7 @@
 // === 1. APWRITE CONFIGURATION (Msingi wa Database) ===
 // Tunatumia ID ulizonipa kwenye URLs zako za Appwrite
 const APPWRITE_CONFIG = {
-    endpoint: 'https://cloud.appwrite.io/v1',
+    endpoint: 'https://nyc.cloud.appwrite.io/v1',
     projectId: '6b34109300049b0b8dc1',
     databaseId: '6b3410b2002cee747ee4',
     collections: {

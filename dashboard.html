@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
+    <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Smart Ujenzi TZ 2027</title>
@@ -403,7 +404,7 @@
         const appwriteClient = new Appwrite.Client()
             .setEndpoint('https://nyc.cloud.appwrite.io/v1')
             .setProject('6b34109300049b0b8dc1');
-        const databases = new Appwrite.Databases(appwriteClient);
+        const dashboardDatabases = new Appwrite.Databases(appwriteClient);
         const DB_ID = '6b3410b2002cee747ee4';
         const COLLECTION_ESTIMATES = '6b341455001c527556e2';
 
@@ -457,6 +458,10 @@
             window.location.replace('auth.html'); 
         }
 
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>\"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[char]));
+        }
+
         // ==========================================
         // 5. LOAD PROJECTS (Imefilter kwa userId)
         // ==========================================
@@ -472,11 +477,20 @@
 
             try {
                 // ✅ 2027 UPGRADE: Filter by userId - kila mtu anaona miradi yake tu!
-                const response = await databases.listDocuments(DB_ID, COLLECTION_ESTIMATES, [
-                    Appwrite.Query.equal('userId', userId),
-                    Appwrite.Query.orderDesc('createdAt')
-                ]);
-                const projects = response.documents;
+                const projects = [];
+                const pageSize = 100;
+                let offset = 0;
+                let page;
+                do {
+                    page = await dashboardDatabases.listDocuments(DB_ID, COLLECTION_ESTIMATES, [
+                        Appwrite.Query.equal('userId', userId),
+                        Appwrite.Query.orderDesc('createdAt'),
+                        Appwrite.Query.limit(pageSize),
+                        Appwrite.Query.offset(offset)
+                    ]);
+                    projects.push(...page.documents);
+                    offset += page.documents.length;
+                } while (page.documents.length === pageSize);
 
                 // Update Stats
                 document.getElementById('statTotalProjects').innerText = projects.length;
@@ -507,7 +521,7 @@
                         <div>
                             <div class="project-header">
                                 <div>
-                                    <div class="project-title">${project.projectName || 'Mradi Bila Jina'}</div>
+                                    <div class="project-title">${escapeHtml(project.projectName || 'Mradi Bila Jina')}</div>
                                     <div class="project-date"><i class="far fa-calendar-alt"></i> ${date}</div>
                                 </div>
                                 <span class="project-status">Imehifadhiwa</span>
@@ -521,13 +535,13 @@
                             <div class="project-cost">TZS ${(project.totalCost || 0).toLocaleString()}</div>
                         </div>
                         <div class="project-actions">
-                            <button class="btn btn-secondary btn-sm" onclick="viewProject('${project.projectName || 'Mradi'}', ${(project.totalCost || 0)})">
+                            <button class="btn btn-secondary btn-sm" onclick="viewProject('Mradi', ${(project.totalCost || 0)})">
                                 <i class="fas fa-eye"></i> Angalia
                             </button>
-                            <button class="btn btn-primary btn-sm" onclick="downloadProjectPDF('${project.projectName || 'Mradi'}', ${(project.totalCost || 0)})">
+                            <button class="btn btn-primary btn-sm" onclick="downloadProjectPDF('Mradi', ${(project.totalCost || 0)})">
                                 <i class="fas fa-file-pdf"></i> PDF
                             </button>
-                            <button class="btn btn-ghost btn-sm" style="color: var(--danger-500, #ef4444);" onclick="deleteProject('${project.$id}', '${project.projectName || 'Mradi'}')">
+                            <button class="btn btn-ghost btn-sm" style="color: var(--danger-500, #ef4444);" onclick="deleteProject('${escapeHtml(project.$id)}', 'mradi huu')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -541,7 +555,7 @@
                     <div class="empty-state" style="grid-column: 1 / -1; border-color: var(--danger-500, #ef4444);">
                         <i class="fas fa-exclamation-triangle" style="color: var(--danger-500, #ef4444);"></i>
                         <h3>Imeshindwa Kupakia Data</h3>
-                        <p>${error.message || 'Hakuna ruhusa ya kusoma data. Tafadhali angalia console ya browser.'}</p>
+                        <p>${escapeHtml(error.message || 'Hakuna ruhusa ya kusoma data. Tafadhali angalia console ya browser.')}</p>
                         <button class="btn btn-secondary" onclick="location.reload()"><i class="fas fa-redo"></i> Jaribu Tena</button>
                     </div>
                 `;

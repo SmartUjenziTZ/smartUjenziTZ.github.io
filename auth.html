@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
+    <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ingia / Jisajili - Smart Ujenzi TZ</title>
@@ -94,11 +95,11 @@
             </div>
             <div class="brand-content">
                 <h1>Estimate Your <span class="highlight">Building Materials</span></h1>
-                <p>Calculate exact quantities with 95.5% accuracy for your construction project.</p>
+                <p>Estimate building materials and review your project details in one convenient workspace.</p>
                 <div class="floating-stats">
-                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-cubes"></i></div><div class="stat-info"><div class="stat-label">Bricks</div><div class="stat-value">4,250 pcs</div></div></div>
-                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-grip-lines"></i></div><div class="stat-info"><div class="stat-label">Steel Rebars</div><div class="stat-value">185 bars</div></div></div>
-                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-label">Accuracy</div><div class="stat-value">99.2%</div></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-cubes"></i></div><div class="stat-info"><div class="stat-label">Bricks</div><div class="stat-value">Material estimates</div></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-grip-lines"></i></div><div class="stat-info"><div class="stat-label">Steel Rebars</div><div class="stat-value">Project planning</div></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-bullseye"></i></div><div class="stat-info"><div class="stat-label">Tools</div><div class="stat-value">Calculations & reports</div></div></div>
                 </div>
             </div>
             <div class="bottom-badge"><i class="fas fa-rocket"></i> 2027 Material Estimation Engine</div>
@@ -238,7 +239,7 @@
             } catch (error) {
                 let msg = error.message;
                 if (msg.includes('email-already-in-use')) msg = 'Email hii tayari imesajiliwa. Jaribu kuingia (Login).';
-                if (msg.includes('weak-password')) msg = 'Nenosiri ni dhaifu. Tumia herufi 6 au zaidi.';
+                if (msg.includes('weak-password')) msg = 'Nenosiri ni dhaifu. Tumia angalau herufi 8.';
                 showMessage('❌ ' + msg, 'error');
                 btn.disabled = false; btn.innerText = 'Create Account';
             }

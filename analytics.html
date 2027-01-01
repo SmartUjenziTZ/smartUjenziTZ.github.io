@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
+    <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analytics - Smart Ujenzi TZ</title>
@@ -285,12 +286,19 @@
 
         try {
             // Fetch all estimates for this user
-            const response = await db.listDocuments(DB_ID, ESTIMATES_COL, [
-                Appwrite.Query.equal('userId', currentUser.uid),
-                Appwrite.Query.limit(100)
-            ]);
-
-            const estimates = response.documents;
+            const estimates = [];
+            const pageSize = 100;
+            let offset = 0;
+            let page;
+            do {
+                page = await db.listDocuments(DB_ID, ESTIMATES_COL, [
+                    Appwrite.Query.equal('userId', currentUser.uid),
+                    Appwrite.Query.limit(pageSize),
+                    Appwrite.Query.offset(offset)
+                ]);
+                estimates.push(...page.documents);
+                offset += page.documents.length;
+            } while (page.documents.length === pageSize);
             updateStats(estimates);
             updateCharts(estimates);
             toast('✅ Data zimepakiwa!');
@@ -313,23 +321,25 @@
     }
 
     function updateCharts(estimates) {
-        // Group by month
+        // Group by month and year so January from different years is never merged.
         const monthlyData = {};
-        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        months.forEach(m => monthlyData[m] = { count: 0, cost: 0 });
-
         estimates.forEach(e => {
-            const date = new Date(e.createdAt || e.$createdAt);
-            const month = months[date.getMonth()];
-            if (monthlyData[month]) {
-                monthlyData[month].count++;
-                monthlyData[month].cost += (e.totalCost || 0);
-            }
+            const rawDate = e.createdAt || e.$createdAt;
+            const date = new Date(rawDate);
+            if (Number.isNaN(date.getTime())) return;
+            const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+            if (!monthlyData[key]) monthlyData[key] = { count: 0, cost: 0 };
+            monthlyData[key].count++;
+            monthlyData[key].cost += Number(e.totalCost) || 0;
         });
 
-        const monthLabels = months;
-        const projectCounts = monthLabels.map(m => monthlyData[m].count);
-        const costData = monthLabels.map(m => monthlyData[m].cost);
+        const monthKeys = Object.keys(monthlyData).sort();
+        const monthLabels = monthKeys.map(key => {
+            const [year, month] = key.split('-');
+            return new Date(Number(year), Number(month) - 1, 1).toLocaleDateString('sw-TZ', { month: 'short', year: '2-digit' });
+        });
+        const projectCounts = monthKeys.map(key => monthlyData[key].count);
+        const costData = monthKeys.map(key => monthlyData[key].cost);
 
         // Destroy old charts
         Object.values(charts).forEach(c => c.destroy());
@@ -414,13 +424,19 @@
             }
         });
 
-        // 4. Doughnut Chart (Cost Distribution)
+        // 4. Real cost distribution by project category (no fabricated sample values).
+        const costByType = {};
+        estimates.forEach(e => {
+            const type = e.roofType || e.projectName || 'Nyingine';
+            costByType[type] = (costByType[type] || 0) + (Number(e.totalCost) || 0);
+        });
+        const costEntries = Object.entries(costByType).filter(([, value]) => value > 0);
         charts.doughnut = new Chart(document.getElementById('doughnutChart'), {
             type: 'doughnut',
             data: {
-                labels: ['Msingi', 'Kuta', 'Paa', 'Sakafu', 'Nyingine'],
+                labels: costEntries.map(([label]) => label),
                 datasets: [{
-                    data: [30, 25, 20, 15, 10],
+                    data: costEntries.map(([, value]) => value),
                     backgroundColor: ['#10b981', '#6366f1', '#3b82f6', '#f59e0b', '#94a3b8']
                 }]
             },
@@ -434,7 +450,7 @@
         // 5. Horizontal Bar (Regions)
         const regions = {};
         estimates.forEach(e => {
-            const region = e.region || 'Dar es Salaam';
+            const region = e.region || 'Mkoa haujawekwa';
             regions[region] = (regions[region] || 0) + 1;
         });
 
