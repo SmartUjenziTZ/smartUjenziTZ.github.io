@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -271,8 +272,8 @@
                 </a>
             </div>
 
-            <!-- Stats Row -->
-            <div class="stats-grid">
+                     <!-- ✅ Advanced Analytics Stats & Charts -->
+            <div class="stats-grid" style="margin-bottom: 20px;">
                 <div class="stat-card">
                     <div class="stat-icon blue"><i class="fas fa-folder-open"></i></div>
                     <div class="stat-info">
@@ -292,6 +293,25 @@
                     <div class="stat-info">
                         <h4>Wastani wa Gharama</h4>
                         <p id="statAvgCost">TZS 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title"><i class="fas fa-chart-pie" style="color: var(--accent-500);"></i> Mgawanyo wa Gharama za Miradi</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="costBreakdownChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <span class="chart-title"><i class="fas fa-chart-bar" style="color: var(--primary-500);"></i> Miradi 5 ya Gharama Kubwa</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="topProjectsChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -484,6 +504,8 @@
                 document.getElementById('statTotalValue').innerText = 'TZS ' + totalValue.toLocaleString();
                 const avgCost = projects.length > 0 ? Math.round(totalValue / projects.length) : 0;
                 document.getElementById('statAvgCost').innerText = 'TZS ' + avgCost.toLocaleString();
+                                // ✅ 2027 UPGRADE: Update Analytics Charts
+                updateAnalyticsCharts(projects);
 
                 // Render Projects
                 if (projects.length === 0) {
@@ -624,6 +646,85 @@
                 setTimeout(() => { preloader.style.display = 'none'; }, 400);
             }
         });
+            // ✅ Advanced Analytics Charts Logic
+    let costChartInstance = null;
+    let topChartInstance = null;
+
+    function updateAnalyticsCharts(projects) {
+        // 1. Prepare Data
+        const labels = projects.map(p => p.projectName || 'Mradi Bila Jina');
+        const dataCosts = projects.map(p => p.totalCost || 0);
+        
+        // Colors for charts
+        const bgColors = [
+            'rgba(16, 185, 129, 0.8)', 'rgba(59, 130, 246, 0.8)', 'rgba(245, 158, 11, 0.8)', 
+            'rgba(239, 68, 68, 0.8)', 'rgba(139, 92, 246, 0.8)', 'rgba(236, 72, 153, 0.8)'
+        ];
+
+        // 2. Destroy old charts if they exist (to prevent overlapping)
+        if (costChartInstance) costChartInstance.destroy();
+        if (topChartInstance) topChartInstance.destroy();
+
+        // 3. Chart 1: Cost Breakdown (Doughnut)
+        const ctx1 = document.getElementById('costBreakdownChart').getContext('2d');
+        costChartInstance = new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: dataCosts,
+                    backgroundColor: bgColors,
+                    borderWidth: 2,
+                    borderColor: getComputedStyle(document.documentElement).getPropertyValue('--bg-primary').trim()
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim(), font: { size: 10 } } }
+                }
+            }
+        });
+
+        // 4. Chart 2: Top 5 Projects (Bar Chart)
+        // Sort projects by cost descending and take top 5
+        const sortedProjects = [...projects].sort((a, b) => (b.totalCost || 0) - (a.totalCost || 0)).slice(0, 5);
+        const topLabels = sortedProjects.map(p => p.projectName || 'Mradi');
+        const topData = sortedProjects.map(p => p.totalCost || 0);
+
+        const ctx2 = document.getElementById('topProjectsChart').getContext('2d');
+        topChartInstance = new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: topLabels,
+                datasets: [{
+                    label: 'Gharama (TZS)',
+                    data: topData,
+                    backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { 
+                        beginAtZero: true, 
+                        grid: { color: getComputedStyle(document.documentElement).getPropertyValue('--border-color').trim() },
+                        ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-tertiary').trim() }
+                    },
+                    x: { 
+                        grid: { display: false },
+                        ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--text-tertiary').trim(), font: { size: 10 } }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
     </script>
 </body>
 </html>
