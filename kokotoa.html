@@ -205,6 +205,22 @@
                 </div>
             </div>
         </div>
+           <!-- ✅ Smart Budget Tracker Results -->
+   <div id="budgetTrackerCard" class="card budget-card hidden" style="margin-top: 20px;">
+       <h3 style="margin-bottom: 10px;"><i class="fas fa-chart-pie" style="color: var(--accent-500);"></i> Hali ya Bajeti Yako</h3>
+       <div class="budget-status">
+           <div class="budget-header">
+               <span>Makadirio: <strong id="budgetEstDisplay">TZS 0</strong></span>
+               <span>Bajeti: <strong id="budgetSetDisplay">TZS 0</strong></span>
+           </div>
+           <div class="budget-bar-bg">
+               <div id="budgetBarFill" class="budget-bar-fill safe" style="width: 0%;"></div>
+           </div>
+           <div id="budgetMessage" class="budget-message safe">
+               <i class="fas fa-info-circle"></i> Ingiza bajeti yako hapo juu ili kupata tathmini.
+           </div>
+       </div>
+   </div>
                             <!-- ✅ Orodha ya Ununuzi (Shopping List) -->
                     <div class="card" style="margin-top: 20px; border-top: 4px solid var(--warning-500);">
                         <h3 style="margin-bottom: 10px;"><i class="fas fa-shopping-cart" style="color: var(--warning-500);"></i> Orodha ya Ununuzi</h3>
@@ -408,6 +424,43 @@
         overlay.style.display = 'none';
         els.resultsDashboard.classList.remove('hidden'); 
         els.resultsDashboard.scrollIntoView({behavior: 'smooth'});
+                // ✅ Smart Budget Tracker Logic
+        const myBudget = parseFloat(document.getElementById('myBudget').value) || 0;
+        const budgetCard = document.getElementById('budgetTrackerCard');
+        const budgetEstDisplay = document.getElementById('budgetEstDisplay');
+        const budgetSetDisplay = document.getElementById('budgetSetDisplay');
+        const budgetBarFill = document.getElementById('budgetBarFill');
+        const budgetMessage = document.getElementById('budgetMessage');
+
+        if (myBudget > 0) {
+            budgetCard.classList.remove('hidden');
+            budgetEstDisplay.innerText = 'TZS ' + grandTotal.toLocaleString();
+            budgetSetDisplay.innerText = 'TZS ' + myBudget.toLocaleString();
+            
+            const percentage = Math.min((grandTotal / myBudget) * 100, 100);
+            budgetBarFill.style.width = percentage + '%';
+            
+            // Reset classes
+            budgetBarFill.className = 'budget-bar-fill';
+            budgetMessage.className = 'budget-message';
+            
+            if (grandTotal <= myBudget * 0.8) {
+                budgetBarFill.classList.add('safe');
+                budgetMessage.classList.add('safe');
+                budgetMessage.innerHTML = `<i class="fas fa-check-circle"></i> Uko salama! Umetumia ${percentage.toFixed(1)}% tu ya bajeti yako.`;
+            } else if (grandTotal <= myBudget) {
+                budgetBarFill.classList.add('warning');
+                budgetMessage.classList.add('warning');
+                budgetMessage.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Uko karibu na kikomo! Umefikia ${percentage.toFixed(1)}% ya bajeti yako.`;
+            } else {
+                budgetBarFill.classList.add('danger');
+                budgetMessage.classList.add('danger');
+                const over = grandTotal - myBudget;
+                budgetMessage.innerHTML = `<i class="fas fa-times-circle"></i> Umepitisha bajeti kwa TZS ${over.toLocaleString()}! Tafadhali punguza vifaa au ongeza bajeti.`;
+            }
+        } else {
+            budgetCard.classList.add('hidden');
+        }
                 // ✅ Kuunda Orodha ya Ununuzi na Vitiki
         const shoppingListEl = document.getElementById('shoppingList');
         shoppingListEl.innerHTML = ''; // Safisha orodha ya zamani
