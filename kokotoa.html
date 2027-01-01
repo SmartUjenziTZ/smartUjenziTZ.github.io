@@ -221,6 +221,41 @@
            </div>
        </div>
    </div>
+                            <!-- ✅ Daily Construction Site Reports -->
+                    <div class="card" style="margin-top: 20px; border-top: 4px solid var(--primary-600);">
+                        <h3 style="margin-bottom: 10px;"><i class="fas fa-calendar-day" style="color: var(--primary-600);"></i> Ripoti za Kila Siku (Site Reports)</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 15px; font-size: 0.9rem;">Rekodi kazi zilizofanyika leo, vifaa vilivyotumika, na gharama za siku.</p>
+                        
+                        <form id="dailyReportForm" class="form-grid form-grid-2 daily-report-form">
+                            <div class="form-group">
+                                <label class="form-label">📅 Tarehe</label>
+                                <input type="date" id="reportDate" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">💰 Gharama za Leo (TZS)</label>
+                                <input type="number" id="reportCost" class="form-input" placeholder="0" min="0" required>
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label class="form-label">🔨 Kazi Zilizofanyika & Vifaa Vilivyotumika</label>
+                                <textarea id="reportWork" class="form-input" rows="3" placeholder="Mfano: Tumechimba mifereji ya msingi na kutumia mifuko 10 ya saruji..." required></textarea>
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label class="form-label">⚠️ Changamoto au Maelezo (Hiari)</label>
+                                <input type="text" id="reportNotes" class="form-input" placeholder="Mfano: Mvua imesababisha uchelewesho mdogo...">
+                            </div>
+                            <div style="grid-column: 1 / -1;">
+                                <button type="button" onclick="addDailyReport()" class="btn btn-primary btn-block"><i class="fas fa-save"></i> Hifadhi Ripoti ya Leo</button>
+                            </div>
+                        </form>
+
+                        <div id="dailyReportsList" class="report-list">
+                            <!-- Ripoti zitaonekana hapa -->
+                        </div>
+                        <div id="totalDailyCostContainer" class="total-daily-cost hidden">
+                            <span>Jumla ya Matumizi ya Site:</span>
+                            <span id="totalDailyCostDisplay">TZS 0</span>
+                        </div>
+                    </div>
                             <!-- ✅ Construction Project Tracker -->
                     <div class="card tracker-container" style="border-top: 4px solid var(--primary-500);">
                         <div class="tracker-header">
@@ -681,6 +716,93 @@
 
     // Anzisha Tracker ukurasa unapofunguka
     initProjectTracker();
+        // ✅ Daily Construction Site Reports Logic
+    let dailyReports = JSON.parse(localStorage.getItem('smartUjenzi_dailyReports')) || [];
+
+    // Set today's date automatically
+    document.getElementById('reportDate').valueAsDate = new Date();
+
+    function addDailyReport() {
+        const date = document.getElementById('reportDate').value;
+        const cost = parseFloat(document.getElementById('reportCost').value) || 0;
+        const work = document.getElementById('reportWork').value.trim();
+        const notes = document.getElementById('reportNotes').value.trim();
+
+        if (!date || !work) {
+            alert('Tafadhali jaza tarehe na kazi zilizofanyika!');
+            return;
+        }
+
+        const newReport = {
+            id: Date.now(),
+            date: date,
+            cost: cost,
+            work: work,
+            notes: notes
+        };
+
+        dailyReports.unshift(newReport); // Ongeza mwanzoni mwa orodha
+        localStorage.setItem('smartUjenzi_dailyReports', JSON.stringify(dailyReports));
+        
+        // Safisha fomu
+        document.getElementById('reportCost').value = '';
+        document.getElementById('reportWork').value = '';
+        document.getElementById('reportNotes').value = '';
+        
+        renderDailyReports();
+        alert('✅ Ripoti ya leo imehifadhiwa!');
+    }
+
+    function deleteDailyReport(id) {
+        if(confirm('Je, una uhakika unataka kufuta ripoti hii?')) {
+            dailyReports = dailyReports.filter(report => report.id !== id);
+            localStorage.setItem('smartUjenzi_dailyReports', JSON.stringify(dailyReports));
+            renderDailyReports();
+        }
+    }
+
+    function renderDailyReports() {
+        const listContainer = document.getElementById('dailyReportsList');
+        const totalContainer = document.getElementById('totalDailyCostContainer');
+        const totalDisplay = document.getElementById('totalDailyCostDisplay');
+        
+        listContainer.innerHTML = '';
+        let totalCost = 0;
+
+        if (dailyReports.length === 0) {
+            listContainer.innerHTML = '<p style="text-align: center; color: var(--text-tertiary); padding: 20px;">Hakuna ripoti zilizohifadhiwa bado. Anza kuandika ripoti ya leo!</p>';
+            totalContainer.classList.add('hidden');
+            return;
+        }
+
+        dailyReports.forEach(report => {
+            totalCost += report.cost;
+            const formattedDate = new Date(report.date).toLocaleDateString('sw-TZ', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            const div = document.createElement('div');
+            div.className = 'report-item';
+            div.innerHTML = `
+                <div class="report-header">
+                    <span class="report-date"><i class="far fa-calendar-alt"></i> ${formattedDate}</span>
+                    <span class="report-cost">TZS ${report.cost.toLocaleString()}</span>
+                </div>
+                <div class="report-details">
+                    <strong>🔨 Kazi:</strong> ${report.work}
+                    ${report.notes ? `<br><strong>⚠️ Maelezo:</strong> ${report.notes}` : ''}
+                </div>
+                <div class="report-actions">
+                    <button class="btn-delete" onclick="deleteDailyReport(${report.id})"><i class="fas fa-trash"></i> Futa</button>
+                </div>
+            `;
+            listContainer.appendChild(div);
+        });
+
+        totalDisplay.innerText = 'TZS ' + totalCost.toLocaleString();
+        totalContainer.classList.remove('hidden');
+    }
+
+    // Load reports on page load
+    renderDailyReports();
 </script>
 </body>
 </html>
