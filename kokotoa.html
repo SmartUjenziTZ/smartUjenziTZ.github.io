@@ -134,13 +134,10 @@
                 <p style="font-size: 0.85rem; color: var(--text-tertiary); margin: 0;">Namba ya Kulipia</p>
                 <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-600); margin: 5px 0;">0671 441 699</p>
             </div>
-            <div class="form-group">
-                <label class="form-label">Namba ya Muamala (Transaction ID)</label>
-                <input type="text" id="transactionId" class="form-input" placeholder="Mfano: RGH78K9P2M" style="text-transform: uppercase;">
+            <div id="paymentStatusMsg" style="text-align: center; margin-bottom: 15px; font-size: 0.9rem; line-height: 1.6;">
+                Mfumo wa uthibitishaji wa malipo bado haujaunganishwa. Usitume fedha wala kuingiza namba ya muamala kupitia ukurasa huu kwa sasa.
             </div>
-            <div id="paymentStatusMsg" style="text-align: center; margin-bottom: 15px; font-size: 0.9rem;"></div>
-            <button id="submitPaymentBtn" onclick="submitPayment()" class="btn btn-primary btn-block"><i class="fas fa-check-circle"></i> Thibitisha Malipo</button>
-            <button id="downloadVerifiedPdfBtn" onclick="downloadFinalPDF()" class="btn btn-success btn-block hidden" style="margin-top: 10px; background: #10b981; color: white;"><i class="fas fa-file-pdf"></i> Pakua Ripoti Kamili</button>
+            <a href="https://wa.me/255671441699?text=Habari%2C%20naomba%20taarifa%20kuhusu%20ripoti%20ya%20PDF%20ya%20Smart%20Ujenzi%20TZ." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block"><i class="fab fa-whatsapp"></i> Wasiliana nasi</a>
         </div>
     </div>
 
@@ -289,68 +286,18 @@
         });
 
         // ==========================================
-        // 7. PAYMENT LOGIC (na Realtime Subscription)
-        // ==========================================
-        let unsubscribeRealtime = null;
-
+        // 7. PAYMENT NOTICE
+        // Payment processing is not connected yet. Do not collect
+        // transaction IDs or display a success state without verification.
         function openPaymentModal() {
-            if(!currentResults) return alert('Kokotoa kwanza!');
+            if (!currentResults) return alert('Kokotoa kwanza!');
             document.getElementById('paymentModal').style.display = 'flex';
-            document.getElementById('paymentStatusMsg').innerText = '';
-            document.getElementById('downloadVerifiedPdfBtn').classList.add('hidden');
-            document.getElementById('submitPaymentBtn').classList.remove('hidden');
-            document.getElementById('transactionId').value = '';
         }
 
-        function closePaymentModal() { 
-            document.getElementById('paymentModal').style.display = 'none'; 
-            if (unsubscribeRealtime) { unsubscribeRealtime(); unsubscribeRealtime = null; }
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
         }
 
-        async function submitPayment() {
-            const txId = document.getElementById('transactionId').value.trim().toUpperCase();
-            const msgDiv = document.getElementById('paymentStatusMsg');
-            const btn = document.getElementById('submitPaymentBtn');
-            if(txId.length < 5) return msgDiv.innerText = 'Ingiza TX ID sahihi!';
-
-            btn.disabled = true; btn.innerHTML = 'Inasubiri...'; msgDiv.innerText = 'Tunasubiri uthibitisho...';
-            try {
-                const user = firebaseAuth.currentUser;
-                if(!user) return alert('Tafadhali login kwanza!');
-                await appwriteDatabases.createDocument(DB_ID, PAYMENTS_COL, Appwrite.ID.unique(), { 
-                    order_id: 'ORD-'+Date.now(), expected_amount: 3000, transaction_id: txId, status: 'PENDING', userId: user.uid, created_at: new Date().toISOString() 
-                });
-                btn.classList.add('hidden');
-                
-                // ✅ 2027 UPGRADE: Appwrite Realtime Subscription (Badala ya polling)
-                msgDiv.innerText = '⏳ Tunasubiri uthibitisho wa malipo...';
-                msgDiv.style.color = '#d97706';
-
-                unsubscribeRealtime = appwriteClient.subscribe(
-                    `databases.${DB_ID}.collections.${PAYMENTS_COL}.documents`,
-                    response => {
-                        if (response.payload && response.payload.transaction_id === txId && response.payload.status === 'VERIFIED') {
-                            msgDiv.innerText = '🎉 Yamethibitishwa! Malipo yamepokelewa.';
-                            msgDiv.style.color = 'green';
-                            const pdfBtn = document.getElementById('downloadVerifiedPdfBtn');
-                            if(pdfBtn) pdfBtn.classList.remove('hidden');
-                            unsubscribeRealtime();
-                            unsubscribeRealtime = null;
-                        }
-                    }
-                );
-            } catch (error) { msgDiv.innerText = 'Imeshindwa!'; btn.disabled = false; btn.innerHTML = 'Thibitisha'; }
-        }
-
-        function downloadFinalPDF() {
-            if(!currentResults) return;
-            const element = document.getElementById('resultsDashboard');
-            const opt = { margin: 10, filename: `BOQ_${currentResults.projectName}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
-            html2pdf().set(opt).from(element).save();
-            closePaymentModal();
-        }
-
-        // ==========================================
         // 8. THEME TOGGLE
         // ==========================================
         document.getElementById('themeToggle')?.addEventListener('click', () => {
