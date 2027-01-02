@@ -5,7 +5,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Ujenzi TZ - Kikokotoo cha Kisasa cha Ujenzi Tanzania 2027</title>
-    <meta name="description" content="Kikokotoo cha kisasa zaidi cha kukadiria vifaa na gharama za ujenzi nchini Tanzania. Usahihi wa 95.5%. Inafanya kazi offline.">
+    <meta name="description" content="Kikokotoo cha kisasa zaidi cha kukadiria vifaa na gharama za ujenzi nchini Tanzania. Usahihi wa 95.5%. Inafanya kazi offline. Ujenzi wa Kijani. Jenga kwa ujasiri.">
+    <meta name="keywords" content="ujenzi Tanzania, BOQ, gharama za ujenzi, kikokotoo, Smart Ujenzi, makadirio ya ujenzi, ujenzi wa kijani, offline calculator">
+    <meta name="author" content="Smart Ujenzi TZ">
+    
+    <!-- SEO & Social Sharing -->
+    <meta property="og:title" content="Smart Ujenzi TZ - Kikokotoo cha Ujenzi 2027">
+    <meta property="og:description" content="Pata makadirio sahihi ya vifaa na gharama za ujenzi kwa sekunde 30. Usahihi wa 95.5%. Inafanya kazi hata bila internet!">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/10b981/ffffff?text=Smart+Ujenzi+TZ+2027">
+    <meta property="og:url" content="https://smartujenzitz.github.io/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Smart Ujenzi">
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,9 +36,34 @@
     <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- ✅ PROFESSIONAL HERO & UI OVERRIDES -->
+    <!-- ✅ NOTIFICATION CSS (IMEKURUDISHWA - HII ILIPOSEMWAKUWA) -->
     <style>
-        /* Hero Section Professional Styling */
+        .notif-wrapper { position: relative; display: inline-block; }
+        .notif-badge { position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; font-size: 0.65rem; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; z-index: 10; }
+        .notif-dropdown { position: absolute; top: 120%; right: 0; width: 320px; max-width: 90vw; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 1000; display: none; flex-direction: column; max-height: 400px; overflow: hidden; }
+        .notif-dropdown.active { display: flex; animation: fade-in-up 0.2s ease-out; }
+        .notif-header { padding: 15px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: #0f172a; }
+        .notif-list { overflow-y: auto; flex: 1; }
+        .notif-item { padding: 12px 15px; border-bottom: 1px solid #e2e8f0; display: flex; gap: 12px; transition: background 0.2s; position: relative; }
+        .notif-item:hover { background: #f8fafc; }
+        .notif-item.unread { background: rgba(16, 185, 129, 0.03); }
+        .notif-item.unread::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #10b981; }
+        .notif-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; }
+        .notif-icon.success { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .notif-icon.warning { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+        .notif-icon.info { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+        .notif-content { flex: 1; min-width: 0; }
+        .notif-title { font-weight: 600; font-size: 0.875rem; color: #0f172a; margin-bottom: 2px; }
+        .notif-msg { font-size: 0.8rem; color: #475569; line-height: 1.4; }
+        .notif-time { font-size: 0.7rem; color: #94a3b8; margin-top: 4px; }
+        .notif-delete { background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 0.8rem; padding: 4px; }
+        .notif-delete:hover { color: #ef4444; }
+        .notif-empty { padding: 30px; text-align: center; color: #94a3b8; font-size: 0.9rem; }
+        @keyframes fade-in-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+
+    <!-- ✅ PROFESSIONAL HERO & UI STYLES -->
+    <style>
         .hero-pro {
             position: relative;
             min-height: 85vh;
@@ -31,7 +73,6 @@
             background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1920&auto=format&fit=crop');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed; /* Parallax effect */
             color: white;
             padding: 80px 20px;
         }
@@ -41,148 +82,44 @@
             background: linear-gradient(to bottom, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.7) 100%);
             z-index: 1;
         }
-        .hero-content-pro {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-            text-align: center;
-        }
+        .hero-content-pro { position: relative; z-index: 2; max-width: 900px; text-align: center; }
         .hero-badge-pro {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            margin-bottom: 24px;
-            color: #fbbf24; /* Amber color */
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 16px;
+            border-radius: 50px; font-size: 0.875rem; font-weight: 600;
+            margin-bottom: 24px; color: #fbbf24;
         }
         .hero-title-pro {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 24px;
-            letter-spacing: -0.02em;
+            font-family: 'Space Grotesk', sans-serif; font-size: 3.5rem;
+            font-weight: 800; line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.02em;
         }
-        .hero-title-pro span {
-            color: #10b981; /* Emerald green */
-        }
-        .hero-desc-pro {
-            font-size: 1.25rem;
-            color: rgba(255, 255, 255, 0.85);
-            line-height: 1.6;
-            margin-bottom: 40px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .hero-btns-pro {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 60px;
-        }
+        .hero-title-pro span { color: #10b981; }
+        .hero-desc-pro { font-size: 1.25rem; color: rgba(255,255,255,0.85); line-height: 1.6; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .hero-btns-pro { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 60px; }
         .btn-pro-primary {
-            background: #10b981;
-            color: white;
-            padding: 16px 32px;
-            border-radius: 8px;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            border: 2px solid #10b981;
+            background: #10b981; color: white; padding: 16px 32px; border-radius: 8px;
+            font-weight: 700; text-decoration: none; display: inline-flex; align-items: center;
+            gap: 10px; transition: all 0.3s ease; border: 2px solid #10b981;
         }
-        .btn-pro-primary:hover {
-            background: #059669;
-            border-color: #059669;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-        }
+        .btn-pro-primary:hover { background: #059669; border-color: #059669; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3); }
         .btn-pro-outline {
-            background: transparent;
-            color: white;
-            padding: 16px 32px;
-            border-radius: 8px;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: transparent; color: white; padding: 16px 32px; border-radius: 8px;
+            font-weight: 700; text-decoration: none; display: inline-flex; align-items: center;
+            gap: 10px; transition: all 0.3s ease; border: 2px solid rgba(255,255,255,0.3);
         }
-        .btn-pro-outline:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: white;
-        }
-        .hero-stats-pro {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 24px;
-            max-width: 800px;
-            margin: 0 auto;
-            padding-top: 40px;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-        }
-        .stat-item-pro {
-            text-align: center;
-        }
-        .stat-value-pro {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 2rem;
-            font-weight: 800;
-            color: #10b981;
-        }
-        .stat-label-pro {
-            font-size: 0.875rem;
-            color: rgba(255, 255, 255, 0.7);
-            margin-top: 4px;
-        }
-
-        /* Feature Cards Upgrade (No Emojis) */
-        .feature-card-pro {
-            background: white;
-            padding: 32px 24px;
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-        .feature-card-pro:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            border-color: #10b981;
-        }
-        .feature-icon-pro {
-            width: 64px;
-            height: 64px;
-            background: rgba(16, 185, 129, 0.1);
-            color: #10b981;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.75rem;
-            margin: 0 auto 20px;
-        }
-
-        /* Notification & Cookie fixes to match pro look */
-        .notif-icon { font-size: 1rem; }
+        .btn-pro-outline:hover { background: rgba(255,255,255,0.1); border-color: white; }
+        .hero-stats-pro { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; max-width: 800px; margin: 0 auto; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.15); }
+        .stat-item-pro { text-align: center; }
+        .stat-value-pro { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 800; color: #10b981; }
+        .stat-label-pro { font-size: 0.875rem; color: rgba(255,255,255,0.7); margin-top: 4px; }
+        .feature-card-pro { background: white; padding: 32px 24px; border-radius: 16px; border: 1px solid #e2e8f0; transition: all 0.3s ease; text-align: center; }
+        .feature-card-pro:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: #10b981; }
+        .feature-icon-pro { width: 64px; height: 64px; background: rgba(16, 185, 129, 0.1); color: #10b981; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto 20px; }
     </style>
 </head>
 <body>
-    <!-- ========================================== -->
-    <!-- 🍪 COOKIE CONSENT BANNER (Preserved) -->
-    <!-- ========================================== -->
+    <!-- COOKIE CONSENT BANNER -->
     <div id="cookie-banner" style="position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.15); z-index: 9999; display: none; align-items: center; gap: 15px; flex-wrap: wrap; font-family: 'Inter', sans-serif;">
         <div style="flex: 1; min-width: 250px;">
             <h4 style="margin: 0 0 5px 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; color: #0f172a;"><i class="fas fa-shield-alt" style="color: #10b981;"></i> Tunatumia Cookies</h4>
@@ -194,30 +131,30 @@
         </div>
     </div>
 
-    <!-- PRELOADER (Preserved) -->
+    <!-- PRELOADER -->
     <div id="preloader">
         <div class="loader-logo"><i class="fas fa-hard-hat"></i></div>
         <div class="loader-bar"></div>
         <div class="loader-text">SMART UJENZI TZ</div>
     </div>
 
-    <!-- NAVIGATION (Preserved Structure, Slight Style Polish) -->
+    <!-- NAVIGATION -->
     <nav class="navbar" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e5e7eb; padding: 12px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
         <div class="container nav-container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
             <a href="index.html" class="nav-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.3rem; color: #0f172a;">
-                <div style="width: 40px; height: 40px; border-radius: 10px; background: #10b981; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;"><i class="fas fa-building"></i></div>
+                <div style="width: 40px; height: 40px; border-radius: 10px; background: #10b981; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;"><i class="fas fa-building"></i></div>
                 SmartUjenzi<span style="color: #10b981;">TZ</span>
             </a>
             
             <ul class="nav-menu" style="display: flex; gap: 24px; list-style: none; margin: 0; padding: 0;">
                 <li><a href="index.html" class="nav-link" style="text-decoration: none; color: #0f172a; font-weight: 600;">Nyumbani</a></li>
-                <li><a href="kokotoa.html" class="nav-link" style="text-decoration: none; color: #64748b; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#0f172a'" onmouseout="this.style.color='#64748b'">Kokotoa</a></li>
-                <li><a href="dashboard.html" class="nav-link" style="text-decoration: none; color: #64748b; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#0f172a'" onmouseout="this.style.color='#64748b'">Dashboard</a></li>
-                <li><a href="kuhusu.html" style="text-decoration: none; color: #64748b; font-weight: 500; transition: color 0.2s;" onmouseover="this.style.color='#0f172a'" onmouseout="this.style.color='#64748b'">Kuhusu</a></li>
+                <li><a href="kokotoa.html" class="nav-link" style="text-decoration: none; color: #64748b; font-weight: 500;">Kokotoa</a></li>
+                <li><a href="dashboard.html" class="nav-link" style="text-decoration: none; color: #64748b; font-weight: 500;">Dashboard</a></li>
+                <li><a href="kuhusu.html" style="text-decoration: none; color: #64748b; font-weight: 500;">Kuhusu</a></li>
+                <li><a href="mwongozo.html" class="nav-link" style="text-decoration: none; color: #64748b; font-weight: 500;">Mwongozo</a></li>
             </ul>
 
             <div class="nav-actions" style="display: flex; align-items: center; gap: 15px;">
-                <!-- NOTIFICATION BELL (Preserved IDs) -->
                 <div class="notif-wrapper">
                     <button id="notifBtn" style="background: #f1f5f9; border: none; width: 42px; height: 42px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; transition: background 0.2s;" onmouseover="this.style.background='#e2e8f0'" onmouseout="this.style.background='#f1f5f9'">
                         <i class="fas fa-bell" style="color: #475569;"></i>
@@ -227,14 +164,13 @@
                         <div class="notif-header">
                             <span>Arifa Zako</span>
                             <button id="clearAllNotifs" style="background:none; border:none; color:#10b981; cursor:pointer; font-size:0.8rem; font-weight:600;">Futa Zote</button>
-        </div>
+                        </div>
                         <div id="notifList" class="notif-list">
                             <div class="notif-empty">Inapakia arifa...</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Auth Container (Preserved ID) -->
                 <div id="authContainer" style="display: flex; align-items: center; gap: 10px;">
                     <a href="auth.html" class="btn btn-primary" style="padding: 10px 20px; border-radius: 8px; background: #10b981; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.2s;" onmouseover="this.style.background='#059669'" onmouseout="this.style.background='#10b981'">Ingia</a>
                 </div>
@@ -242,7 +178,7 @@
         </div>
     </nav>
 
-    <!-- ✅ PROFESSIONAL HERO SECTION (Replaced Old Hero) -->
+    <!-- HERO SECTION -->
     <section class="hero-pro">
         <div class="hero-overlay"></div>
         <div class="container hero-content-pro">
@@ -289,7 +225,7 @@
         </div>
     </section>
 
-    <!-- ✅ 2027 UPGRADE: Bango la Vipengele Vipya (NO EMOJIS, PRO ICONS) -->
+    <!-- 2027 UPGRADE SECTION -->
     <section class="section" style="padding: 80px 0; background: #f8fafc;">
         <div class="container">
             <div style="text-align: center; margin-bottom: 40px;">
@@ -300,25 +236,21 @@
             </div>
             
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
-                <!-- Card 1 -->
                 <div class="feature-card-pro">
                     <div class="feature-icon-pro"><i class="fas fa-bolt"></i></div>
                     <h3 style="font-size: 1.2rem; margin-bottom: 12px; color: #0f172a; font-weight: 700;">Malipo ya Papo Hapo</h3>
                     <p style="color: #64748b; font-size: 0.95rem; margin: 0; line-height: 1.6;">Thibitisha malipo yako mara moja. Ripoti ya PDF inapatikana haraka bila kusubiri.</p>
                 </div>
-                <!-- Card 2 -->
                 <div class="feature-card-pro">
                     <div class="feature-icon-pro"><i class="fas fa-leaf"></i></div>
                     <h3 style="font-size: 1.2rem; margin-bottom: 12px; color: #0f172a; font-weight: 700;">Ujenzi wa Kijani</h3>
                     <p style="color: #64748b; font-size: 0.95rem; margin: 0; line-height: 1.6;">Chaguo jipya la matofali bonye (interlocking) linalopunguza gharama za ukuta hadi 15%.</p>
                 </div>
-                <!-- Card 3 -->
                 <div class="feature-card-pro">
                     <div class="feature-icon-pro"><i class="fas fa-wifi-slash"></i></div>
                     <h3 style="font-size: 1.2rem; margin-bottom: 12px; color: #0f172a; font-weight: 700;">Hata Bila Internet</h3>
                     <p style="color: #64748b; font-size: 0.95rem; margin: 0; line-height: 1.6;">Tovuti inafanya kazi offline. Kokotoa popote ulipo bila kutumia data ya simu.</p>
                 </div>
-                <!-- Card 4 -->
                 <div class="feature-card-pro">
                     <div class="feature-icon-pro"><i class="fas fa-mobile-screen-button"></i></div>
                     <h3 style="font-size: 1.2rem; margin-bottom: 12px; color: #0f172a; font-weight: 700;">Install kama App</h3>
@@ -328,16 +260,16 @@
         </div>
     </section>
 
-    <!-- FEATURES SECTION (Cleaned up, using existing classes but pro icons) -->
+    <!-- FEATURES SECTION -->
     <section class="section" style="padding: 80px 0;">
         <div class="container">
-            <div class="section-header" style="text-align: center; margin-bottom: 50px;">
-                <span class="section-tag" style="color: #10b981; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem;">Vipengele Vikuu</span>
-                <h2 class="section-title" style="font-size: 2.5rem; color: #0f172a; font-family: 'Space Grotesk', sans-serif; font-weight: 800; margin: 10px 0;">Kwa Nini <span style="color: #10b981;">Smart Ujenzi TZ?</span></h2>
-                <p class="section-description" style="color: #64748b; max-width: 600px; margin: 0 auto;">Tumejenga zana bora zaidi kwa ajili ya mjenzi wa kisasa wa Tanzania.</p>
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span style="color: #10b981; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem;">Vipengele Vikuu</span>
+                <h2 style="font-size: 2.5rem; color: #0f172a; font-family: 'Space Grotesk', sans-serif; font-weight: 800; margin: 10px 0;">Kwa Nini <span style="color: #10b981;">Smart Ujenzi TZ?</span></h2>
+                <p style="color: #64748b; max-width: 600px; margin: 0 auto;">Tumejenga zana bora zaidi kwa ajili ya mjenzi wa kisasa wa Tanzania.</p>
             </div>
 
-            <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
                 <div class="feature-card-pro" style="text-align: left; display: flex; gap: 20px; align-items: flex-start;">
                     <div class="feature-icon-pro" style="margin: 0; min-width: 56px; height: 56px; font-size: 1.5rem;"><i class="fas fa-bullseye"></i></div>
                     <div>
@@ -363,12 +295,12 @@
         </div>
     </section>
 
-    <!-- HOW IT WORKS (Cleaned) -->
+    <!-- HOW IT WORKS -->
     <section class="section" style="background: #f1f5f9; padding: 80px 0;">
         <div class="container">
-            <div class="section-header" style="text-align: center; margin-bottom: 50px;">
-                <span class="section-tag" style="color: #10b981; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem;">Mchakato</span>
-                <h2 class="section-title" style="font-size: 2.5rem; color: #0f172a; font-family: 'Space Grotesk', sans-serif; font-weight: 800; margin: 10px 0;">Hatua <span style="color: #10b981;">3 Rahisi</span> Tu</h2>
+            <div style="text-align: center; margin-bottom: 50px;">
+                <span style="color: #10b981; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem;">Mchakato</span>
+                <h2 style="font-size: 2.5rem; color: #0f172a; font-family: 'Space Grotesk', sans-serif; font-weight: 800; margin: 10px 0;">Hatua <span style="color: #10b981;">3 Rahisi</span> Tu</h2>
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
@@ -391,11 +323,11 @@
         </div>
     </section>
 
-    <!-- TESTIMONIALS (Preserved, slight polish) -->
+    <!-- TESTIMONIALS -->
     <section class="section" style="padding: 80px 0;">
         <div class="container">
-            <div class="section-header" style="text-align: center; margin-bottom: 50px;">
-                <h2 class="section-title" style="font-size: 2.5rem; color: #0f172a; font-family: 'Space Grotesk', sans-serif; font-weight: 800;">Watu <span style="color: #10b981;">Wanasema Nini</span></h2>
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 2.5rem; color: #0f172a; font-family: 'Space Grotesk', sans-serif; font-weight: 800;">Watu <span style="color: #10b981;">Wanasema Nini</span></h2>
             </div>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
@@ -412,8 +344,8 @@
                         </div>
                     </div>
                 </div>
-                <!-- Add more testimonials here if needed -->
-           20px;">
+                <div class="feature-card-pro" style="text-align: left;">
+                    <div style="color: #f59e0b; margin-bottom: 15px;">
                         <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
                     <p style="font-style: italic; color: #334155; margin-bottom: 20px; line-height: 1.6;">"Rahisi sana kutumia! Nilipata makadirio yangu kwa sekunde 30. Sasa ninaweza kupanga bajeti yangu vizuri sana."</p>
@@ -425,42 +357,52 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA SECTION -->
-    <section class="section" style="padding: 80px 0;">
-        <div class="container">
-            <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; text-align: center; padding: 60px 40px; border-radius: 24px; position: relative; overflow: hidden;">
-                <div style="position: relative; z-index: 2;">
-                    <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 800; margin-bottom: 15px;">Tayari Kupata Makadirio Yako?</h2>
-                    <p style="font-size: 1.125rem; opacity: 0.9; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">Anza kukokotoa sasa - ni bure kabisa na inachukua sekunde 30 tu! Jenga nyumba yako kwa ujasiri na bajeti sahihi.</p>
-                    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-                        <a href="kokotoa.html" class="btn-pro-primary" style="background: #10b981; border-color: #10b981;">
-                            <i class="fas fa-rocket"></i> Anza Kukokotoa Sasa
-                        </a>
-                        <a href="https://wa.me/255671441699" target="_blank" class="btn-pro-outline">
-                            <i class="fab fa-whatsapp"></i> Wasiliana Nasi
-                        </a>
+                <div class="feature-card-pro" style="text-align: left;">
+                    <div style="color: #f59e0b; margin-bottom: 15px;">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-style: italic; color: #334155; margin-bottom: 20px; line-height: 1.6;">"Kama mhandisi, ninapenda usahihi wa hesabu hizi. Ni zana nzuri sana kwa Watanzania wanaojienga nyumba."</p>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 45px; height: 45px; background: #334155; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">AJ</div>
+                        <div>
+                            <strong style="display: block; color: #0f172a;">Ali Juma</strong>
+                            <span style="font-size: 0.875rem; color: #64748b;">Mhandisi, Dodoma</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER (Preserved, slight icon polish) -->
-    <footer class="footer" style="background: #0f172a; color: #94a3b8; padding: 60px 0 20px;">
+    <!-- CTA SECTION -->
+    <section class="section" style="padding: 0 0 80px;">
         <div class="container">
-            <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px;">
+            <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; text-align: center; padding: 60px 40px; border-radius: 24px;">
+                <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 800; margin-bottom: 15px;">Tayari Kupata Makadirio Yako?</h2>
+                <p style="font-size: 1.125rem; opacity: 0.9; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">Anza kukokotoa sasa - ni bure kabisa na inachukua sekunde 30 tu! Jenga nyumba yako kwa ujasiri na bajeti sahihi.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="kokotoa.html" class="btn-pro-primary"><i class="fas fa-rocket"></i> Anza Kukokotoa Sasa</a>
+                    <a href="https://wa.me/255671441699" target="_blank" class="btn-pro-outline"><i class="fab fa-whatsapp"></i> Wasiliana Nasi</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (LOGO IMEREKEBISHWA - muundo ule ule wa nav logo) -->
+    <footer class="footer" style="background: #0f172a; color: #94a3b8; padding: 60px 0 20px;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px;">
                 <div class="footer-brand">
-                    <h3 style="color: white; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
-                        <i class="fas fa-building" style="color: #10b981;"></i> Smart Ujenzi TZ
-                    </h3>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                        <div style="width: 40px; height: 40px; border-radius: 10px; background: #10b981; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;"><i class="fas fa-building"></i></div>
+                        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 1.3rem; color: #ffffff;">SmartUjenzi<span style="color: #10b981;">TZ</span></span>
+                    </div>
                     <p style="line-height: 1.6; margin-bottom: 20px;">Tunawasaidia Watanzania kujenga nyumba zao kwa ujasiri, bajeti sahihi, na vifaa bora.</p>
-                    <div class="footer-social" style="display: flex; gap: 12px;">
+                    <div style="display: flex; gap: 12px;">
                         <a href="https://wa.me/255671441699" target="_blank" aria-label="WhatsApp" style="width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: background 0.2s;" onmouseover="this.style.background='#10b981'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fab fa-whatsapp"></i></a>
                         <a href="#" aria-label="Facebook" style="width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: background 0.2s;" onmouseover="this.style.background='#10b981'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram" style="width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: background 0.2s;" onmouseover="this.style.background='#10b981'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube" style="width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: background 0.2s;" onmouseover="this.style.background='#10b981'" onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
                 <div>
@@ -469,6 +411,17 @@
                         <li><a href="index.html" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#94a3b8'">Nyumbani</a></li>
                         <li><a href="kokotoa.html" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#94a3b8'">Kokotoa</a></li>
                         <li><a href="dashboard.html" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#94a3b8'">Dashboard</a></li>
+                        <li><a href="mwongozo.html" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#94a3b8'">Mwongozo</a></li>
+                        <li><a href="kuhusu.html" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#94a3b8'">Kuhusu Sisi</a></li>
+                        <li><a href="wasiliana.html" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#94a3b8'">Wasiliana Nasi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px; font-weight: 700;">Rasilimali</h4>
+                    <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+                        <li><a href="msaada.html" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#94a3b8'">Msaada (Help)</a></li>
+                        <li><a href="bei.html" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#94a3b8'">Bei za Vifaa</a></li>
+                        <li><a href="faq.html" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#10b981'" onmouseout="this.style.color='#94a3b8'">Maswali (FAQ)</a></li>
                     </ul>
                 </div>
                 <div>
@@ -491,7 +444,7 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- ✅ ALL ORIGINAL SCRIPTS PRESERVED EXACTLY AS THEY WERE -->
+    <!-- SCRIPTS (ZOTE ZIMEHIFADHIWA) -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const banner = document.getElementById('cookie-banner');
@@ -516,7 +469,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script>
-        // 1. Firebase & Appwrite Init
         const firebaseConfig = {
             apiKey: "AIzaSyBpss_rfwT0FRK7WNLnSVu_mazASFjV2K4",
             authDomain: "smart-ujenzi-tz.firebaseapp.com",
@@ -597,7 +549,7 @@
             }
 
             if (allNotifications.length === 0) {
-                list.innerHTML = '<div class="notif-empty" style="padding: 30px; text-align: center; color: #94a3b8;">Hakuna arifa mpya. Endelea na ujenzi!</div>';
+                list.innerHTML = '<div class="notif-empty">Hakuna arifa mpya. Endelea na ujenzi!</div>';
                 return;
             }
 
